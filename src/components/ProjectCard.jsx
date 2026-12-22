@@ -17,6 +17,7 @@ export default function ProjectCard({ projet: brut, lang = 'fr', cache = false }
       </div>
       <p className="project-card__cadre">{projet.cadre}</p>
       <p className="project-card__resume">{projet.resume} {projet.aRemplacer && <span className="todo">À REMPLACER</span>}</p>
+      {projet.resultat && <p className="project-card__resultat">{projet.resultat}</p>}
       <ul className="project-card__tags list-reset">{projet.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>
     </li>
   );

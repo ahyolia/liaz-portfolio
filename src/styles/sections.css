@@ -1099,12 +1099,25 @@ img.process-step__visual--card {
 .project-filters button:hover { color: var(--ink); }
 .project-filters button[aria-pressed="true"] { color: var(--ink); text-decoration-color: var(--ink); }
 
-/* Page Projets : deux colonnes alignées sur le titre et les filtres,
-   pour laisser de la place aux images */
+/* Page Projets : une colonne au téléphone, deux sur tablette, trois sur grand
+   écran pour raccourcir la page */
 .project-grid {
   column-gap: var(--space-xl);
-  row-gap: var(--space-2xl);
+  row-gap: var(--space-l);
 }
+@media (max-width: 47.99rem) {
+  .project-grid .project-card__titre { font-size: var(--step-2); }
+  .project-grid .project-card__tags { display: none; }
+}
+@media (min-width: 48rem) {
+  .project-grid { row-gap: var(--space-2xl); }
+}
+@media (min-width: 64rem) {
+  .project-grid { grid-template-columns: repeat(3, 1fr); column-gap: var(--space-l); }
+  .project-grid .project-card__titre { font-size: var(--step-2); }
+}
+.project-card__resultat { color: var(--prune); font-weight: 700; font-size: var(--step--1); }
+.project-card__resultat::before { content: "✓"; margin-inline-end: 0.35em; color: #9C7FB3; }
 
 /* Carte projet (ProjectCard.jsx) : l'image porte la carte, le texte est posé
    dessous sans cadre ; une seule couleur d'accent, au survol */

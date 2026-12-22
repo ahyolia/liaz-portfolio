@@ -1,4 +1,5 @@
 import ProjectGrid from '../../../../components/ProjectGrid';
+import ContactBand from '../../../../components/ContactBand';
 import Coureur from '../../../../components/accueil/Coureur';
 
 export const metadata = {
@@ -20,6 +21,7 @@ export default function Page() {
           <ProjectGrid lang="en" />
         </div>
       </section>
+      <ContactBand lang="en" />
       <Coureur lang="en" />
     </main>
   );
