@@ -18,7 +18,7 @@ export const metadata = {
     siteName: 'Camélia Amin Handoyo — Portfolio',
     locale: 'fr_FR',
     alternateLocale: 'en_US',
-    images: [{ url: '/og/apercu-fr.png', width: 1200, height: 630, alt: "Camélia Amin Handoyo, développeuse web front-end et UI/UX design, Nouméa" }],
+    images: [{ url: '/og/apercu-fr.png', width: 1200, height: 630, alt: "Camélia Amin Handoyo, développeuse fullstack spécialité front-end & UI/UX, disponible à Nouméa de mars à juillet 2027" }],
   },
   twitter: { card: 'summary_large_image' },
 };
