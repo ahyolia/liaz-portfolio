@@ -3,6 +3,8 @@
 // Composant client : il lit l'URL courante pour marquer le lien actif (aria-current)
 // La langue est choisie automatiquement (script dans Squelette.jsx) ; le lien
 // vers l'autre langue est dans le pied de page (LienLangue.jsx).
+// Au téléphone, les liens passent dans un menu plein écran (bouton « Menu »).
+import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { t, chemin } from '../i18n';
 
@@ -16,11 +18,31 @@ export default function Header({ lang = 'fr' }) {
   ];
   // Actif si on est dans la section (ex. /projets/aima/ active « Projets »)
   const actif = (href) => (chemin_.startsWith(href.replace(/\/$/, '')) ? 'page' : undefined);
+  const surAccueil = chemin_ === accueil || chemin_ === accueil.replace(/\/$/, '');
+
+  // Menu du téléphone : bloque le défilement de la page tant qu'il est ouvert
+  // (Lenis est mis en pause par src/main.js), se ferme avec Échap ou si l'écran s'élargit
+  const [ouvert, setOuvert] = useState(false);
+  const bouton = useRef(null);
+  useEffect(() => {
+    document.documentElement.classList.toggle('menu-ouvert', ouvert);
+    window.dispatchEvent(new CustomEvent('menu-mobile', { detail: ouvert }));
+    if (!ouvert) return;
+    const large = window.matchMedia('(min-width: 40rem)');
+    const fermer = () => setOuvert(false);
+    const echap = (e) => { if (e.key === 'Escape') { fermer(); bouton.current?.focus(); } };
+    window.addEventListener('keydown', echap);
+    large.addEventListener('change', fermer);
+    return () => {
+      window.removeEventListener('keydown', echap);
+      large.removeEventListener('change', fermer);
+    };
+  }, [ouvert]);
 
   return (
     <header className="site-header">
       <div className="container site-header__inner">
-        <a className="site-logo" href={accueil} aria-current={chemin_ === accueil || chemin_ === accueil.replace(/\/$/, '') ? 'page' : undefined}>
+        <a className="site-logo" href={accueil} aria-current={surAccueil ? 'page' : undefined}>
           <span className="lapin" aria-hidden="true"></span>liazfolio<svg className="site-logo__mark" aria-hidden="true"><use href="/icons.svg#asterisk"></use></svg>
         </a>
         <nav aria-label={ui.navPrincipale}>
@@ -38,6 +60,28 @@ export default function Header({ lang = 'fr' }) {
             </li>
           </ul>
         </nav>
+        <button ref={bouton} type="button" className="site-menu__bouton" aria-expanded={ouvert} aria-controls="menu-mobile" onClick={() => setOuvert(!ouvert)}>
+          {ouvert ? ui.fermerMenu : ui.menu}
+        </button>
+      </div>
+
+      {/* Menu plein écran du téléphone : un rond ivoire s'ouvre depuis le bouton,
+          les liens arrivent l'un après l'autre (styles : base.css) */}
+      <div id="menu-mobile" className="site-menu" data-ouvert={ouvert ? '' : undefined} inert={!ouvert}
+        onClick={(e) => { if (e.target.closest('a')) setOuvert(false); }}>
+        <nav aria-label={ui.menu}>
+          <ul className="site-menu__liens list-reset">
+            <li style={{ '--i': 0 }}><a href={accueil} aria-current={surAccueil ? 'page' : undefined}>{ui.accueil}</a></li>
+            {liens.map((lien, i) => (
+              <li key={lien.href} style={{ '--i': i + 1 }}><a href={lien.href} aria-current={actif(lien.href)}>{lien.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+        <p className="site-menu__actions" style={{ '--i': 3 }}>
+          <a className="site-menu__contact" href={`${chemin(lang, '/a-propos/')}#contact`}>{ui.contact}</a>
+          <a className="btn btn--ghost" href="/cv/CV.pdf" download>{ui.monCv}</a>
+        </p>
+        <span className="site-menu__lapin lapin lapin--grain" aria-hidden="true"></span>
       </div>
     </header>
   );

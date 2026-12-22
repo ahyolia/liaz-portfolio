@@ -59,6 +59,25 @@
 }
 .pj-hero__accroche { margin-block-start: var(--space-m); max-width: 46ch; }
 .pj-hero__liens { margin-block-start: var(--space-m); }
+/* Téléphone : les boutons côte à côte, plus compacts ; un intitulé long passe
+   sur deux lignes dans son bouton plutôt que de pousser l'autre en dessous */
+@media (max-width: 40rem) {
+  .pj-hero__liens { flex-wrap: nowrap; align-items: stretch; gap: 0.5rem; }
+  .pj-hero__liens .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 0.7em 1em;
+    font-size: clamp(0.8rem, 3.5vw, 1rem);
+    text-align: center;
+    text-wrap: balance;
+  }
+  .pj-hero__liens .btn:only-child { flex-grow: 0; }
+}
+/* Section « Les liens » au téléphone : mêmes boutons compacts, à plusieurs par ligne */
+@media (max-width: 40rem) {
+  .pj .case-links { gap: 0.5rem; }
+  .pj .case-links .btn { padding: 0.6em 0.95em; font-size: clamp(0.8rem, 3.5vw, 0.95rem); white-space: nowrap; }
+}
 
 /* Scène des visuels : même forme pervenche pour tous les projets */
 .pj-hero__scene::before { background: color-mix(in srgb, var(--pervenche) 60%, transparent); }
@@ -160,6 +179,10 @@
 .pj-apport { display: grid; gap: var(--space-m); }
 @media (min-width: 48rem) { .pj-apport { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 64rem) { .pj-apport--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Tablette : sur deux colonnes, la 3e carte prend toute la largeur au lieu de laisser un trou */
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .pj-apport > .pj-apport__carte:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
 .pj-apport__carte {
   padding: var(--space-m) var(--space-m) var(--space-l);
   border-radius: 1.25rem;
@@ -212,6 +235,22 @@
 }
 .pj .gallery-filters button:hover:not([aria-pressed='true']) { background: none; color: var(--prune); }
 .pj .gallery-filters button[aria-pressed='true'] { background: none; color: var(--prune); text-decoration-color: var(--prune); }
+/* Téléphone : filtres de la galerie sur une ligne, qui défile au doigt */
+@media (max-width: 40rem) {
+  .pj .gallery-filters {
+    flex-wrap: nowrap;
+    margin-inline: calc(-1 * var(--space-m));
+    padding-inline: var(--space-m);
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent);
+  }
+  .pj .gallery-filters::-webkit-scrollbar { display: none; }
+  .pj .gallery-filters button { flex-shrink: 0; white-space: nowrap; }
+  .pj .gallery-filters::after { content: ''; flex: 0 0 1.5rem; }
+  .pj .gallery .gallery__item { border-radius: 0.75rem; }
+}
 .pj .gallery__item { border-radius: 1rem; box-shadow: 0 1px 2px rgb(var(--shadow-color) / 0.08), 0 16px 28px -22px rgb(var(--shadow-color) / 0.55); }
 .pj .gallery__item figcaption {
   border-radius: 0.5rem;
@@ -266,6 +305,16 @@
 .pj-suite__suivant:hover .pj-suite__titre { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
 .pj-suite__suivant:hover .pj-suite__fleche { translate: 0.25em 0; }
 .pj-suite__suivant:hover .pj-suite__vignette { rotate: -2deg; scale: 1.06; }
+/* Téléphone : « Tous les projets » et « Projet suivant » sur la même ligne ;
+   vignette plus petite, un titre long passe à la ligne dans sa colonne */
+@media (max-width: 40rem) {
+  .pj-suite { flex-wrap: nowrap; gap: var(--space-s); }
+  .pj-suite__tous { flex-shrink: 0; font-size: var(--step--1); white-space: nowrap; }
+  .pj-suite__suivant { min-width: 0; gap: var(--space-2xs); }
+  .pj-suite__texte { min-width: 0; }
+  .pj-suite__titre { font-size: var(--step-1); text-wrap: balance; }
+  .pj-suite__vignette { width: 3.6rem; }
+}
 
 /* Les stickers de l'en-tête passent à la ligne plutôt que de sortir de la scène */
 .pj-hero .floaty.sticker {
@@ -316,6 +365,24 @@
   pointer-events: none;
 }
 .project-filters__lapin .lapin { display: block; width: 100%; }
+/* Mobile et tablette : les filtres restent sur une ligne et défilent au doigt
+   (la barre et le lapin défilent avec eux) ; un fondu à droite montre qu'il y en a d'autres */
+@media (max-width: 63.99rem) {
+  .project-filters {
+    flex-wrap: nowrap;
+    margin-inline: calc(-1 * var(--space-m));
+    margin-block-start: -1.25rem;
+    padding: 3.25rem var(--space-m) 0.5rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 3rem), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 3rem), transparent);
+  }
+  .project-filters::-webkit-scrollbar { display: none; }
+  .project-filters button { flex-shrink: 0; white-space: nowrap; }
+  .project-filters::after { content: ''; flex: 0 0 1.5rem; } /* le dernier filtre ne reste pas sous le fondu */
+}
 /* Sans JS, le filtre actif reste souligné */
 .project-filters:not(:has(.project-filters__barre[style])) button[aria-pressed='true'] { text-decoration: underline 3px var(--prune); text-underline-offset: 0.4em; }
 

@@ -403,8 +403,6 @@ function initBackToTop() {
   bouton.addEventListener('click', () => {
     if (lenis) lenis.scrollTo(0, { duration: 1.2 });
     else window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-    // Le focus revient en haut de page (lien d'évitement) pour la navigation au clavier
-    document.querySelector('.skip-link')?.focus({ preventScroll: true });
   });
 }
 
@@ -546,6 +544,7 @@ function initMarquee() {
     let sens = 1;
     let penche = 0; // les lettres penchent quand on scrolle vite
     const BASE = 60; // px/s
+    const petit = window.matchMedia('(max-width: 40rem)'); // au téléphone : pas d'accélération ni de lettres penchées
 
     window.addEventListener('resize', () => { largeur = groupe.offsetWidth; });
     ScrollTrigger.create({
@@ -554,7 +553,7 @@ function initMarquee() {
       end: 'bottom top',
       onUpdate: (self) => {
         const v = self.getVelocity();
-        if (Math.abs(v) < 20) return;
+        if (Math.abs(v) < 20 || petit.matches) return;
         sens = v < 0 ? -1 : 1;
         vitesse = Math.min(1 + Math.abs(v) / 250, 9);
       },
@@ -929,6 +928,8 @@ function initOutils() {
 function initHeader() {
   const header = document.querySelector('.site-header');
   if (!header) return;
+  // Menu du téléphone ouvert (components/Header.jsx) : la page ne défile plus
+  window.addEventListener('menu-mobile', (e) => { if (e.detail) lenis?.stop(); else lenis?.start(); });
   let dernier = window.scrollY;
   let enAttente = false;
   const maj = () => {

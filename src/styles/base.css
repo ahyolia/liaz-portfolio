@@ -480,21 +480,6 @@ a:hover { text-decoration-color: currentColor; }
   .academic-head h1 { font-size: var(--step-4); }
 }
 
-/* ---- Lien d'évitement --------------------------------------------------- */
-.skip-link {
-  position: absolute;
-  top: var(--space-s);
-  left: var(--space-s);
-  z-index: 100;
-  padding: var(--space-2xs) var(--space-s);
-  background: var(--cream);
-  color: var(--ink);
-  font-weight: 600;
-  transform: translateY(-200%);
-}
-
-.skip-link:focus { transform: none; --focus-ring: var(--ink); }
-
 /* ---- Header : bande ivoire en haut de la page ------------------------
    Collée en haut, toujours sur fond ivoire ; une ligne fine apparaît dès qu'on
    a défilé (.site-header--fond), elle se cache quand on descend et revient
@@ -623,11 +608,119 @@ a:hover { text-decoration-color: currentColor; }
 .site-nav .site-nav__cta:hover { rotate: 0deg; scale: 1.06; }
 .site-nav .site-nav__cta:active { scale: 0.95; }
 
-/* Petit mobile : pas la place pour tout, Contact reste dans le pied de page */
-@media (max-width: 30rem) {
-  .site-header__inner { gap: var(--space-2xs); }
-  .site-nav { gap: var(--space-s); }
-  .site-nav li:has(.site-nav__cta) { display: none; }
+/* ---- Menu du téléphone (components/Header.jsx) ----------------------------
+   Sous 40rem, seuls le son et un bouton « Menu » (petit bumper jaune) restent
+   dans la barre ; le menu s'ouvre en plein écran, en rond depuis le bouton,
+   comme la transition de page */
+.site-menu__bouton,
+.site-menu { display: none; }
+html.menu-ouvert { overflow: hidden; }
+
+@media (max-width: 39.99rem) {
+  .site-header__inner { gap: var(--space-s); }
+  .site-header__inner > nav { margin-inline-start: auto; }
+  .site-nav li:not(:has(.site-son)) { display: none; }
+  .site-header:has(.site-menu[data-ouvert]) { translate: none; box-shadow: none; }
+
+  .site-menu__bouton {
+    display: inline-block;
+    padding: 0.5em 0.85em 0.4em;
+    border: 0;
+    border-radius: 3px;
+    background: var(--beurre);
+    color: var(--prune);
+    font-family: var(--font-bumper);
+    font-size: var(--step-0);
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+    rotate: -3deg;
+    box-shadow: 0 1px 1px rgb(var(--shadow-color) / 0.15), 0 10px 16px -12px rgb(var(--shadow-color) / 0.6);
+    cursor: pointer;
+    transition: rotate 0.35s var(--ease), scale 0.2s var(--ease), background-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .site-menu__bouton:active { scale: 0.92; }
+  .site-menu__bouton[aria-expanded='true'] { rotate: 2deg; background: var(--prune); color: var(--beurre); }
+
+  /* Le panneau est sous le logo et les boutons de la barre (z-index négatif
+     dans l'en-tête), qui restent visibles et cliquables */
+  .site-menu {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+    padding: 6.5rem var(--space-m) var(--space-xl);
+    overflow: hidden auto;
+    background: var(--bg);
+    visibility: hidden;
+    clip-path: circle(0 at calc(100% - 2.5rem) 2rem);
+    transition: clip-path 0.5s var(--ease), visibility 0s 0.5s;
+  }
+  .site-menu[data-ouvert] {
+    visibility: visible;
+    clip-path: circle(150% at calc(100% - 2.5rem) 2rem);
+    transition: clip-path 0.6s var(--ease);
+  }
+
+  .site-menu__liens { display: grid; gap: var(--space-2xs); }
+  .site-menu__liens a {
+    color: var(--prune);
+    font-family: var(--font-display);
+    font-size: var(--step-6);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+  /* Page en cours : soulignée d'une barre prune, comme dans la barre de navigation */
+  .site-menu__liens a[aria-current='page'] { text-decoration: underline 5px; text-underline-offset: 0.12em; }
+
+  .site-menu__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-m); }
+  .site-menu__contact {
+    display: inline-block;
+    padding: 0.5em 0.9em 0.4em;
+    border-radius: 3px;
+    background: var(--beurre);
+    color: var(--prune);
+    font-family: var(--font-bumper);
+    font-size: var(--step-3);
+    font-weight: 700;
+    line-height: 1;
+    text-decoration: none;
+    text-transform: uppercase;
+    rotate: -3deg;
+    box-shadow: 0 1px 1px rgb(var(--shadow-color) / 0.15), 0 14px 22px -14px rgb(var(--shadow-color) / 0.6);
+  }
+
+  /* Mon lapin en grand, lilas, posé dans le coin */
+  .site-menu__lapin {
+    position: absolute;
+    right: -2.5rem;
+    bottom: -1.5rem;
+    z-index: -1;
+    width: 14rem;
+    color: var(--lilas);
+    rotate: -14deg;
+  }
+
+  /* Les liens arrivent l'un après l'autre, le lapin saute dans le coin */
+  .site-menu__liens li,
+  .site-menu__actions,
+  .site-menu__lapin {
+    opacity: 0;
+    translate: 0 1.5rem;
+    transition: opacity 0.3s var(--ease), translate 0.5s var(--ease);
+  }
+  .site-menu[data-ouvert] :is(.site-menu__liens li, .site-menu__actions, .site-menu__lapin) {
+    opacity: 1;
+    translate: 0 0;
+    transition-delay: calc(0.15s + var(--i, 5) * 0.06s);
+  }
+}
+@media (max-width: 39.99rem) and (prefers-reduced-motion: reduce) {
+  .site-menu, .site-menu * { transition-duration: 0s !important; transition-delay: 0s !important; }
 }
 
 /* ---- Contenu ------------------------------------------------------------ */
@@ -898,7 +991,9 @@ main:has(> .band:last-child, > .contact-band:last-child) + .site-footer { margin
   transition: opacity 0.3s var(--ease), translate 0.3s var(--ease), background-color 0.2s var(--ease);
 }
 .back-to-top.is-visible { opacity: 1; translate: 0 0; pointer-events: auto; }
-.back-to-top:hover { background: var(--c-dev); }
+/* Survol seulement à la souris : au doigt, la couleur restait après le tap */
+@media (hover: hover) { .back-to-top:hover { background: var(--prune); } }
+@media (max-width: 40rem) { .back-to-top { width: 2.75rem; } .back-to-top .icon { width: 1.2rem; height: 1.2rem; } }
 .back-to-top:active { translate: 0 2px; }
 .back-to-top:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
 .back-to-top .icon { width: 1.4rem; height: 1.4rem; rotate: -90deg; transition: translate 0.2s var(--ease); }
@@ -949,3 +1044,6 @@ main:has(> .band:last-child, > .contact-band:last-child) + .site-footer { margin
 .site-son[aria-pressed="true"] { color: var(--prune); }
 .site-son[aria-pressed="true"] .site-son__off,
 .site-son:not([aria-pressed="true"]) .site-son__on { display: none; }
+
+/* Menu du téléphone ouvert : le lapin coureur (accueil, projets) ne passe pas par-dessus */
+html.menu-ouvert .coureur { display: none; }

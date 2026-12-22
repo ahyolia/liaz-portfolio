@@ -1465,9 +1465,12 @@ img.process-step__visual--card {
    passer à la ligne. Le tampon du CV reste posé sur le ticket. */
 @media (max-width: 40em) {
   .floaty { max-width: calc(100% - var(--x, 0%)); }
-  /* Galerie : une seule colonne, pour que la légende (toujours affichée au
-     doigt) ne recouvre pas toute l'image */
-  .gallery { columns: 1; }
+  /* Galerie : deux colonnes pour raccourcir le scroll ; les légendes
+     recouvriraient les petites vignettes, elles restent dans la visionneuse
+     (qui affiche la description de chaque image) */
+  .gallery { columns: 2; column-gap: 0.6rem; }
+  .gallery__item { margin-block-end: 0.6rem; }
+  .gallery__item figcaption { display: none; }
   /* Expériences : le logo passe au-dessus de l'intitulé du poste */
   .xp__tete { flex-direction: column; align-items: flex-start; gap: var(--space-2xs); }
   .xp__logo { width: auto; height: 2.75rem; place-items: start; }

@@ -53,6 +53,8 @@ export const TEXTES = {
     ),
     contact: 'Me contacter',
     outils: 'Mes outils et logiciels',
+    unePrec: 'Projet précédent',
+    uneSuiv: 'Projet suivant',
   },
 
   en: {
@@ -105,5 +107,7 @@ export const TEXTES = {
     ),
     contact: 'Contact me',
     outils: 'My tools and software',
+    unePrec: 'Previous project',
+    uneSuiv: 'Next project',
   },
 };

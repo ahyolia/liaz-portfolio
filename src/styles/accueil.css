@@ -169,6 +169,11 @@
   white-space: nowrap;
 }
 .marquee__etoile { margin-inline: 0.6em; font-size: 0.55em; }
+/* Téléphone : plus petit pour lire plusieurs mots à la fois, et bien droit */
+@media (max-width: 40rem) {
+  .marquee { rotate: 0deg; padding-block: 0.5rem 0.35rem; }
+  .marquee__groupe li { font-size: var(--step-2); }
+}
 /* Sans GSAP (animations réduites) : le bandeau reste immobile */
 
 /* ---- Projets à la une -------------------------------------------------- */
@@ -213,8 +218,42 @@
 .une__nom { font-size: var(--step-3); letter-spacing: -0.01em; }
 .une__nom a { text-decoration: underline transparent 2px; text-underline-offset: 0.15em; transition: text-decoration-color 0.25s var(--ease); }
 .une__carte:has(.card__link:hover) .une__nom a { text-decoration-color: currentColor; }
-.une__cadre { color: var(--ink-soft); }
-.une__resume { max-width: 52ch; }
+
+/* Mobile et tablette : carrousel au doigt, la carte suivante dépasse à droite */
+@media (max-width: 63.99rem) {
+  .une__piste {
+    display: flex;
+    gap: var(--space-m);
+    width: auto;
+    margin-inline: 0;
+    padding: 0.5rem var(--space-m) 2rem; /* place pour l'ombre des images */
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--space-m);
+    scrollbar-width: none;
+  }
+  .une__piste::-webkit-scrollbar { display: none; }
+  .une__piste.is-dragging { scroll-snap-type: none; cursor: grabbing; user-select: none; }
+  .une__carte { flex: 0 0 min(84%, 24rem); align-content: start; scroll-snap-align: start; }
+  /* Le lien « Voir tous les projets » passe sous le carrousel, à côté des flèches */
+  .une__tete .une__tous { display: none; }
+  .une__tete { margin-block-end: var(--space-m); }
+  .une__nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-m);
+    width: min(100% - 2 * var(--space-m), var(--container));
+    margin-inline: auto;
+  }
+  .une__fleches { margin-block-start: 0; }
+}
+@media (min-width: 64rem) {
+  .une__nav { display: none; }
+  /* Animations réduites : les cartes en grille sur deux colonnes */
+  .une__piste { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
 /* Grand écran avec animations : défilement horizontal (voir initUne dans main.js) */
 @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
@@ -236,7 +275,7 @@
 }
 
 /* ---- Présentation ------------------------------------------------------- */
-.apropos { padding-block: var(--space-2xl) var(--space-3xl); border-block-start: 1px solid var(--line); }
+.apropos { padding-block: var(--space-2xl) var(--space-3xl); }
 .apropos__grille { display: grid; gap: var(--space-xl); align-items: center; }
 @media (min-width: 48rem) {
   .apropos__grille { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); }
@@ -251,7 +290,7 @@
 }
 .apropos__photo:hover img { rotate: 1deg; scale: 1.02; }
 .apropos__titre { font-size: var(--step-6); color: var(--prune); letter-spacing: -0.02em; line-height: 1; }
-.apropos__metier { color: var(--ink-soft); font-family: var(--font-mono); font-size: var(--step--1); }
+.apropos__metier { margin-block-start: var(--space-2xs); color: var(--ink-soft); font-size: var(--step-0); }
 
 
 /* ---- Bandeau contact : un grand bumper sticker ----------------------------- */
@@ -274,7 +313,7 @@
 .contact-band__contenu { display: grid; gap: var(--space-m); }
 .contact-band__titre {
   font-family: var(--font-bumper);
-  font-size: clamp(2.4rem, 0.8rem + 4.6vw, 5.5rem);
+  font-size: clamp(2rem, 0.8rem + 4.6vw, 5.5rem);
   font-weight: 700;
   line-height: 0.9;
   letter-spacing: -0.01em;
@@ -347,6 +386,28 @@
   scale: var(--ombre, 1) 1;
 }
 @media (prefers-reduced-motion: reduce) { .coureur { display: none; } }
+
+/* Téléphone : les deux boutons principaux côte à côte, plus compacts ;
+   « Mes outils et logiciels » devient un simple lien en dessous */
+@media (max-width: 40rem) {
+  .hv__actions,
+  .apropos .cluster { gap: 0.5rem; }
+  .hv__actions .btn,
+  .apropos .cluster .btn { padding: 0.75em 1.05em; font-size: clamp(0.8rem, 3.5vw, 1rem); white-space: nowrap; }
+  .apropos .cluster .apropos__outils {
+    flex-basis: 100%;
+    justify-content: flex-start;
+    margin-block-start: 0.4rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--teal-ink);
+    text-decoration: underline 1.5px;
+    text-underline-offset: 0.22em;
+  }
+  .apropos .cluster .apropos__outils::after { content: '→'; }
+  .apropos .cluster .apropos__outils:hover { translate: none; color: var(--prune); }
+}
 
 /* Présentation : les trois boutons sur une seule ligne (grand écran) */
 /* (ils passent à la ligne seulement si la colonne est vraiment trop étroite) */

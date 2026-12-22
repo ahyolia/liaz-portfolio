@@ -31,7 +31,6 @@ export default function Squelette({ lang = 'fr', children }) {
         />
       </head>
       <body>
-        <a className="skip-link" href="#contenu">{t(lang).evitement}</a>
         <Header lang={lang} />
         {children}
         <Footer lang={lang} />

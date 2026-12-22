@@ -5,7 +5,6 @@
 import HeroVivant from './HeroVivant';
 import ContactBand from '../ContactBand';
 import Coureur from './Coureur';
-import Domaines from '../Domaines';
 import { TEXTES } from './textes';
 import { projetsALaUne, projetLocal, lienProjet } from '../../data/projets';
 import { chemin } from '../../i18n';
@@ -37,25 +36,42 @@ export default function Accueil({ lang = 'fr' }) {
       <section id="projets" className="une" aria-labelledby="titre-une" data-une="">
         <div className="container une__tete">
           <h2 id="titre-une" className="une__titre">{t.uneTitre}</h2>
-          <a className="lien-fleche" href={chemin(lang, '/projets/')}>{t.uneTous} <span aria-hidden="true">→</span></a>
+          <a className="lien-fleche une__tous" href={chemin(lang, '/projets/')}>{t.uneTous} <span aria-hidden="true">→</span></a>
         </div>
 
-        <div className="une__fenetre">
-          <ol className="une__piste list-reset" data-une-piste="">
+        {/* Mobile et tablette : carrousel au doigt, avec flèches (initCarousels dans main.js) */}
+        <div className="une__fenetre" data-carousel-root="">
+          <ol className="une__piste list-reset" data-une-piste="" data-carousel="" data-carousel-start="0">
             {une.map((projet, i) => (
               <li key={projet.slug} className="une__carte card">
                 <div className="une__media">
                   <img src={projet.image.src} alt="" width={projet.image.width} height={projet.image.height} loading={i ? 'lazy' : 'eager'} data-une-image="" />
                 </div>
+                {/* Même texte que les cartes de la page Projets (ProjectCard.jsx) */}
                 <div className="une__infos">
-                  <h3 className="une__nom"><a className="card__link" href={lienProjet(projet, lang)}>{projet.titre}</a></h3>
-                  <p className="une__cadre">{projet.cadre}, {projet.annee}</p>
-                  <p className="une__resume">{projet.resume}</p>
-                  <Domaines ids={projet.domaines} lang={lang} />
+                  <div className="project-card__tete">
+                    <h3 className="une__nom project-card__titre"><a className="card__link" href={lienProjet(projet, lang)}>{projet.titre}</a></h3>
+                    <p className="project-card__annee">{projet.annee}</p>
+                  </div>
+                  <p className="project-card__cadre">{projet.cadre}</p>
+                  <p className="project-card__resume">{projet.resume}</p>
+                  <ul className="project-card__tags list-reset">{projet.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>
                 </div>
               </li>
             ))}
           </ol>
+          {/* Mobile et tablette : flèches à gauche, « Voir tous les projets » à droite */}
+          <div className="une__nav">
+            <div className="carousel-nav une__fleches">
+            <button type="button" className="carousel-btn carousel-btn--prev" data-carousel-prev="" aria-label={t.unePrec}>
+              <svg className="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg>
+            </button>
+            <button type="button" className="carousel-btn" data-carousel-next="" aria-label={t.uneSuiv}>
+              <svg className="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg>
+            </button>
+            </div>
+            <a className="lien-fleche" href={chemin(lang, '/projets/')}>{t.uneTous} <span aria-hidden="true">→</span></a>
+          </div>
         </div>
       </section>
 
@@ -75,7 +91,7 @@ export default function Accueil({ lang = 'fr' }) {
             <p className="cluster">
               <a className="btn" href="/cv/CV.pdf" download hrefLang={t.cvLangue} data-magnetique="">{t.cv}</a>
               <a className="btn btn--ghost" href={`${chemin(lang, '/a-propos/')}#contact`} data-magnetique="">{t.contact}</a>
-              <a className="btn btn--ghost" href={`${chemin(lang, '/a-propos/')}#outils`} data-magnetique="">{t.outils}</a>
+              <a className="btn btn--ghost apropos__outils" href={`${chemin(lang, '/a-propos/')}#outils`} data-magnetique="">{t.outils}</a>
             </p>
           </div>
         </div>

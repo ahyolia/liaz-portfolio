@@ -27,8 +27,9 @@ export const autreLangue = (pathname = '/') => {
 
 export const UI = {
   fr: {
-    evitement: 'Aller au contenu',
     navPrincipale: 'Navigation principale',
+    menu: 'Menu',
+    fermerMenu: 'Fermer',
     projets: 'Projets',
     aPropos: 'À propos',
     contact: 'Contact',
@@ -48,7 +49,7 @@ export const UI = {
     mentions: 'Mentions légales',
     confidentialite: 'Politique de confidentialité',
     hautDePage: 'Revenir en haut de la page',
-    contactBand: <>Intéressé(e) ?<br />Contactez-moi ^^</>,
+    contactBand: <>Intéressé(e) ?<br />Contactez-moi ^^</>,
     email: 'E-mail',
     // Fiches projet
     autresProjets: 'Autres projets',
@@ -91,8 +92,9 @@ export const UI = {
     // Accueil
   },
   en: {
-    evitement: 'Skip to content',
     navPrincipale: 'Main navigation',
+    menu: 'Menu',
+    fermerMenu: 'Close',
     projets: 'Projects',
     aPropos: 'About',
     contact: 'Contact',
@@ -112,7 +114,7 @@ export const UI = {
     mentions: 'Legal notice',
     confidentialite: 'Privacy policy',
     hautDePage: 'Back to top',
-    contactBand: <>Interested?<br />Get in touch ^^</>,
+    contactBand: <>Interested?<br />Get in touch ^^</>,
     email: 'Email',
     autresProjets: 'Other projects',
     tousLesProjets: 'All projects',

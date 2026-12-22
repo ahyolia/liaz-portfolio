@@ -57,6 +57,11 @@ export default function ProjectGrid({ lang = 'fr' }) {
     const w = actif.offsetWidth;
     const lx = x + w / 2 - lapin.current.offsetWidth / 2;
     const ly = actif.offsetTop - lapin.current.offsetHeight + 2;
+    // Mobile : les filtres défilent sur une ligne, on centre celui qu'on vient de choisir
+    const boite = filtres.current;
+    if (anime && boite.scrollWidth > boite.clientWidth) {
+      boite.scrollTo({ left: x - (boite.clientWidth - w) / 2, behavior: reduit() ? 'auto' : 'smooth' });
+    }
     if (!anime || reduit()) {
       gsap.set(barre.current, { x, y, width: w });
       gsap.set(lapin.current, { x: lx, y: ly });
