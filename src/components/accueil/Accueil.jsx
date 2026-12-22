@@ -36,7 +36,7 @@ export default function Accueil({ lang = 'fr' }) {
       <section id="projets" className="une" aria-labelledby="titre-une" data-une="">
         <div className="container une__tete">
           <h2 id="titre-une" className="une__titre">{t.uneTitre}</h2>
-          <a className="lien-fleche une__tous" href={chemin(lang, '/projets/')}>{t.uneTous} <span aria-hidden="true">→</span></a>
+          <a className="lien-fleche une__tous" href={chemin(lang, '/projets/')}>{t.uneTous}<span className="fleche" aria-hidden="true">→</span></a>
         </div>
 
         {/* Mobile et tablette : carrousel au doigt, avec flèches (initCarousels dans main.js) */}
@@ -70,7 +70,7 @@ export default function Accueil({ lang = 'fr' }) {
               <svg className="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg>
             </button>
             </div>
-            <a className="lien-fleche" href={chemin(lang, '/projets/')}>{t.uneTous} <span aria-hidden="true">→</span></a>
+            <a className="lien-fleche" href={chemin(lang, '/projets/')}>{t.uneTous}<span className="fleche" aria-hidden="true">→</span></a>
           </div>
         </div>
       </section>

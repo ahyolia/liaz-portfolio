@@ -7,20 +7,22 @@
    sections.css pour les autres pages qui s'en servent encore.
    ========================================================================== */
 
-/* Lien fléché (retour aux projets, liens des expériences…) */
+/* Lien fléché (retour aux projets, liens des expériences…) : seul le texte est
+   souligné (la flèche est en inline-block, le soulignement ne passe pas dessous).
+   Au survol, tout le lien réagit : il passe en prune, le soulignement s'épaissit
+   et descend un peu, la flèche avance dans son sens (← vers la gauche, → vers la droite) */
 .lien-fleche {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.4ch;
   color: var(--teal-ink);
   font-weight: 600;
-  text-decoration: underline;
-  text-decoration-thickness: 1.5px;
+  text-decoration: underline 1.5px;
   text-underline-offset: 0.22em;
+  transition: color 0.25s var(--ease), text-decoration-thickness 0.25s var(--ease), text-underline-offset 0.25s var(--ease);
 }
-.lien-fleche span[aria-hidden] { transition: translate 0.25s var(--ease); }
-.lien-fleche:hover { color: var(--prune); }
-.lien-fleche:hover span[aria-hidden] { translate: -3px 0; }
+.lien-fleche .fleche { display: inline-block; margin-inline-start: 0.35em; transition: translate 0.25s var(--ease); }
+.lien-fleche .fleche--retour { margin-inline: 0 0.35em; }
+.lien-fleche:hover { color: var(--prune); text-decoration-thickness: 3px; text-underline-offset: 0.3em; }
+.lien-fleche:hover .fleche { translate: 4px 0; }
+.lien-fleche:hover .fleche--retour { translate: -4px 0; }
 
 .pj-section { padding-block: var(--space-xl); }
 .pj-titre {

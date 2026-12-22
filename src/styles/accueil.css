@@ -391,8 +391,10 @@
    « Mes outils et logiciels » devient un simple lien en dessous */
 @media (max-width: 40rem) {
   .hv__actions,
+  .p404__actions,
   .apropos .cluster { gap: 0.5rem; }
   .hv__actions .btn,
+  .p404__actions .btn,
   .apropos .cluster .btn { padding: 0.75em 1.05em; font-size: clamp(0.8rem, 3.5vw, 1rem); white-space: nowrap; }
   .apropos .cluster .apropos__outils {
     flex-basis: 100%;
@@ -405,7 +407,8 @@
     text-decoration: underline 1.5px;
     text-underline-offset: 0.22em;
   }
-  .apropos .cluster .apropos__outils::after { content: '→'; }
+  .apropos .cluster .apropos__outils::after { content: '→'; display: inline-block; margin-inline-start: 0.4ch; transition: translate 0.25s var(--ease); }
+  .apropos .cluster .apropos__outils:hover::after { translate: 4px 0; }
   .apropos .cluster .apropos__outils:hover { translate: none; color: var(--prune); }
 }
 

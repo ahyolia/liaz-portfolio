@@ -20,7 +20,7 @@ export default function Squelette({ lang = 'fr', children }) {
              animations, et tout saute au bout de 4 s si le script ne se charge pas. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: "(function(){try{var p=location.pathname,en=/^\\/en(\\/|$)/.test(p),ua=navigator.userAgent;if(/bot|crawl|spider|slurp|lighthouse|preview/i.test(ua))return;var v=localStorage.getItem('langue');if(!v){var n=((navigator.languages&&navigator.languages[0])||navigator.language||'fr').toLowerCase();v=n.indexOf('fr')===0?'fr':'en'}if(v==='en'&&!en&&p.indexOf('/academique')!==0)location.replace('/en'+p+location.search+location.hash);else if(v==='fr'&&en)location.replace((p.replace(/^\\/en(?=\\/|$)/,'')||'/')+location.search+location.hash)}catch(e){}})();if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var h=document.documentElement;h.classList.add('anim-attente');try{if(sessionStorage.getItem('rideau')){h.classList.add('rideau-ferme');sessionStorage.removeItem('rideau')}}catch(e){}setTimeout(function(){h.classList.remove('anim-attente','rideau-ferme')},4000)}",
+            __html: "(function(){try{var p=location.pathname,en=/^\\/en(\\/|$)/.test(p),ua=navigator.userAgent;if(/bot|crawl|spider|slurp|lighthouse|preview/i.test(ua))return;var v=localStorage.getItem('langue');if(!v){var n=((navigator.languages&&navigator.languages[0])||navigator.language||'fr').toLowerCase();v=n.indexOf('fr')===0?'fr':'en'}if(v==='en'&&!en&&p.indexOf('/academique')!==0)location.replace('/en'+p+location.search+location.hash);else if(v==='fr'&&en)location.replace((p.replace(/^\\/en(?=\\/|$)/,'')||'/')+location.search+location.hash)}catch(e){}})();if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var h=document.documentElement;h.classList.add('anim-attente');try{var r=sessionStorage.getItem('rideau');if(r){h.classList.add('rideau-ferme');h.setAttribute('data-rideau',r);sessionStorage.removeItem('rideau')}}catch(e){}setTimeout(function(){h.classList.remove('anim-attente','rideau-ferme')},4000)}",
           }}
         />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -41,6 +41,9 @@ export default function Squelette({ lang = 'fr', children }) {
         <div className="rideau" aria-hidden="true">
           <span className="rideau__fond"></span>
           <span className="rideau__lapin"><span className="lapin" /></span>
+        </div>
+        <div className="lapins-precharges" aria-hidden="true">
+          <span className="lapin" data-tete="rieur" /><span className="lapin" data-tete="clin" /><span className="lapin" data-tete="ancien" /><span className="lapin" data-tete="lino" />
         </div>
         <Animations />
       </body>

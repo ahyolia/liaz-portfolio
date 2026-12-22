@@ -1,53 +1,52 @@
 /* ==========================================================================
    Effets communs à tout le site (animés par src/main.js) :
-   curseur étoile, rideau des transitions de page, lettres découpées.
+   curseur lapin, rideau des transitions de page, lettres découpées.
    Rien de tout ça si l'utilisateur réduit les animations.
    ========================================================================== */
 
 /* ---- Curseur : une petite étoile qui suit la souris, et un anneau qui
    grossit sur les liens et les boutons ---- */
-.curseur,
-.curseur-anneau {
+/* Curseur (initCurseur dans main.js) : la flèche normale reste ; sur un lien
+   ou un bouton, mon lapin (clin d'œil) apparaît en bas à droite du pointeur */
+.curseur-lapin {
   position: fixed;
   top: 0;
   left: 0;
   z-index: 200;
   pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.3s var(--ease);
+  color: var(--prune);
 }
-.curseur.est-visible,
-.curseur-anneau.est-visible { opacity: 1; }
-
-.curseur {
-  width: 0.9rem;
-  height: 0.9rem;
-  margin: -0.45rem 0 0 -0.45rem;
-  color: var(--c-motion-vif);
+.curseur-lapin .lapin {
+  display: block;
+  width: 1.5rem;
+  margin: 0.9rem 0 0 0.75rem;
+  transform-origin: 50% 100%;
+  scale: 0;
+  rotate: -12deg;
+  transition: scale 0.25s var(--ease), rotate 0.25s var(--ease);
 }
-.curseur svg { width: 100%; height: 100%; display: block; }
-
-.curseur-anneau {
-  display: grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  margin: -1.25rem 0 0 -1.25rem;
-  border: 1.5px solid var(--ink);
-  border-radius: 50%;
-  transition: opacity 0.3s var(--ease), width 0.35s var(--ease), height 0.35s var(--ease), margin 0.35s var(--ease), border-color 0.35s var(--ease);
-}
-/* Sur un lien ou un bouton */
-.curseur-anneau.sur-lien { width: 3.5rem; height: 3.5rem; margin: -1.75rem 0 0 -1.75rem; border-color: var(--c-motion-vif); }
+.curseur-lapin.est-visible .lapin { scale: 1; rotate: 6deg; transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1); }
+.curseur-lapin.est-visible.appuie .lapin { scale: 1.15 0.8; rotate: 0deg; }
+.curseur-lapin.sur-fonce { color: var(--beurre); }
+@media (prefers-reduced-motion: reduce) { .curseur-lapin .lapin { transition: none; } }
 
 /* ---- Transition de page (initRideau dans main.js) ------------------------
-   Un rond lilas grandit depuis le clic et couvre l'écran, mon lapin (prune)
-   saute dedans ; sur la page suivante, le rond se referme vers le centre. */
+   Un rond de couleur grandit depuis le clic et couvre l'écran, mon lapin
+   saute dedans ; sur la page suivante, le rond se referme vers le centre.
+   Les couleurs changent à chaque transition : une paire de la palette tirée
+   au hasard (html[data-rideau], posé par main.js au clic et repris à
+   l'arrivée par le script du <head> dans Squelette.jsx) */
+html { --rideau-fond: var(--lilas); --rideau-lapin: var(--prune); }
+html[data-rideau='1'] { --rideau-fond: var(--pervenche); --rideau-lapin: var(--prune); }
+html[data-rideau='2'] { --rideau-fond: var(--beurre); --rideau-lapin: var(--prune); }
+html[data-rideau='3'] { --rideau-fond: var(--prune); --rideau-lapin: var(--beurre); }
+html[data-rideau='4'] { --rideau-fond: var(--prune); --rideau-lapin: var(--lilas); }
+html[data-rideau='5'] { --rideau-fond: var(--pervenche); --rideau-lapin: var(--paper); }
 .rideau { position: fixed; inset: 0; z-index: 300; pointer-events: none; }
 .rideau__fond {
   position: absolute;
   inset: 0;
-  background: var(--lilas);
+  background: var(--rideau-fond);
   clip-path: circle(0% at 50% 50%);
 }
 .rideau__lapin {
@@ -56,10 +55,47 @@
   top: 50%;
   width: clamp(7rem, 20vmin, 12rem);
   margin: calc(clamp(7rem, 20vmin, 12rem) / -2) 0 0 calc(clamp(7rem, 20vmin, 12rem) / -2);
-  color: var(--prune);
+  color: var(--rideau-lapin);
   visibility: hidden;
 }
 .rideau__lapin .lapin { display: block; width: 100%; }
 /* Arrivée par une transition : l'écran est déjà couvert au premier affichage */
 .rideau-ferme .rideau__fond { clip-path: circle(150% at 50% 50%); }
 .rideau-ferme .rideau__lapin { visibility: visible; }
+
+/* ---- Page 404 (src/app/global-not-found.jsx) ------------------------------
+   Mon ancien lapin en grand, lilas, à côté du message ; le texte anglais
+   remplace le français sous /en/ */
+.p404 { display: grid; align-items: center; min-height: 70svh; padding-block: var(--space-2xl); }
+.p404__grille { display: grid; gap: var(--space-xl); align-items: center; justify-items: start; }
+@media (min-width: 48rem) { .p404__grille { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: var(--space-2xl); } }
+.p404__lapin {
+  justify-self: center;
+  width: min(100%, 22rem);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--lilas);
+  cursor: pointer;
+}
+@media (max-width: 47.99rem) { .p404__lapin { width: min(60%, 13rem); } .p404 { min-height: 0; } }
+.p404__lapin .lapin { display: block; width: 100%; rotate: -8deg; transition: rotate 0.4s var(--ease); }
+.p404__lapin:hover .lapin { rotate: 4deg; }
+.p404__lapin:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 6px; border-radius: 1rem; }
+.p404__code {
+  display: inline-block;
+  padding: 0.35em 0.7em 0.25em;
+  border-radius: 3px;
+  background: var(--beurre);
+  color: var(--prune);
+  font-family: var(--font-bumper);
+  font-size: var(--step-1);
+  font-weight: 700;
+  line-height: 1;
+  rotate: -3deg;
+}
+.p404__titre { margin-block: var(--space-s) var(--space-s); color: var(--prune); font-size: var(--step-6); line-height: 1; letter-spacing: -0.02em; }
+.p404__actions { margin-block-start: var(--space-l); }
+.p404--en { display: none; }
+.p404-en .p404--en { display: revert; }
+.p404-en .p404--fr { display: none; }

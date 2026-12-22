@@ -520,24 +520,37 @@ a:hover { text-decoration-color: currentColor; }
   text-decoration: none;
 }
 
-/* Mascotte : mon lapin en linogravure (tracé de mon tampon). L'image sert de
-   masque, donc il prend la couleur du texte */
+/* Mascotte : mon lapin, vectorisé depuis mes tampons en linogravure. L'image
+   sert de masque, donc il prend la couleur du texte. Trois expressions, sur
+   la même toile (on peut passer de l'une à l'autre sans que le lapin bouge) :
+   calme (yeux ovales, le logo), rieur (> <), clin (clin d'œil),
+   plus mes deux premiers lapins : ancien (l'ancien logo) et lino (version granuleuse).
+   data-tete="…" sur .lapin change l'expression (voir main.js) */
 .lapin {
   display: inline-block;
   flex-shrink: 0;
-  aspect-ratio: 1211 / 1175;
+  aspect-ratio: 388 / 452;
   background: currentColor;
-  -webkit-mask: url('/images/mascotte/lapin-logo.svg') center / contain no-repeat;
-  mask: url('/images/mascotte/lapin-logo.svg') center / contain no-repeat;
+  -webkit-mask: url('/images/mascotte/lapin-calme.svg') center / contain no-repeat;
+  mask: url('/images/mascotte/lapin-calme.svg') center / contain no-repeat;
 }
-.lapin--grain {
-  -webkit-mask-image: url('/images/mascotte/lapin-lino.svg');
-  mask-image: url('/images/mascotte/lapin-lino.svg');
-}
-.site-logo .lapin { width: 1.55em; margin-inline-end: 0.3em; transition: rotate 0.4s var(--ease), scale 0.4s var(--ease); }
+.lapin[data-tete='rieur'] { -webkit-mask-image: url('/images/mascotte/lapin-rieur.svg'); mask-image: url('/images/mascotte/lapin-rieur.svg'); }
+.lapin[data-tete='clin'] { -webkit-mask-image: url('/images/mascotte/lapin-clin.svg'); mask-image: url('/images/mascotte/lapin-clin.svg'); }
+/* Mes deux premiers lapins (l'ancien logo et sa version granuleuse) : plus larges,
+   ils sont posés en bas de la même boîte pour ne pas flotter */
+.lapin:is([data-tete='ancien'], [data-tete='lino']) { -webkit-mask-position: center bottom; mask-position: center bottom; }
+.lapin[data-tete='ancien'] { -webkit-mask-image: url('/images/mascotte/lapin-logo.svg'); mask-image: url('/images/mascotte/lapin-logo.svg'); }
+.lapin[data-tete='lino'] { -webkit-mask-image: url('/images/mascotte/lapin-lino.svg'); mask-image: url('/images/mascotte/lapin-lino.svg'); }
+/* Les trois autres expressions sont chargées dès l'arrivée (Squelette.jsx),
+   pour qu'elles s'affichent sans délai au premier changement */
+.lapins-precharges { position: fixed; left: 0; top: 0; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
+.lapins-precharges .lapin { width: 1px; }
+/* Logo : clin d'œil au survol */
+.site-logo:hover .lapin { -webkit-mask-image: url('/images/mascotte/lapin-clin.svg'); mask-image: url('/images/mascotte/lapin-clin.svg'); }
+.site-logo .lapin { width: 1.3em; margin-inline-end: 0.3em; transition: rotate 0.4s var(--ease), scale 0.4s var(--ease); }
 @media (prefers-reduced-motion: no-preference) {
   /* Coup de tampon au survol */
-  .site-logo:hover .lapin { rotate: -12deg; scale: 1.12; }
+  .site-logo:hover .lapin { rotate: -10deg; scale: 1.1; }
 }
 
 .site-logo__mark {

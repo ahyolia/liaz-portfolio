@@ -55,7 +55,7 @@ const [plex400, plex600, plex700, condensed700, timbre, miniMoi, coq, lapinSvg] 
   lire('public/images/perso/stickers/timbre.png'),
   lire('public/images/perso/stickers/mini-moi-couronne.png'),
   lire('public/images/perso/stickers/coq.png'),
-  lire('public/images/mascotte/lapin-logo.svg'),
+  lire('public/images/mascotte/lapin-calme.svg'),
 ]);
 const png = (b) => `data:image/png;base64,${b.toString('base64')}`;
 // Le lapin du logo, en prune
@@ -102,7 +102,7 @@ function apercu(t) {
     // Colonne texte
     h('div', { key: 'texte', style: { display: 'flex', flexDirection: 'column', width: 600 } }, [
       h('div', { key: 'logo', style: { display: 'flex', alignItems: 'center', color: c.prune, fontWeight: 700, fontSize: 30 } }, [
-        h('img', { key: 'l', src: lapin, width: 46, height: 45, style: { marginRight: 10 } }),
+        h('img', { key: 'l', src: lapin, width: 40, height: 47, style: { marginRight: 10 } }),
         'liazfolio',
       ]),
       h('div', { key: 'nom', style: { display: 'flex', flexDirection: 'column', marginTop: 110, color: c.prune, fontWeight: 700, fontSize: 76, lineHeight: 0.98, letterSpacing: '-0.03em', whiteSpace: 'nowrap' } }, [

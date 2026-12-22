@@ -81,7 +81,7 @@ export default function Header({ lang = 'fr' }) {
           <a className="site-menu__contact" href={`${chemin(lang, '/a-propos/')}#contact`}>{ui.contact}</a>
           <a className="btn btn--ghost" href="/cv/CV.pdf" download>{ui.monCv}</a>
         </p>
-        <span className="site-menu__lapin lapin lapin--grain" aria-hidden="true"></span>
+        <span className="site-menu__lapin lapin" data-tete="clin" aria-hidden="true"></span>
       </div>
     </header>
   );

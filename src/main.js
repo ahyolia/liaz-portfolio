@@ -638,20 +638,25 @@ function initLapinFooter() {
   const bouton = document.querySelector('[data-lapin-saut]');
   if (!bouton) return;
   const lapin = bouton.querySelector('.lapin');
-  const couleurs = ['#F2C230', '#7FCBA4', '#F49AC1', '#7DB8E8'];
+  // Couleurs de la palette (jaune beurre, lilas, pervenche, ivoire) ; à chaque
+  // saut il change de couleur et retombe avec un autre de mes lapins
+  // (les trois expressions, puis l'ancien logo et sa version granuleuse)
+  const couleurs = ['#F2D46B', '#CDB9DC', '#B4BFDF', '#F5EEE3', '#CDB9DC'];
+  const tetes = ['calme', 'clin', 'rieur', 'ancien', 'lino'];
   let n = 0;
   let enLair = false;
 
   bouton.addEventListener('click', () => {
     n = (n + 1) % couleurs.length;
-    if (prefersReducedMotion) { bouton.style.color = couleurs[n]; return; }
+    if (prefersReducedMotion) { bouton.style.color = couleurs[n]; visage(lapin, tetes[n]); return; }
     if (enLair) return;
     enLair = true;
     jouer('pop');
     gsap.timeline({ onComplete: () => { enLair = false; } })
       .to(lapin, { scaleY: 0.75, scaleX: 1.15, duration: 0.1, ease: 'power2.out', transformOrigin: '50% 100%' })
+      .call(() => visage(lapin, 'rieur'))
       .to(lapin, { y: -110, scaleY: 1.1, scaleX: 0.92, rotation: 360, duration: 0.42, ease: 'power2.out' })
-      .call(() => { bouton.style.color = couleurs[n]; }, null, '-=0.2')
+      .call(() => { bouton.style.color = couleurs[n]; visage(lapin, tetes[n]); }, null, '-=0.2')
       .to(lapin, { y: 0, scaleY: 1, scaleX: 1, duration: 0.32, ease: 'power2.in' })
       .call(() => jouer('pose'))
       .to(lapin, { scaleY: 0.85, scaleX: 1.1, duration: 0.08, yoyo: true, repeat: 1, ease: 'power1.out' })
@@ -659,42 +664,57 @@ function initLapinFooter() {
   });
 }
 
+// Page 404 : au clic, mon ancien lapin saute et passe de sa version nette à
+// sa version granuleuse (et inversement)
+function initLapin404() {
+  const bouton = document.querySelector('[data-lapin-404]');
+  if (!bouton) return;
+  const lapin = bouton.querySelector('.lapin');
+  const changer = () => { lapin.dataset.tete = lapin.dataset.tete === 'lino' ? 'ancien' : 'lino'; };
+  let enLair = false;
+  bouton.addEventListener('click', () => {
+    if (prefersReducedMotion) { changer(); return; }
+    if (enLair) return;
+    enLair = true;
+    jouer('pop');
+    gsap.timeline({ onComplete: () => { enLair = false; } })
+      .to(lapin, { scaleY: 0.8, scaleX: 1.1, duration: 0.1, ease: 'power2.out', transformOrigin: '50% 100%' })
+      .to(lapin, { y: -70, scaleY: 1.08, scaleX: 0.95, rotation: -20, duration: 0.35, ease: 'power2.out' })
+      .call(changer)
+      .to(lapin, { y: 0, scaleY: 1, scaleX: 1, rotation: 0, duration: 0.3, ease: 'power2.in' })
+      .call(() => jouer('pose'))
+      .to(lapin, { scaleY: 0.88, scaleX: 1.08, duration: 0.08, yoyo: true, repeat: 1 });
+  });
+}
+
 // ---- Effets communs à tout le site ------------------------------------------
 
-// Curseur : une étoile qui suit la souris et un anneau qui la rattrape,
-// grossit sur les liens et les boutons
+// Curseur : la flèche normale ; sur un lien ou un bouton, mon petit lapin
+// apparaît à côté et fait un clin d'œil, au clic il plisse les yeux et s'écrase.
+// Sur le pied de page prune, il passe en jaune beurre pour rester visible.
 function initCurseur() {
   if (!window.matchMedia('(pointer: fine)').matches) return;
-  const etoile = document.createElement('div');
-  etoile.className = 'curseur';
-  etoile.setAttribute('aria-hidden', 'true');
-  etoile.innerHTML = '<svg viewBox="8 8 48 48"><polygon points="32,12.5 37.6,25.8 52,27 41,36.4 44.3,50.5 32,43 19.7,50.5 23,36.4 12,27 26.4,25.8" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg>';
-  const anneau = document.createElement('div');
-  anneau.className = 'curseur-anneau';
-  anneau.setAttribute('aria-hidden', 'true');
-  document.body.append(etoile, anneau);
+  const compagnon = document.createElement('div');
+  compagnon.className = 'curseur-lapin';
+  compagnon.setAttribute('aria-hidden', 'true');
+  compagnon.innerHTML = '<span class="lapin" data-tete="clin"></span>';
+  document.body.append(compagnon);
+  const tete = compagnon.firstElementChild;
 
-  const eX = gsap.quickTo(etoile, 'x', { duration: 0.12, ease: 'power3' });
-  const eY = gsap.quickTo(etoile, 'y', { duration: 0.12, ease: 'power3' });
-  const aX = gsap.quickTo(anneau, 'x', { duration: 0.45, ease: 'power3' });
-  const aY = gsap.quickTo(anneau, 'y', { duration: 0.45, ease: 'power3' });
-
+  const x = gsap.quickTo(compagnon, 'x', { duration: 0.25, ease: 'power3' });
+  const y = gsap.quickTo(compagnon, 'y', { duration: 0.25, ease: 'power3' });
   document.addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse') return;
-    eX(e.clientX); eY(e.clientY);
-    aX(e.clientX); aY(e.clientY);
-    etoile.classList.add('est-visible');
-    anneau.classList.add('est-visible');
+    x(e.clientX); y(e.clientY);
   });
-  document.documentElement.addEventListener('pointerleave', () => {
-    etoile.classList.remove('est-visible');
-    anneau.classList.remove('est-visible');
-  });
-
   document.addEventListener('pointerover', (e) => {
     const lien = e.target.closest('a, button, [role="button"], summary, label, select');
-    anneau.classList.toggle('sur-lien', Boolean(lien));
+    compagnon.classList.toggle('est-visible', Boolean(lien) && !e.target.closest('.rideau'));
+    compagnon.classList.toggle('sur-fonce', Boolean(e.target.closest('.site-footer, .bumper--prune, .site-menu__bouton[aria-expanded="true"]')));
   });
+  document.documentElement.addEventListener('pointerleave', () => compagnon.classList.remove('est-visible'));
+  document.addEventListener('pointerdown', () => { visage(tete, 'rieur'); compagnon.classList.add('appuie'); });
+  document.addEventListener('pointerup', () => { visage(tete, 'clin'); compagnon.classList.remove('appuie'); });
 }
 
 // Boutons « magnétiques » : ils se laissent attirer par la souris, puis
@@ -721,22 +741,33 @@ function initMagnetique() {
 // Transition de page : au clic, plein de lapins-stickers de couleur se collent
 // les uns sur les autres jusqu'à couvrir l'écran ; sur la page suivante, on
 // les retire un par un, du haut de la pile vers le bas.
+// Expressions du lapin (voir .lapin dans base.css) : calme, rieur, clin, ancien, lino
+const visage = (lapin, tete) => {
+  if (!lapin) return;
+  if (tete === 'calme') delete lapin.dataset.tete;
+  else lapin.dataset.tete = tete;
+};
+
 function initRideau() {
   const fond = document.querySelector('.rideau__fond');
   const lapin = document.querySelector('.rideau__lapin');
   if (!fond || !lapin) return;
+  const tete = lapin.querySelector('.lapin');
   const html = document.documentElement;
 
   if (html.classList.contains('rideau-ferme')) {
     gsap.set(fond, { clipPath: 'circle(150% at 50% 50%)' });
     gsap.set(lapin, { autoAlpha: 1 });
     html.classList.remove('rideau-ferme');
-    gsap.timeline({ delay: 0.1 })
-      // Le lapin saute hors de l'écran, puis le rond se referme
+    visage(tete, 'clin');
+    gsap.timeline({ delay: 0.25 })
+      // Arrivée : un clin d'œil, puis le lapin saute hors de l'écran (en riant) et le rond se referme
+      .call(() => visage(tete, 'rieur'))
       .to(lapin, { y: -30, duration: 0.18, ease: 'power2.out' })
       .to(lapin, { y: 40, scale: 0, duration: 0.25, ease: 'back.in(2)' })
       .to(fond, { clipPath: 'circle(0% at 50% 50%)', duration: 0.45, ease: 'power3.inOut' }, '-=0.1')
-      .set(lapin, { autoAlpha: 0, y: 0, scale: 1 });
+      .set(lapin, { autoAlpha: 0, y: 0, scale: 1 })
+      .call(() => visage(tete, 'calme'));
   }
 
   // Retour arrière (page restaurée depuis le cache) : rien ne couvre la page
@@ -757,8 +788,15 @@ function initRideau() {
     if (/\.[a-z0-9]+$/i.test(url.pathname) && !url.pathname.endsWith('.html')) return;
 
     e.preventDefault();
-    try { sessionStorage.setItem('rideau', '1'); } catch { /* navigation privée */ }
+    // Couleurs tirées au hasard parmi 6 paires (voir effets.css), jamais deux fois
+    // la même de suite ; la page suivante les reprend pour refermer le rond
+    const avant = Number(html.dataset.rideau ?? 0);
+    const paire = String((avant + 1 + Math.floor(Math.random() * 5)) % 6);
+    html.dataset.rideau = paire;
+    try { sessionStorage.setItem('rideau', paire); } catch { /* navigation privée */ }
     jouer('page');
+    // Départ : le lapin plisse les yeux en sautant dans le rond
+    visage(tete, 'rieur');
     const x = `${e.clientX || innerWidth / 2}px`;
     const y = `${e.clientY || innerHeight / 2}px`;
     gsap.timeline({ onComplete: () => { location.href = url.href; } })
@@ -810,13 +848,20 @@ function initCoureur() {
   window.addEventListener('resize', placer);
   placer();
 
+  // Au clic : il rit en faisant un salto, puis fait un clin d'œil en retombant
+  const tete = lapin.querySelector('.lapin');
+  let calme;
   lapin.addEventListener('click', () => {
     jouer('pop');
+    clearTimeout(calme);
+    visage(tete, 'rieur');
     gsap.timeline()
       .to(lapin, { scaleY: 0.8, duration: 0.1, ease: 'power2.out' })
       .to(lapin, { y: -90, scaleY: 1.1, rotation: `+=${sens * 360}`, duration: 0.45, ease: 'power2.out' })
+      .call(() => visage(tete, 'clin'))
       .to(lapin, { y: 0, scaleY: 1, duration: 0.4, ease: 'bounce.out' })
-      .set(lapin, { rotation: 0 });
+      .set(lapin, { rotation: 0 })
+      .call(() => { calme = setTimeout(() => visage(tete, 'calme'), 1200); });
   });
 
   // Le pied de page a son propre lapin : celui-ci s'efface
@@ -983,5 +1028,6 @@ requestAnimationFrame(() => requestAnimationFrame(() => {
 }));
 
 initLapinFooter();
+initLapin404();
 initBackToTop();
 

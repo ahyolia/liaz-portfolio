@@ -24,7 +24,7 @@ export default function CaseHero({ slug, eyebrow, titre, accroche, liens = [], l
     <header className="pj-hero" data-case-hero="">
       <div className="container">
         <nav className="pj-hero__retour" aria-label={ui.filAriane}>
-          <a className="lien-fleche" href={chemin(lang, '/projets/')}><span aria-hidden="true">←</span> {ui.projets}</a>
+          <a className="lien-fleche" href={chemin(lang, '/projets/')}><span className="fleche fleche--retour" aria-hidden="true">←</span>{ui.projets}</a>
         </nav>
 
         <div className="pj-hero__grille">

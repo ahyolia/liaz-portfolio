@@ -9,7 +9,7 @@ export default function Coureur({ lang = 'fr' }) {
   return (
     <div className="coureur" data-coureur="">
       <button type="button" className="coureur__lapin" data-coureur-lapin="" aria-label={TEXTES[lang].coureur}>
-        <span className="lapin lapin--grain" aria-hidden="true"></span>
+        <span className="lapin" aria-hidden="true"></span>
       </button>
     </div>
   );

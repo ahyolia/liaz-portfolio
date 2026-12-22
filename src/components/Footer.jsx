@@ -24,7 +24,7 @@ export default function Footer({ lang = 'fr' }) {
           {/* Ma mascotte : au clic elle saute, fait un salto et change de couleur
                (initLapinFooter dans src/main.js) */}
           <button type="button" className="site-footer__lapin" data-lapin-saut="" aria-label={ui.lapinSaut}>
-            <span className="lapin lapin--grain" aria-hidden="true"></span>
+            <span className="lapin" aria-hidden="true"></span>
           </button>
           <div>
             <p className="site-footer__nom">Camélia Amin Handoyo</p>

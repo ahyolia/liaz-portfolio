@@ -7,6 +7,9 @@ const nextConfig = {
   trailingSlash: true,
   // Pas d'optimisation d'image côté serveur (impossible en export statique)
   images: { unoptimized: true },
+  // Page 404 commune au français et à l'anglais (src/app/global-not-found.jsx) :
+  // le site a deux layouts racines, (fr) et (en)
+  experimental: { globalNotFound: true },
 };
 
 export default nextConfig;

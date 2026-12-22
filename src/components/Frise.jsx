@@ -39,7 +39,7 @@ export default function Frise({ etapes, lang = 'fr' }) {
                     <p>{m.texte}</p>
                     {m.liens?.length > 0 && (
                       <p className="poste__liens">
-                        {m.liens.map((l) => <a key={l.href} className="lien-fleche" href={l.href}>{l.titre} <span aria-hidden="true">→</span></a>)}
+                        {m.liens.map((l) => <a key={l.href} className="lien-fleche" href={l.href}>{l.titre}<span className="fleche" aria-hidden="true">→</span></a>)}
                       </p>
                     )}
                   </li>

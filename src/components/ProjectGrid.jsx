@@ -72,7 +72,10 @@ export default function ProjectGrid({ lang = 'fr' }) {
       // La barre s'étire en partant, puis se resserre sur le filtre
       .to(barre.current, { x, y, width: w, duration: 0.55, ease: 'elastic.out(1, 0.75)' }, 0)
       .fromTo(barre.current, { scaleY: 1 }, { scaleY: 0.5, duration: 0.15, yoyo: true, repeat: 1, ease: 'power1.inOut' }, 0);
-    gsap.timeline()
+    // Il plisse les yeux pendant le saut, et retrouve son air calme en se posant
+    const tete = lapin.current.querySelector('.lapin');
+    tete.dataset.tete = 'rieur';
+    gsap.timeline({ onComplete: () => { delete tete.dataset.tete; } })
       .to(lapin.current, { x: lx, duration: 0.5, ease: 'power1.inOut' }, 0)
       .to(lapin.current, { y: ly - 26, duration: 0.25, ease: 'power2.out' }, 0)
       .to(lapin.current, { y: ly, duration: 0.25, ease: 'power2.in' }, 0.25)
@@ -131,7 +134,7 @@ export default function ProjectGrid({ lang = 'fr' }) {
           </button>
         ))}
         <span ref={barre} className="project-filters__barre" aria-hidden="true"></span>
-        <span ref={lapin} className="project-filters__lapin" aria-hidden="true"><span className="lapin lapin--grain"></span></span>
+        <span ref={lapin} className="project-filters__lapin" aria-hidden="true"><span className="lapin"></span></span>
       </div>
 
       <p className="visually-hidden" aria-live="polite">{ui.projetsAffiches(nombre)}</p>

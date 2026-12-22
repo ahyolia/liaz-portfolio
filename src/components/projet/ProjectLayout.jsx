@@ -17,7 +17,7 @@ export default function ProjectLayout({ slug, lang = 'fr', children }) {
         {children}
 
         <nav className="container pj-suite" aria-label={ui.autresProjets}>
-          <a className="lien-fleche pj-suite__tous" href={chemin(lang, '/projets/')}><span aria-hidden="true">←</span> {ui.tousLesProjets}</a>
+          <a className="lien-fleche pj-suite__tous" href={chemin(lang, '/projets/')}><span className="fleche fleche--retour" aria-hidden="true">←</span>{ui.tousLesProjets}</a>
           {suivant && suivant.slug !== slug && (
             <a className="pj-suite__suivant" href={lienProjet(suivant, lang)}>
               <span className="pj-suite__texte">
