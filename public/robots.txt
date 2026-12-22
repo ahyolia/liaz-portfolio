@@ -1,2 +1,4 @@
 User-agent: *
 Disallow: /academique
+
+Sitemap: https://liaz-portfolio.netlify.app/sitemap.xml

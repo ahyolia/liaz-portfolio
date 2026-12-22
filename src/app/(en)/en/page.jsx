@@ -8,7 +8,7 @@ const aLaUne = projetsALaUne.length > 2 ? [projetsALaUne.at(-1), ...projetsALaUn
 
 export const metadata = {
   title: 'Camélia Amin Handoyo — Portfolio',
-  description: 'Portfolio of Camélia Amin Handoyo, a BUT MMI student working across web development, graphic design and UX design.',
+  description: 'Portfolio of Camélia Amin Handoyo, front-end web developer and UI/UX designer in Nouméa, available for a fixed-term job from March to July 2027.',
   alternates: { languages: { fr: '/' } },
 };
 
@@ -53,21 +53,30 @@ export default function Page() {
           <div className="stack reveal" style={{ '--flow': 'var(--space-m)' }}>
             <div>
               <h2 id="titre-about" className="about-preview__title">Camélia?</h2>
-              <p className="about-preview__subtitle">Web developer &amp; designer</p>
+              <p className="about-preview__subtitle">Full-stack developer, focused on front-end &amp; UI/UX</p>
             </div>
             <p>
-              I'm a third-year <strong>BUT MMI</strong> student (a French bachelor's degree in multimedia and the web), specialising in <strong>web development</strong>.
-              Based in <strong>New Caledonia</strong>, I move between code, interface design and visual creation.
-              What I love is designing experiences that are both <strong>beautiful and useful</strong>, from the first sketch all the way to launch.
-              A big fan of manga and dramas, I feed my curiosity with pop culture
-              and I love <strong>taking apart the interfaces</strong> I come across to learn from them.
+              A <strong>BUT MMI</strong> graduate (a French bachelor's degree in multimedia and the web, web development and interactive devices track),
+              I'm finishing a year of <strong>work-study at Offratel (Lagoon)</strong> in front-end development and UI/UX.
+              Based in <strong>Nouméa</strong>, I code, design interfaces and create visuals.
+              I enjoy <strong>human contact</strong> and talking with the people I work for, so I can really understand what they need.
+              I need to know that what I build <strong>actually</strong> helps them.
+              A big fan of manga and dramas, I feed my curiosity with pop culture.
             </p>
             <p>
-              After my degree, I plan to continue my studies in <strong>human-computer interaction</strong> or <strong>experience design</strong>,
-              while staying open to <strong>job opportunities</strong>.
+              I'm looking for a <strong>fixed-term job in Nouméa from March to July 2027</strong>, as a <strong>web developer</strong> (front-end or full-stack)
+              or <strong>UI/UX designer</strong>, before moving to mainland France for a <strong>master's in digital creation</strong>
+              (human-computer interaction, graphic design, experience design…).
+            </p>
+            {/* Availability, as a sticky note: same info as on the CV */}
+            <p className="postit dispo">
+              <span className="dispo__titre">Available!</span>
+              <strong>Fixed-term, March to July 2027</strong>
+              <span>Nouméa and Greater Nouméa · full time</span>
             </p>
             <p className="cluster">
               <a className="btn" href="/cv/CV.pdf" download hrefLang="fr">Download my CV (in French)</a>
+              <a className="btn btn--ghost" href="/en/a-propos/#contact">Contact me</a>
               <a className="btn btn--ghost" href="/en/a-propos/#outils">My tools and software</a>
             </p>
           </div>

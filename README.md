@@ -33,8 +33,8 @@ npm run preview   # prévisualiser le build (sert le dossier out/)
 │   │   ├── page.jsx              Accueil (/)
 │   │   ├── projets/
 │   │   │   ├── page.jsx          Liste des projets (/projets/)
-│   │   │   ├── aima/page.jsx     Fiche projet Aïma (/projets/aima/)
-│   │   │   └── projet-exemple/page.jsx   Modèle de fiche projet
+│   │   │   └── aima/page.jsx     Fiche projet Aïma (/projets/aima/)
+│   │   ├── sitemap.js            sitemap.xml, généré au build à partir des pages
 │   │   ├── a-propos/page.jsx     Présentation, CV, contact
 │   │   ├── mentions-legales/page.jsx
 │   │   └── academique/           🔒 Volet académique
@@ -57,9 +57,12 @@ npm run preview   # prévisualiser le build (sert le dossier out/)
 │       ├── base.css              Reset, layout, header/footer, utilitaires
 │       ├── components.css        .receipt, .notebook, .postit, .tape, .band, .torn-top…
 │       └── sections.css          Sections des pages (accueil, À propos, fiches projet)
+├── modeles/
+│   └── fiche-projet.jsx          Modèle de fiche projet (hors de src/app/ : jamais publié)
 ├── public/                       Copié tel quel dans out/
 │   ├── robots.txt
 │   ├── favicon.svg
+│   ├── og/                       Images d'aperçu au partage d'un lien (npm run og)
 │   ├── icons.svg                 Sprite d'icônes (LinkedIn, mail, Instagram, Behance, GitHub)
 │   ├── images/
 │   └── cv/                       → y déposer CV.pdf
@@ -85,7 +88,7 @@ Le contenu de démonstration est marqué **« À REMPLACER »** (badge `.todo` e
 ## Ajouter une page projet
 
 1. Ajoute le projet dans `src/data/projets.js` (titre, année, cadre, résumé, tags, image). Il apparaît aussitôt sur la page Projets, dans le carrousel de l'accueil et dans le lien « Projet suivant » des fiches. L'ordre du tableau est l'ordre d'affichage.
-2. Duplique le dossier `src/app/projets/projet-exemple/` en `src/app/projets/<slug>/` (même `slug` que dans `projets.js`). La page sera en ligne sur `/projets/<slug>/`.
+2. Copie `modeles/fiche-projet.jsx` en `src/app/(fr)/projets/<slug>/page.jsx` (même `slug` que dans `projets.js`). La page sera en ligne sur `/projets/<slug>/` et ajoutée toute seule au `sitemap.xml`.
 3. Remplis les sections. Chacune est un composant de `src/components/projet/` qui reçoit son contenu en props :
 
    | Composant | Section | Props |
@@ -212,6 +215,12 @@ Logos : [Devicon](https://devicon.dev) (licence MIT) ; DaVinci Resolve et Spring
 - **Bord dentelé de ticket** : ajoute `torn-top` et/ou `torn-bottom` à un élément qui a une couleur `--band` (bandeaux, pied de page). Les dents débordent sur la section voisine.
 - **Icône** : `<svg className="icon" aria-hidden="true"><use href="/icons.svg#mail"></use></svg>`. Les icônes disponibles sont `linkedin`, `mail`, `instagram`, `behance`, `github` et `arrow`. Les logos et l'enveloppe sont des icônes pleines issues de [Font Awesome Free](https://fontawesome.com) (licence CC BY 4.0, crédit dans `public/icons.svg`). Pour en ajouter une, copie le `<path>` du SVG voulu dans un nouveau `<symbol>`. Pour une icône seule (sans texte visible), ajoute un texte `.visually-hidden` dans le lien.
 - **Carrousel** : `<ul className="carousel" data-carousel>` dans un `<div data-carousel-root>`, avec deux boutons `data-carousel-prev` / `data-carousel-next` (voir l'accueil). Le défilement s'aligne sur chaque carte, la page s'ouvre centrée sur la 2ᵉ carte, et la barre de défilement est masquée.
+
+## Partage et référencement
+
+- **Aperçu au partage** (LinkedIn, Messenger…) : chaque page reprend son `title` et sa `description` ; l'image commune est `public/og/apercu-fr.png` (ou `-en`), déclarée dans les deux layouts. Pour changer le texte ou la photo, modifie `scripts/generer-apercu-og.mjs` puis lance `npm run og`.
+- **sitemap.xml** : généré par `src/app/sitemap.js`, il liste toutes les pages publiques et leur version anglaise. Rien à faire quand tu ajoutes une page.
+- **Changement de domaine** : modifie `src/data/site.js` et la ligne `Sitemap:` de `public/robots.txt`.
 
 ## Animations et accessibilité
 

@@ -1,8 +1,10 @@
-// MODÈLE DE FICHE PROJET
-// 1. Dupliquer ce fichier en src/app/projets/<slug>/page.jsx
+// MODÈLE DE FICHE PROJET : hors de src/app/, donc jamais publié.
+// 1. Copier ce fichier en src/app/(fr)/projets/<slug>/page.jsx (les imports
+//    ci-dessous sont écrits pour cet emplacement)
 // 2. Ajouter le projet dans src/data/projets.js (même slug) : il apparaît
 //    alors sur l'accueil, la page Projets et dans « Projet suivant »
-// 3. Remplacer les contenus ci-dessous. Exemple complet : src/app/projets/aima/page.jsx
+// 3. Remplacer les contenus ci-dessous. Exemple complet : src/app/(fr)/projets/aima/page.jsx
+// 4. Version anglaise : src/app/(en)/en/projets/<slug>/page.jsx
 // Une section inutile se supprime simplement (ex. pas de <Questions>).
 // Les champs texte, reponse, accroche et intro acceptent du HTML simple.
 import ProjectLayout from '../../../../components/projet/ProjectLayout';

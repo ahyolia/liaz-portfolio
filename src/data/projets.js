@@ -2,7 +2,7 @@
 // le carrousel de l'accueil et la navigation « Projet suivant » des fiches.
 // L'ordre du tableau = l'ordre d'affichage. Ajouter un projet ici suffit
 // pour qu'il apparaisse partout ; sa fiche détaillée se crée dans
-// src/app/(fr)/projets/<slug>/page.jsx (copier projet-exemple/page.jsx),
+// src/app/(fr)/projets/<slug>/page.jsx (copier modeles/fiche-projet.jsx),
 // et sa version anglaise dans src/app/(en)/en/projets/<slug>/page.jsx.
 //
 // Champs :

@@ -2,7 +2,7 @@ import ProjectGrid from '../../../components/ProjectGrid';
 
 export const metadata = {
   title: "Projets — Camélia Amin Handoyo",
-  description: "Sélection de projets web et design de Camélia Amin Handoyo. À REMPLACER.",
+  description: "Sélection de projets en développement web, UI/UX design et création visuelle de Camélia Amin Handoyo.",
 };
 
 export default function Page() {

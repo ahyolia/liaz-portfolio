@@ -10,7 +10,7 @@ const aLaUne = projetsALaUne.length > 2 ? [projetsALaUne.at(-1), ...projetsALaUn
 
 export const metadata = {
   title: "Camélia Amin Handoyo — Portfolio",
-  description: "Portfolio de Camélia Amin Handoyo, étudiante en BUT MMI, entre développement web, graphisme et UX design.",
+  description: "Portfolio de Camélia Amin Handoyo, développeuse web front-end et designer UI/UX à Nouméa, disponible en CDD de mars à juillet 2027.",
 };
 
 export default function Page() {
@@ -55,21 +55,30 @@ export default function Page() {
           <div className="stack reveal" style={{ "--flow": "var(--space-m)" }}>
             <div>
               <h2 id="titre-about" className="about-preview__title">Camélia ?</h2>
-              <p className="about-preview__subtitle">Développeuse web &amp; designer</p>
+              <p className="about-preview__subtitle">Développeuse fullstack, spécialité front-end &amp; UI/UX</p>
             </div>
             <p>
-              Je suis une étudiante en 3<sup>e</sup> année de <strong>BUT MMI</strong>, spécialisée dans le <strong>développement web</strong>.
-              Basée en <strong>Nouvelle-Calédonie</strong>, je navigue entre le code, le design d'interface et la création visuelle.
-              Ce qui me plaît, c'est de concevoir des expériences à la fois <strong>belles et utiles</strong>, du premier croquis jusqu'à la mise en ligne.
-              Fan de mangas et de dramas, je nourris ma curiosité de culture pop
-              et j'adore <strong>décortiquer les interfaces</strong> que je croise pour m'en inspirer.
+              Diplômée d'un <strong>BUT MMI</strong> (parcours Développement web et dispositifs interactifs),
+              je termine une année d'<strong>alternance chez Offratel (Lagoon)</strong> en développement front-end et UI/UX.
+              Basée à <strong>Nouméa</strong>, je code, conçois des interfaces et crée des visuels.
+              J'aime le <strong>contact humain</strong> et échanger avec les personnes pour qui je travaille, pour bien comprendre leur besoin.
+              J'ai besoin de savoir que ce que je construis leur sert <strong>vraiment</strong>.
+              Fan de mangas et de dramas, je nourris ma curiosité de culture pop.
             </p>
             <p>
-              Après mon BUT, j'envisage de poursuivre mes études en <strong>interaction humain-machine</strong> ou en <strong>design d'expérience</strong>,
-              tout en restant ouverte aux <strong>opportunités professionnelles</strong>.
+              Je recherche un <strong>CDD à Nouméa de mars à juillet 2027</strong>, comme <strong>développeuse web</strong> (front-end ou full-stack)
+              ou <strong>designer UI/UX</strong>, avant de partir en métropole pour un <strong>master en création numérique</strong>
+              (interaction humain-machine, design graphique, design d'expérience…).
+            </p>
+            {/* Disponibilité, en post-it : même info que l'encart du CV */}
+            <p className="postit dispo">
+              <span className="dispo__titre">Disponible !</span>
+              <strong>CDD de mars à juillet 2027</strong>
+              <span>Nouméa et Grand Nouméa · temps plein</span>
             </p>
             <p className="cluster">
               <a className="btn" href="/cv/CV.pdf" download>Télécharger mon CV</a>
+              <a className="btn btn--ghost" href="/a-propos/#contact">Me contacter</a>
               <a className="btn btn--ghost" href="/a-propos/#outils">Mes outils et logiciels</a>
             </p>
           </div>

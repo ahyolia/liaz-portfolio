@@ -161,6 +161,25 @@
   .about-preview__inner { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
 }
 
+/* Post-it « Disponible ! » : le titre en manuscrit, les dates en texte normal
+   pour qu'elles se lisent au premier coup d'œil (encre sur jaune ≈ 7,9:1) */
+.dispo {
+  display: grid;
+  gap: var(--space-3xs);
+  width: fit-content;
+  margin-inline-start: var(--space-2xs);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.35;
+}
+.dispo__titre {
+  font-family: var(--font-hand);
+  font-size: var(--step-2);
+  line-height: 1;
+  color: var(--color-accent);
+}
+.dispo strong { font-size: var(--step-1); }
+
 /* ---- À propos : cahier + polaroids ------------------------------------- */
 .about-intro {
   display: grid;
@@ -1107,9 +1126,11 @@ img.process-step__visual--card {
    ========================================================================= */
 
 /* Flottement doux ; --ty conserve un décalage vertical de départ */
+/* --ax : recalage horizontal (en % de l'élément), utilisé sur mobile pour
+   garder les stickers dans la scène */
 @keyframes float {
-  from { translate: 0 var(--ty, 0px); }
-  to   { translate: 0 calc(var(--ty, 0px) - 14px); }
+  from { translate: calc(-1 * var(--ax, 0%)) var(--ty, 0px); }
+  to   { translate: calc(-1 * var(--ax, 0%)) calc(var(--ty, 0px) - 14px); }
 }
 
 @keyframes blob {
@@ -1658,7 +1679,14 @@ img.process-step__visual--card {
   /* Expériences : le logo passe au-dessus de l'intitulé du poste */
   .xp__tete { flex-direction: column; align-items: flex-start; gap: var(--space-2xs); }
   .xp__logo { width: auto; height: 2.75rem; place-items: start; }
-  .floaty.sticker { white-space: normal; }
+  /* Stickers : ancrés en fonction de --x (à 70 %, le sticker est décalé de
+     70 % de sa propre largeur), ils restent entiers dans la scène sans
+     passer à la ligne mot par mot */
+  .floaty.sticker { --ax: var(--x, 0%); translate: calc(-1 * var(--ax)) 0; width: max-content; max-width: 100%; white-space: normal; text-wrap: balance; }
+  /* N° de fiche : sous la scène, dans la marge du bas, pour ne plus être
+     recouvert par les stickers */
+  .case-hero { padding-block-end: calc(var(--space-l) + 1.5rem); }
+  .case-hero__num { bottom: var(--space-s); right: var(--space-m); }
   .contact-zone__stamp { right: -0.25rem; width: 5.5rem; }
 }
 

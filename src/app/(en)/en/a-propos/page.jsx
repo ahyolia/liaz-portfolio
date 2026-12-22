@@ -6,7 +6,7 @@ import { formationsEn } from '../../../../data/formations';
 
 export const metadata = {
   title: "About — Camélia Amin Handoyo",
-  description: "Introduction, background, CV and contact details of Camélia Amin Handoyo, a BUT MMI student in New Caledonia.",
+  description: "Introduction, background, CV and contact details of Camélia Amin Handoyo, a BUT MMI graduate available for a fixed-term job in Nouméa from March to July 2027.",
   alternates: { languages: { fr: "/a-propos/" } },
 };
 
@@ -25,8 +25,9 @@ export default function Page() {
             <div className="notebook stack reveal">
               <h2 id="presentation">In a few lines</h2>
               <p>
-                I'm Camélia, a third-year BUT MMI student (a French bachelor's degree in multimedia and the web)
-                on the <span className="hl">Web development and interactive devices</span> track, in New Caledonia.
+                I'm Camélia, a BUT MMI graduate (a French bachelor's degree in multimedia and the web)
+                from the <span className="hl">Web development and interactive devices</span> track, in Nouméa.
+                I'm finishing a year of work-study at Offratel (Lagoon) as a front-end developer and UI/UX designer, until February 2027.
                 I chose MMI because I love understanding how things work just as much as making them look good,
                 and the web is where the two meet.
               </p>
@@ -36,8 +37,9 @@ export default function Page() {
                 of testing every interface I come across, to understand what makes it pleasant (or frustrating!).
               </p>
               <p>
-                Next, I'd like to continue my studies in human-computer interaction or experience design,
-                while staying open to job opportunities.
+                I'm looking for a <strong>fixed-term job in Nouméa from March to July 2027</strong>, in web development (front-end or full-stack)
+                or UI/UX design. After that, I'm moving to mainland France for a master's in digital creation
+                (human-computer interaction, graphic design, experience design…).
               </p>
               <p className="annotation">I love testing video game interfaces… playing them, not so much, I lose all the time 😅</p>
             </div>
@@ -192,7 +194,7 @@ export default function Page() {
           <div className="contact-zone__texte stack reveal" style={{ "--flow": "var(--space-m)" }}>
             <p className="eyebrow">Contact</p>
             <h2 id="contact" className="contact-zone__titre">Shall we talk?</h2>
-            <p className="contact-zone__intro">An opportunity, a question, a project? Write to me, I'll be happy to reply.</p>
+            <p className="contact-zone__intro">Available for a fixed-term job in Nouméa from March to July 2027. An opportunity, a question, a project? Write to me, I'll be happy to reply.</p>
             <a className="contact-zone__mail" href="mailto:camhdyo@gmail.com">
               <svg className="icon" aria-hidden="true"><use href="/icons.svg#mail"></use></svg>
               camhdyo@gmail.com

@@ -5,7 +5,7 @@ import { formations } from '../../../data/formations';
 
 export const metadata = {
   title: "À propos — Camélia Amin Handoyo",
-  description: "Présentation, parcours, CV et contact de Camélia Amin Handoyo, étudiante en BUT MMI en Nouvelle-Calédonie.",
+  description: "Présentation, parcours, CV et contact de Camélia Amin Handoyo, diplômée d'un BUT MMI, disponible en CDD à Nouméa de mars à juillet 2027.",
 };
 
 export default function Page() {
@@ -23,8 +23,9 @@ export default function Page() {
             <div className="notebook stack reveal">
               <h2 id="presentation">En quelques lignes</h2>
               <p>
-                Je suis Camélia, une étudiante en 3<sup>e</sup> année de BUT MMI,
-                parcours <span className="hl">Développement web et dispositifs interactifs</span>, en Nouvelle-Calédonie.
+                Je suis Camélia, diplômée d'un BUT MMI,
+                parcours <span className="hl">Développement web et dispositifs interactifs</span>, à Nouméa.
+                Je termine une année d'alternance chez Offratel (Lagoon) comme développeuse front-end et UI/UX, jusqu'en février 2027.
                 J'ai choisi la MMI parce que j'aime autant comprendre comment les choses fonctionnent que soigner leur apparence,
                 et le web est l'endroit où les deux se rencontrent.
               </p>
@@ -34,8 +35,9 @@ export default function Page() {
                 de tester toutes les interfaces que je croise, pour comprendre ce qui les rend agréables (ou frustrantes !).
               </p>
               <p>
-                Aujourd'hui, j'aimerais poursuivre mes études en interaction humain-machine ou en design d'expérience,
-                tout en restant ouverte aux opportunités professionnelles.
+                Je recherche un <strong>CDD à Nouméa de mars à juillet 2027</strong>, en développement web (front-end ou full-stack)
+                ou en design UI/UX. Ensuite, je pars en métropole pour un master en création numérique
+                (interaction humain-machine, design graphique, design d'expérience…).
               </p>
               <p className="annotation">J'adore tester les interfaces des jeux vidéo… beaucoup moins y jouer, je perds tout le temps 😅</p>
             </div>
@@ -190,7 +192,7 @@ export default function Page() {
           <div className="contact-zone__texte stack reveal" style={{ "--flow": "var(--space-m)" }}>
             <p className="eyebrow">Contact</p>
             <h2 id="contact" className="contact-zone__titre">On en parle&nbsp;?</h2>
-            <p className="contact-zone__intro">Une opportunité, une question, un projet&nbsp;? Écris-moi, je réponds avec plaisir.</p>
+            <p className="contact-zone__intro">Disponible en CDD de mars à juillet 2027 à Nouméa. Une opportunité, une question, un projet&nbsp;? Écris-moi, je réponds avec plaisir.</p>
             <a className="contact-zone__mail" href="mailto:camhdyo@gmail.com">
               <svg className="icon" aria-hidden="true"><use href="/icons.svg#mail"></use></svg>
               camhdyo@gmail.com

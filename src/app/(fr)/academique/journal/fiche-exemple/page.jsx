@@ -24,7 +24,7 @@ export default function Page() {
       intro="Deux ou trois phrases : le projet, le cadre, et ce que la fiche démontre."
       meta={[
         { label: 'Mise à jour', valeur: <time dateTime="2026-01-01">01/01/2026</time> },
-        { label: 'Projet', valeur: <a href="/projets/projet-exemple/">Projet exemple</a> },
+        { label: 'Projet', valeur: <a href="/projets/aima/">Aïma</a> },
         { label: 'Cadre', valeur: 'SAÉ, BUT MMI 3' },
         { label: 'Équipe', valeur: 'Projet solo' },
         { label: 'AC visés', valeur: '2' },
