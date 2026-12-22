@@ -7,6 +7,7 @@ import Header from './Header';
 import Footer from './Footer';
 import BackToTop from './BackToTop';
 import Animations from './Animations';
+import InlineScript from './InlineScript';
 import { t } from '../i18n';
 
 export default function Squelette({ lang = 'fr', children }) {
@@ -18,10 +19,8 @@ export default function Squelette({ lang = 'fr', children }) {
              fermé si on arrive par une transition de page (.rideau-ferme, voir
              initRideau dans main.js). Rien de tout ça si l'utilisateur réduit les
              animations, et tout saute au bout de 4 s si le script ne se charge pas. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: "(function(){try{var p=location.pathname,en=/^\\/en(\\/|$)/.test(p),ua=navigator.userAgent;if(/bot|crawl|spider|slurp|lighthouse|preview/i.test(ua))return;var v=localStorage.getItem('langue');if(!v){var n=((navigator.languages&&navigator.languages[0])||navigator.language||'fr').toLowerCase();v=n.indexOf('fr')===0?'fr':'en'}if(v==='en'&&!en&&p.indexOf('/academique')!==0)location.replace('/en'+p+location.search+location.hash);else if(v==='fr'&&en)location.replace((p.replace(/^\\/en(?=\\/|$)/,'')||'/')+location.search+location.hash)}catch(e){}})();if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var h=document.documentElement;h.classList.add('anim-attente');try{var r=sessionStorage.getItem('rideau');if(r){h.classList.add('rideau-ferme');h.setAttribute('data-rideau',r);sessionStorage.removeItem('rideau')}}catch(e){}setTimeout(function(){h.classList.remove('anim-attente','rideau-ferme')},4000)}",
-          }}
+        <InlineScript
+          html={"(function(){try{var p=location.pathname,en=/^\\/en(\\/|$)/.test(p),ua=navigator.userAgent;if(/bot|crawl|spider|slurp|lighthouse|preview/i.test(ua))return;var v=localStorage.getItem('langue');if(!v){var n=((navigator.languages&&navigator.languages[0])||navigator.language||'fr').toLowerCase();v=n.indexOf('fr')===0?'fr':'en'}if(v==='en'&&!en&&p.indexOf('/academique')!==0)location.replace('/en'+p+location.search+location.hash);else if(v==='fr'&&en)location.replace((p.replace(/^\\/en(?=\\/|$)/,'')||'/')+location.search+location.hash)}catch(e){}})();if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var h=document.documentElement;h.classList.add('anim-attente');try{var r=sessionStorage.getItem('rideau');if(r){h.classList.add('rideau-ferme');h.setAttribute('data-rideau',r);sessionStorage.removeItem('rideau')}}catch(e){}setTimeout(function(){h.classList.remove('anim-attente','rideau-ferme')},4000)}"}
         />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
