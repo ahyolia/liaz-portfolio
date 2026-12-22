@@ -33,24 +33,17 @@ export const TEXTES = {
     uneTous: 'Voir tous les projets',
 
     aproposTitre: 'Camélia ?',
-    aproposMetier: 'Développeuse fullstack, spécialité front-end & UI/UX',
     photoAlt: "Camélia, souriante, fait un cœur avec ses mains à côté d'une rose géante",
     presentation: (
       <>
-        Diplômée d'un <strong>BUT MMI</strong> (parcours Développement web et dispositifs interactifs),
-        je termine une année d'<strong>alternance chez Offratel (Lagoon)</strong> en développement front-end et UI/UX.
-        Basée à <strong>Nouméa</strong>, je code, conçois des interfaces et crée des visuels.
-        J'aime le <strong>contact humain</strong> et échanger avec les personnes pour qui je travaille, pour bien comprendre leur besoin.
-        J'ai besoin de savoir que ce que je construis leur sert <strong>vraiment</strong>.
-        Fan de mangas et de dramas, je nourris ma curiosité de culture pop.
+        Diplômée d'un <strong>BUT MMI</strong>, je termine une année d'<strong>alternance chez Offratel (Lagoon)</strong>,
+        où je code et je dessine des interfaces. Ce que je préfère, c'est échanger avec les personnes pour qui je travaille
+        et comprendre leur besoin, pour que ce que je construis leur serve <strong>vraiment</strong>.
+        Le reste du temps, je lis des mangas, j'enchaîne les dramas et je teste toutes les interfaces que je croise.
       </>
     ),
-    recherche: (
-      <>
-        Je recherche un <strong>CDD à Nouméa de mars à juillet 2027</strong>, comme <strong>développeuse web</strong> (front-end ou full-stack)
-        ou <strong>designer UI/UX</strong>, avant de partir en métropole pour un <strong>master en création numérique</strong>.
-      </>
-    ),
+    recherche: <>Et si vous cherchez quelqu'un à <strong>Nouméa de mars à juillet 2027</strong>, je suis disponible en CDD !</>,
+    plusSurMoi: 'En savoir plus sur moi',
     contact: 'Me contacter',
     outils: 'Mes outils et logiciels',
     unePrec: 'Projet précédent',
@@ -87,24 +80,17 @@ export const TEXTES = {
     uneTous: 'See all projects',
 
     aproposTitre: 'Camélia?',
-    aproposMetier: 'Full-stack developer, focused on front-end & UI/UX',
     photoAlt: 'Camélia, smiling, making a heart with her hands next to a giant rose',
     presentation: (
       <>
-        A <strong>BUT MMI</strong> graduate (a French bachelor's degree in multimedia and the web, web development and interactive devices track),
-        I'm finishing a year of <strong>work-study at Offratel (Lagoon)</strong> in front-end development and UI/UX.
-        Based in <strong>Nouméa</strong>, I code, design interfaces and create visuals.
-        I enjoy <strong>human contact</strong> and talking with the people I work for, so I can really understand what they need.
-        I need to know that what I build <strong>actually</strong> helps them.
-        A big fan of manga and dramas, I feed my curiosity with pop culture.
+        A <strong>BUT MMI</strong> graduate, I'm finishing a year of <strong>work-study at Offratel (Lagoon)</strong>,
+        where I code and design interfaces. What I enjoy most is talking with the people I work for and understanding
+        what they need, so that what I build <strong>actually</strong> helps them.
+        The rest of the time, I read manga, binge dramas and test every interface I come across.
       </>
     ),
-    recherche: (
-      <>
-        I'm looking for a <strong>fixed-term job in Nouméa from March to July 2027</strong>, as a <strong>web developer</strong> (front-end or full-stack)
-        or <strong>UI/UX designer</strong>, before moving to mainland France for a <strong>master's in digital creation</strong>.
-      </>
-    ),
+    recherche: <>And if you're looking for someone in <strong>Nouméa from March to July 2027</strong>, I'm available for a fixed-term job!</>,
+    plusSurMoi: 'More about me',
     contact: 'Contact me',
     outils: 'My tools and software',
     unePrec: 'Previous project',

@@ -49,7 +49,7 @@ export const UI = {
     mentions: 'Mentions légales',
     confidentialite: 'Politique de confidentialité',
     hautDePage: 'Revenir en haut de la page',
-    contactBand: <>Intéressé(e) ?<br />Contactez-moi ^^</>,
+    contactBand: <>Intéressé(e) ?<br /><span style={{ whiteSpace: 'nowrap' }}>Contactez-moi ^^</span></>,
     email: 'E-mail',
     // Fiches projet
     autresProjets: 'Autres projets',

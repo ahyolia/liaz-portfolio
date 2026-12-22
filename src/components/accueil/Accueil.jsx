@@ -55,6 +55,7 @@ export default function Accueil({ lang = 'fr' }) {
                   </div>
                   <p className="project-card__cadre">{projet.cadre}</p>
                   <p className="project-card__resume">{projet.resume}</p>
+                  {projet.resultat && <p className="une__resultat">{projet.resultat}</p>}
                   <ul className="project-card__tags list-reset">{projet.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>
                 </div>
               </li>
@@ -82,16 +83,12 @@ export default function Accueil({ lang = 'fr' }) {
             <img src="/images/perso/photo-camelia.jpg" alt={t.photoAlt} width="1100" height="1320" loading="lazy" />
           </figure>
           <div className="stack reveal" style={{ '--flow': 'var(--space-m)' }}>
-            <div>
-              <h2 id="titre-apropos" className="apropos__titre">{t.aproposTitre}</h2>
-              <p className="apropos__metier">{t.aproposMetier}</p>
-            </div>
+            <h2 id="titre-apropos" className="apropos__titre">{t.aproposTitre}</h2>
             <p>{t.presentation}</p>
             <p>{t.recherche}</p>
             <p className="cluster">
               <a className="btn" href="/cv/CV.pdf" download hrefLang={t.cvLangue} data-magnetique="">{t.cv}</a>
-              <a className="btn btn--ghost" href={`${chemin(lang, '/a-propos/')}#contact`} data-magnetique="">{t.contact}</a>
-              <a className="btn btn--ghost apropos__outils" href={`${chemin(lang, '/a-propos/')}#outils`} data-magnetique="">{t.outils}</a>
+              <a className="btn btn--ghost" href={chemin(lang, '/a-propos/')} data-magnetique="">{t.plusSurMoi}</a>
             </p>
           </div>
         </div>

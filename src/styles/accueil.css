@@ -275,7 +275,7 @@
 }
 
 /* ---- Présentation ------------------------------------------------------- */
-.apropos { padding-block: var(--space-2xl) var(--space-3xl); }
+.apropos { padding-block: var(--space-2xl); }
 .apropos__grille { display: grid; gap: var(--space-xl); align-items: center; }
 @media (min-width: 48rem) {
   .apropos__grille { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); }
@@ -294,7 +294,7 @@
 
 
 /* ---- Bandeau contact : un grand bumper sticker ----------------------------- */
-.contact-band { padding-block: var(--space-2xl) var(--space-3xl); }
+.contact-band { padding-block: var(--space-m) var(--space-l); }
 .bumper--contact { --r: -1.5deg; }
 .bumper--contact {
   column-gap: var(--space-l);
@@ -417,4 +417,14 @@
 @media (min-width: 64rem) {
   .apropos .cluster { gap: 0.5rem; }
   .apropos .cluster .btn { padding-inline: 1em; font-size: 0.95rem; white-space: nowrap; }
+}
+
+/* Projets à la une : ce que le projet a donné, avec une coche */
+.une__resultat { color: var(--prune); font-weight: 700; font-size: var(--step--1); }
+.une__resultat::before { content: "✓"; margin-inline-end: 0.35em; color: #9C7FB3; }
+
+/* Téléphone : un seul bumper (la dispo) dans le haut de page, pour arriver
+   plus vite aux projets ; les deux autres restent sur grand écran */
+@media (max-width: 40rem) {
+  .hv .bumpers > :not(:first-child) { display: none; }
 }
