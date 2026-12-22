@@ -3,6 +3,7 @@
 import ProjectLayout from '../../../../../components/projet/ProjectLayout';
 import CaseHero from '../../../../../components/projet/CaseHero';
 import Contexte from '../../../../../components/projet/Contexte';
+import EnBref from '../../../../../components/projet/EnBref';
 import Questions from '../../../../../components/projet/Questions';
 import YouTube from '../../../../../components/projet/YouTube';
 import Demarche from '../../../../../components/projet/Demarche';
@@ -49,20 +50,29 @@ export default function Page() {
         <span className="floaty sticker sticker--aqua" data-depth="1.4" style={{ '--x': '70%', '--y': '84%', '--r': '6deg', '--size': 'auto', '--delay': '-2s' }}>Jury's favourite ♥</span>
       </CaseHero>
 
+      <EnBref
+        lang={lang}
+        points={[
+          { label: "The brief", texte: "A 4 to 6 minute web documentary for the Les Étincelles Calédoniennes contest, with NC la 1ère." },
+          { label: "My role", texte: "Project management, sound recording and interviews, paired with Geneviève Mekenese." },
+          { label: "The result", texte: "The film was broadcast by NC la 1ère and won the jury’s Coup de cœur award.", resultat: true },
+          { label: "Tools and year", texte: "ClickUp, Canva, lavalier mics and boom. 2026." },
+        ]}
+      />
+
       <Contexte
         lang={lang}
         outils={[
           { nom: 'Canva', icone: '/images/tools/canva.svg' },
           { nom: 'DaVinci Resolve', icone: '/images/tools/davinciresolve.svg' },
         ]}
-        fiche={[
-          { label: 'Setting', valeur: 'Les Étincelles Calédoniennes contest, NC la 1ère' },
-          { label: 'Year', valeur: '2026' },
-          { label: 'Team', valeur: 'Duo with Geneviève Mekenese' },
-          { label: 'My role', valeur: 'Project management, sound recording, interviews' },
-          { label: 'Tools', valeur: 'ClickUp, Canva, lavalier mics, boom pole' },
+        sommaire={[
+          { href: '#video', label: "The film" },
+          { href: '#demarche', label: "The process" },
+          { href: '#role', label: "My contribution" },
+          { href: '#galerie', label: "Pictures" },
+          { href: '#liens', label: "Links" },
         ]}
-        statut="Jury's Coup de cœur prize"
       >
         <p>For the <b><em>Les Étincelles Calédoniennes</em></b> contest, in partnership with NC la 1ère (New Caledonia's public TV channel), we had to make a <b>4 to 6 minute web documentary</b>, on a tight schedule broken up by work-study periods. I made it as a duo with Geneviève Mekenese.</p>
         <p>Our film follows <b>Mirella Avae</b>, a supervisor at the Apollinaire Anova high school in Païta. Educators are often underestimated, yet for her, this job is a natural extension of her role as a mother. An intimate portrait to shine a light on <span className="hl">the people who work behind the scenes</span>, and pay tribute to them.</p>

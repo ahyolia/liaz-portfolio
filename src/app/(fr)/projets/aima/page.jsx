@@ -3,6 +3,7 @@
 import ProjectLayout from '../../../../components/projet/ProjectLayout';
 import CaseHero from '../../../../components/projet/CaseHero';
 import Contexte from '../../../../components/projet/Contexte';
+import EnBref from '../../../../components/projet/EnBref';
 import Questions from '../../../../components/projet/Questions';
 import Demarche from '../../../../components/projet/Demarche';
 import Apport from '../../../../components/projet/Apport';
@@ -46,6 +47,15 @@ export default function Page() {
         <span className="floaty sticker" data-depth="2" style={{ "--x": "68%", "--y": "84%", "--r": "-8deg", "--size": "auto", "--delay": "-1s" }}>Nouvelle-Calédonie</span>
       </CaseHero>
 
+      <EnBref
+        points={[
+          { label: "Le besoin", texte: "Donner envie de faire un premier don de sang à l'ADSB-NC, puis de revenir." },
+          { label: "Mon rôle", texte: "Dev full-stack et refonte UI/UX, en binôme avec Geneviève Mekenese, dans une équipe de quatre." },
+          { label: "Le résultat", texte: "Aïma, une appli mobile (PWA) reliée à une API Laravel et à un backoffice. La V1 est en relecture.", resultat: true },
+          { label: "Outils et durée", texte: "React Native (Expo), Laravel 12, Filament, PostgreSQL, Docker, Figma. De février à octobre 2026." },
+        ]}
+      />
+
       <Contexte
         outils={[
           { nom: 'React Native', icone: '/images/tools/react.svg' },
@@ -56,14 +66,12 @@ export default function Page() {
           { nom: 'Dokploy', icone: '/images/tools/dokploy-noir.svg' },
           { nom: 'Git', icone: '/images/tools/git.svg' },
         ]}
-        fiche={[
-          { label: 'Client / cadre', valeur: 'ADSB-NC, SAÉ BUT MMI 3' },
-          { label: 'Durée', valeur: 'février → octobre 2026' },
-          { label: 'Équipe', valeur: '2 dev, 2 com' },
-          { label: 'Mon rôle', valeur: 'Dev full-stack et refonte UI/UX' },
-          { label: 'Outils', valeur: 'ClickUp, Figma, React Native (Expo), Laravel 12, Filament, PostgreSQL, Docker, Dokploy' },
+        sommaire={[
+          { href: '#demarche', label: "La démarche" },
+          { href: '#role', label: "Mon apport" },
+          { href: '#galerie', label: "Images" },
+          { href: '#liens', label: "Liens" },
         ]}
-        statut="V1 en relecture"
       >
         <p>Pendant notre troisième année de BUT MMI, on a travaillé avec l'<b>ADSB-NC</b>, l'<b>Association des Donneurs de Sang de Nouvelle-Calédonie</b>. Dans notre équipe de quatre, Geneviève Mekenese et moi étions au <b>développement</b>, tandis qu'Emmy Vergé et Hugo Galy s'occupaient de la <b>stratégie de communication</b>.</p>
         <p>Ensemble, on a imaginé <b>Aïma</b>, une <b>appli mobile</b> qu'on peut aussi installer depuis le navigateur (PWA). Elle est reliée à une <b>API Laravel</b> et à un <b>backoffice</b>, pour que l'association gère ses contenus en autonomie. Les Strat' UX ont rédigé les contenus, cadré le juridique et illustré les cartes, et notre binôme a <b>conçu le fonctionnement de l'appli</b> avant de la développer.</p>

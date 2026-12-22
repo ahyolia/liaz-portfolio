@@ -3,6 +3,7 @@
 import ProjectLayout from '../../../../components/projet/ProjectLayout';
 import CaseHero from '../../../../components/projet/CaseHero';
 import Contexte from '../../../../components/projet/Contexte';
+import EnBref from '../../../../components/projet/EnBref';
 import Demarche from '../../../../components/projet/Demarche';
 import Apport from '../../../../components/projet/Apport';
 import Galerie from '../../../../components/projet/Galerie';
@@ -41,6 +42,15 @@ export default function Page() {
         <span className="floaty sticker sticker--aqua" data-depth="1.4" style={{ '--x': '72%', '--y': '84%', '--r': '6deg', '--size': 'auto', '--delay': '-2s' }}>Shuffle !</span>
       </CaseHero>
 
+      <EnBref
+        points={[
+          { label: "La consigne", texte: "Utiliser une API publique et construire une scène 3D pour l'illustrer, en cours de développement front." },
+          { label: "Mon rôle", texte: "Conception, design et développement, seule." },
+          { label: "Le résultat", texte: "Une île flottante où chaque étoile révèle une carte Pokémon en 3D. Le site est en ligne.", resultat: true },
+          { label: "Outils et durée", texte: "React, Vite, Three.js (React Three Fiber), API TCGdex, Web Audio. De septembre à octobre 2026." },
+        ]}
+      />
+
       <Contexte
         outils={[
           { nom: 'React', icone: '/images/tools/react.svg' },
@@ -48,14 +58,13 @@ export default function Page() {
           { nom: 'CSS', icone: '/images/tools/css3.svg' },
           { nom: 'Git', icone: '/images/tools/git.svg' },
         ]}
-        fiche={[
-          { label: 'Cadre', valeur: 'Cours de développement front, BUT MMI 3' },
-          { label: 'Durée', valeur: 'septembre → octobre 2026' },
-          { label: 'Équipe', valeur: 'Projet solo' },
-          { label: 'Mon rôle', valeur: 'Conception, design et développement' },
-          { label: 'Outils', valeur: 'React, Vite, Three.js (React Three Fiber), API TCGdex, Web Audio' },
+        sommaire={[
+          { href: '#demarche', label: "La démarche" },
+          { href: '#video', label: "La vidéo" },
+          { href: '#role', label: "Mon apport" },
+          { href: '#galerie', label: "Images" },
+          { href: '#liens', label: "Liens" },
         ]}
-        statut="En ligne"
       >
         <p>Pocket Stars est né dans le <b>cours de Développement Front</b> de ma 3<sup>e</sup> année de BUT MMI. La consigne était d'utiliser une <b>API publique</b> et de construire une <b>scène 3D</b> pour l'illustrer.</p>
         <p>On marche à la première personne sur une <b>île flottante</b>, sous un ciel de nuit. <b>Chaque étoile cache une carte</b>. Un clic la fait descendre, et la carte <b>se retourne en 3D</b>, commentée par Mimikyu, le compagnon.</p>

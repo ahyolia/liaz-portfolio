@@ -3,6 +3,7 @@
 import ProjectLayout from '../../../../../components/projet/ProjectLayout';
 import CaseHero from '../../../../../components/projet/CaseHero';
 import Contexte from '../../../../../components/projet/Contexte';
+import EnBref from '../../../../../components/projet/EnBref';
 import Demarche from '../../../../../components/projet/Demarche';
 import Apport from '../../../../../components/projet/Apport';
 import Galerie from '../../../../../components/projet/Galerie';
@@ -38,20 +39,28 @@ export default function Page() {
         <span className="floaty sticker sticker--aqua" data-depth="1.4" style={{ '--x': '6%', '--y': '86%', '--r': '5deg', '--size': 'auto', '--delay': '-2s' }}>印鑑 inkan</span>
       </CaseHero>
 
+      <EnBref
+        lang={lang}
+        points={[
+          { label: "The project", texte: "Create my personal identity, with a logo, its palette and its applications." },
+          { label: "My role", texte: "Logo, palette and applications, on my own." },
+          { label: "The result", texte: "A monogram of my initials inspired by Asian seals, published on Behance.", resultat: true },
+          { label: "Tools and year", texte: "Illustrator for the logo, Photoshop for the mockups. 2024." },
+        ]}
+      />
+
       <Contexte
         lang={lang}
         outils={[
           { nom: 'Illustrator', icone: '/images/tools/illustrator.svg' },
           { nom: 'Photoshop', icone: '/images/tools/photoshop.svg' },
         ]}
-        fiche={[
-          { label: 'Setting', valeur: 'Personal branding, BUT MMI' },
-          { label: 'Year', valeur: '2024' },
-          { label: 'Team', valeur: 'Solo project' },
-          { label: 'My role', valeur: 'Logo, palette and applications' },
-          { label: 'Tools', valeur: 'Illustrator (logo), Photoshop (mockups)' },
+        sommaire={[
+          { href: '#demarche', label: "The process" },
+          { href: '#role', label: "My contribution" },
+          { href: '#galerie', label: "Pictures" },
+          { href: '#liens', label: "Links" },
         ]}
-        statut="Published on Behance"
       >
         <p>In 2024, I created <b>my personal identity</b>, with <b>a logo that represents me</b>, its colour palette and its applications across different media.</p>
         <p>I drew inspiration from <span className="hl">traditional East and Southeast Asian seals</span>. In Japan, these stamps, called <em>inkan</em> (印鑑) or <em>hanko</em> (判子), <b>are used as signatures</b> to authenticate official documents. They are graphic identities in their own right.</p>

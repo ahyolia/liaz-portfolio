@@ -3,6 +3,7 @@
 import ProjectLayout from '../../../../../components/projet/ProjectLayout';
 import CaseHero from '../../../../../components/projet/CaseHero';
 import Contexte from '../../../../../components/projet/Contexte';
+import EnBref from '../../../../../components/projet/EnBref';
 import Demarche from '../../../../../components/projet/Demarche';
 import Flipbook from '../../../../../components/projet/Flipbook';
 import Apport from '../../../../../components/projet/Apport';
@@ -57,6 +58,16 @@ export default function Page() {
         <span className="floaty sticker sticker--aqua" data-depth="1.4" style={{ '--x': '4%', '--y': '86%', '--r': '5deg', '--size': 'auto', '--delay': '-2s' }}>Voted by the class</span>
       </CaseHero>
 
+      <EnBref
+        lang={lang}
+        points={[
+          { label: "The project", texte: "The 2025 yearbook of the whole IUT of New Caledonia. Every student in the class pitched a design." },
+          { label: "My role", texte: "Concept, book design, stamps and layout, with Geneviève Mekenese. My pitch got the most votes." },
+          { label: "The result", texte: "A 52-page A4 book, handed out to students and graduates.", resultat: true },
+          { label: "Tools and year", texte: "InDesign, Illustrator, Photoshop. 2025." },
+        ]}
+      />
+
       <Contexte
         lang={lang}
         outils={[
@@ -64,15 +75,12 @@ export default function Page() {
           { nom: 'Illustrator', icone: '/images/tools/illustrator.svg' },
           { nom: 'Photoshop', icone: '/images/tools/photoshop.svg' },
         ]}
-        fiche={[
-          { label: 'Setting', valeur: 'IUT of New Caledonia Yearbook 2025' },
-          { label: 'Year', valeur: '2025' },
-          { label: 'Team', valeur: 'With Geneviève Mekenese' },
-          { label: 'My role', valeur: 'Concept, book design, stamps and layout' },
-          { label: 'Tools', valeur: 'InDesign, Illustrator, Photoshop' },
-          { label: 'Format', valeur: '52 A4 pages' },
+        sommaire={[
+          { href: '#demarche', label: "The process" },
+          { href: '#flipbook', label: "The book" },
+          { href: '#role', label: "My contribution" },
+          { href: '#galerie', label: "Pictures" },
         ]}
-        statut="Handed out to students and graduates"
       >
         <p>For the <b>IUT's 2025 yearbook</b>, the whole class submitted a design. <span className="hl">My proposal got the most votes</span>, and I laid out the book with Geneviève Mekenese.</p>
         <p>In this concept, <b>the IUT becomes a secret organisation</b>. Year groups become units, specialisms become divisions, and every student becomes an agent with their own <b>code name</b>. Each unit has its <b>classified file</b>, with its ID, rank and end-of-mission date.</p>

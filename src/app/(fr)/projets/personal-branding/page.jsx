@@ -3,6 +3,7 @@
 import ProjectLayout from '../../../../components/projet/ProjectLayout';
 import CaseHero from '../../../../components/projet/CaseHero';
 import Contexte from '../../../../components/projet/Contexte';
+import EnBref from '../../../../components/projet/EnBref';
 import Demarche from '../../../../components/projet/Demarche';
 import Apport from '../../../../components/projet/Apport';
 import Galerie from '../../../../components/projet/Galerie';
@@ -35,19 +36,26 @@ export default function Page() {
         <span className="floaty sticker sticker--aqua" data-depth="1.4" style={{ '--x': '6%', '--y': '86%', '--r': '5deg', '--size': 'auto', '--delay': '-2s' }}>印鑑 inkan</span>
       </CaseHero>
 
+      <EnBref
+        points={[
+          { label: "Le projet", texte: "Créer mon identité personnelle, avec un logo, sa palette et ses déclinaisons." },
+          { label: "Mon rôle", texte: "Logo, palette et déclinaisons, seule." },
+          { label: "Le résultat", texte: "Un monogramme de mes initiales inspiré des sceaux d'Asie, publié sur Behance.", resultat: true },
+          { label: "Outils et année", texte: "Illustrator pour le logo, Photoshop pour les mockups. 2024." },
+        ]}
+      />
+
       <Contexte
         outils={[
           { nom: 'Illustrator', icone: '/images/tools/illustrator.svg' },
           { nom: 'Photoshop', icone: '/images/tools/photoshop.svg' },
         ]}
-        fiche={[
-          { label: 'Cadre', valeur: 'Personal branding, BUT MMI' },
-          { label: 'Année', valeur: '2024' },
-          { label: 'Équipe', valeur: 'Projet solo' },
-          { label: 'Mon rôle', valeur: 'Logo, palette et déclinaisons' },
-          { label: 'Outils', valeur: 'Illustrator (logo), Photoshop (mockups)' },
+        sommaire={[
+          { href: '#demarche', label: "La démarche" },
+          { href: '#role', label: "Mon apport" },
+          { href: '#galerie', label: "Images" },
+          { href: '#liens', label: "Liens" },
         ]}
-        statut="Publié sur Behance"
       >
         <p>En 2024, j'ai créé <b>mon identité personnelle</b>, avec <b>un logo qui me représente</b>, sa palette de couleurs et ses déclinaisons sur des supports.</p>
         <p>Je me suis inspirée des <span className="hl">sceaux traditionnels d'Asie de l'Est et du Sud-Est</span>. Au Japon, ces tampons appelés <em>inkan</em> (印鑑) ou <em>hanko</em> (判子) <b>servent de signature</b> pour authentifier les actes officiels. Ce sont déjà des identités graphiques en soi.</p>

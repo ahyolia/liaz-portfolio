@@ -4,6 +4,7 @@
 import ProjectLayout from '../../../../components/projet/ProjectLayout';
 import CaseHero from '../../../../components/projet/CaseHero';
 import Contexte from '../../../../components/projet/Contexte';
+import EnBref from '../../../../components/projet/EnBref';
 import Demarche from '../../../../components/projet/Demarche';
 import Apport from '../../../../components/projet/Apport';
 import Galerie from '../../../../components/projet/Galerie';
@@ -46,6 +47,15 @@ export default function Page() {
         <span className="floaty sticker sticker--aqua" data-depth="1.4" style={{ '--x': '58%', '--y': '86%', '--r': '6deg', '--size': 'auto', '--delay': '-2s' }}>Puisse le vent tourner en votre faveur !</span>
       </CaseHero>
 
+      <EnBref
+        points={[
+          { label: "La consigne", texte: "Concevoir et fabriquer un jeu de société complet, avec une innovation technologique et des éléments de la Nouvelle-Calédonie." },
+          { label: "Mon rôle", texte: "Conception, fabrication, branding et communication, à trois avec Magalie Chen et Geneviève Mekenese." },
+          { label: "Le résultat", texte: "Un plateau à quatre niveaux qui tournent et une appli pour tirer les cartes, présentés au forum jeu le 4 avril 2025.", resultat: true },
+          { label: "Outils et durée", texte: "Suite Adobe, impression 3D, découpe laser, React Native (Expo). De mars à avril 2025." },
+        ]}
+      />
+
       <Contexte
         outils={[
           { nom: 'Illustrator', icone: '/images/tools/illustrator.svg' },
@@ -54,14 +64,12 @@ export default function Page() {
           { nom: 'React', icone: '/images/tools/react.svg' },
           { nom: 'Figma', icone: '/images/tools/figma.svg' },
         ]}
-        fiche={[
-          { label: 'Cadre', valeur: 'SAÉ 302 Produire des contenus pour une communication plurimédia, BUT MMI 2, forum des jeux de société' },
-          { label: 'Durée', valeur: 'mars → avril 2025' },
-          { label: 'Équipe', valeur: 'Elitz, avec Magalie Chen et Geneviève Mekenese' },
-          { label: 'Mon rôle', valeur: 'Conception, fabrication, branding et communication, en trio' },
-          { label: 'Outils', valeur: 'Suite Adobe, modélisation et impression 3D, découpe laser, React Native (Expo)' },
+        sommaire={[
+          { href: '#demarche', label: "La démarche" },
+          { href: '#role', label: "Mon apport" },
+          { href: '#galerie', label: "Images" },
+          { href: '#liens', label: "Liens" },
         ]}
-        statut="Présenté au forum jeu"
       >
         <p>Windtell est le <b>jeu de société</b> que nous avons créé à trois pour la <b>SAÉ 302</b> <em>Produire des contenus pour une communication plurimédia</em> de ma 2<sup>e</sup> année de BUT MMI, et présenté au <b>forum des jeux de société</b> de la formation, le 4 avril 2025.</p>
         <p>On devait <b>concevoir et fabriquer un jeu complet</b>, avec <span className="hl">une innovation technologique</span> et des <b>éléments de la Nouvelle-Calédonie</b>, puis réaliser sa communication.</p>

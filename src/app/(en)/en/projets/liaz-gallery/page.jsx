@@ -3,6 +3,7 @@
 import ProjectLayout from '../../../../../components/projet/ProjectLayout';
 import CaseHero from '../../../../../components/projet/CaseHero';
 import Contexte from '../../../../../components/projet/Contexte';
+import EnBref from '../../../../../components/projet/EnBref';
 import Demarche from '../../../../../components/projet/Demarche';
 import Apport from '../../../../../components/projet/Apport';
 import Video from '../../../../../components/projet/Video';
@@ -43,6 +44,16 @@ export default function Page() {
         <img className="floaty floaty--icon" src="/images/tools/unity.svg" alt="" width="48" height="48" data-depth="1.2" style={{ '--x': '84%', '--y': '0%', '--r': '10deg', '--size': '3.5rem', '--delay': '-4s', background: 'var(--paper)', padding: '0.6rem' }} />
       </CaseHero>
 
+      <EnBref
+        lang={lang}
+        points={[
+          { label: "The project", texte: "A 3D art gallery that shows the results of an image search live, for the XR and Interactions course." },
+          { label: "My role", texte: "Concept and development, on my own." },
+          { label: "The result", texte: "You search by voice, and the images hang themselves on the walls. Version 1.1 is out, for PC.", resultat: true },
+          { label: "Tools and year", texte: "Unity 6, C#, Serper API, Whisper, OpenXR. 2026." },
+        ]}
+      />
+
       <Contexte
         lang={lang}
         outils={[
@@ -51,14 +62,13 @@ export default function Page() {
           { nom: 'Visual Studio Code', icone: '/images/tools/vscode.svg' },
           { nom: 'Git', icone: '/images/tools/git.svg' },
         ]}
-        fiche={[
-          { label: 'Setting', valeur: 'XR and Interactions course, BUT MMI 3' },
-          { label: 'Year', valeur: '2026' },
-          { label: 'Team', valeur: 'Solo project' },
-          { label: 'My role', valeur: 'Design and development' },
-          { label: 'Tools', valeur: 'Unity 6 (URP), C#, UnityWebRequest, Serper API, Windows speech recognition, Whisper (whisper.unity), OpenXR' },
+        sommaire={[
+          { href: '#demarche', label: "The process" },
+          { href: '#video', label: "The video" },
+          { href: '#role', label: "My contribution" },
+          { href: '#galerie', label: "Pictures" },
+          { href: '#liens', label: "Links" },
         ]}
-        statut="Version 1.1 released"
       >
         <p>For Gilles Énée's <em>XR and Interactions</em> course, I <b>designed and developed on my own</b> a <b>3D art gallery in Unity</b> that displays the <b>results of a Google Images search</b> live.</p>
         <p>Say “recherche” (search), say what you want to see, then pause. The images found on the web are instantly <b>hung on the walls like paintings</b>, and you explore the gallery <b>by flying a drone</b>.</p>

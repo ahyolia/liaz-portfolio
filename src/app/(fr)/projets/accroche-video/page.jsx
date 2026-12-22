@@ -3,6 +3,7 @@
 import ProjectLayout from '../../../../components/projet/ProjectLayout';
 import CaseHero from '../../../../components/projet/CaseHero';
 import Contexte from '../../../../components/projet/Contexte';
+import EnBref from '../../../../components/projet/EnBref';
 import Questions from '../../../../components/projet/Questions';
 import YouTube from '../../../../components/projet/YouTube';
 import Demarche from '../../../../components/projet/Demarche';
@@ -34,16 +35,23 @@ export default function Page() {
         <span className="floaty sticker sticker--aqua" data-depth="1.4" style={{ '--x': '72%', '--y': '84%', '--r': '6deg', '--size': 'auto', '--delay': '-2s' }}>Fais un vœu !</span>
       </CaseHero>
 
+      <EnBref
+        points={[
+          { label: "La consigne", texte: "Une vidéo d'accroche de type CV, en moins d'une minute, pour le cours de Projet Personnel et Professionnel." },
+          { label: "Mon rôle", texte: "Écriture, réalisation et montage, seule. Geneviève Mekenese et Magalie Chen m'ont aidée au cadrage." },
+          { label: "Le résultat", texte: "Une vidéo de moins de 60 secondes, avec voix off et musique, rendue en octobre 2026.", resultat: true },
+          { label: "Format et durée", texte: "16:9, moins de 60 s. Du 5 au 26 octobre 2026." },
+        ]}
+      />
+
       <Contexte
         outils={[{ nom: 'DaVinci Resolve', icone: '/images/tools/davinciresolve.svg' }]}
-        fiche={[
-          { label: 'Cadre', valeur: 'Cours PPP, BUT MMI 3' },
-          { label: 'Durée', valeur: '5 → 26 octobre 2026' },
-          { label: 'Équipe', valeur: 'Projet individuel' },
-          { label: 'Mon rôle', valeur: 'Écriture, réalisation, montage, cadrage' },
-          { label: 'Format', valeur: '16:9, moins de 60 s, voix off et musique' },
+        sommaire={[
+          { href: '#video', label: "La vidéo" },
+          { href: '#demarche', label: "La démarche" },
+          { href: '#role', label: "Mon apport" },
+          { href: '#galerie', label: "Images" },
         ]}
-        statut="Rendu"
       >
         <p>Pour le cours de Projet Personnel et Professionnel, il fallait réaliser une <b>vidéo d'accroche de type CV</b>, soit <b>moins d'une minute</b> pour donner envie d'en savoir plus sur soi.</p>
         <p>Plutôt que de lister ce que je sais faire, j'ai choisi de montrer <b>ce qui me compose, par fragments</b>. Formée au développement, ce qui m'anime, c'est <span className="hl">l'humain derrière l'écran</span>, et c'est ce qui m'oriente vers l'<b>UX design</b>. Et lectrice de fiction, j'ai appris très tôt à <b>imaginer des mondes</b> qui n'existent pas encore.</p>

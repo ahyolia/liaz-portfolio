@@ -3,6 +3,7 @@
 import ProjectLayout from '../../../../../components/projet/ProjectLayout';
 import CaseHero from '../../../../../components/projet/CaseHero';
 import Contexte from '../../../../../components/projet/Contexte';
+import EnBref from '../../../../../components/projet/EnBref';
 import Demarche from '../../../../../components/projet/Demarche';
 import Apport from '../../../../../components/projet/Apport';
 import Galerie from '../../../../../components/projet/Galerie';
@@ -45,6 +46,16 @@ export default function Page() {
         <span className="floaty sticker sticker--aqua" data-depth="1.4" style={{ '--x': '10%', '--y': '84%', '--r': '6deg', '--size': 'auto', '--delay': '-2s' }}>No account, no install</span>
       </CaseHero>
 
+      <EnBref
+        lang={lang}
+        points={[
+          { label: "The project", texte: "A web app that turns a visit to the UNC campus murals into a quest for living things." },
+          { label: "My role", texte: "UI/UX design and branding, with Magalie Chen on dev and Geneviève Mekenese on UI/UX." },
+          { label: "The result", texte: "A live prototype, with the map, the augmented reality scan, the logbook and the familiars.", resultat: true },
+          { label: "Tools and year", texte: "Figma, Photoshop and Affinity for the design, Vue, Leaflet and MindAR for the app. 2026." },
+        ]}
+      />
+
       <Contexte
         lang={lang}
         outils={[
@@ -55,14 +66,12 @@ export default function Page() {
           { nom: 'Vue.js', icone: '/images/tools/vuejs.svg' },
           { nom: 'Git', icone: '/images/tools/git.svg' },
         ]}
-        fiche={[
-          { label: 'Setting', valeur: 'BUT MMI 3, Micro-Worlds project, UNC campus' },
-          { label: 'Year', valeur: '2026' },
-          { label: 'Team', valeur: 'With Magalie Chen (dev) and Geneviève Mekenese (UI/UX)' },
-          { label: 'My role', valeur: 'UI/UX design and branding' },
-          { label: 'Tools', valeur: 'Figma, Photoshop, Affinity, Canva; Vue, Leaflet, MindAR, offline PWA, Netlify' },
+        sommaire={[
+          { href: '#demarche', label: "The process" },
+          { href: '#role', label: "My contribution" },
+          { href: '#galerie', label: "Pictures" },
+          { href: '#liens', label: "Links" },
         ]}
-        statut="Prototype online"
       >
         <p>On the University of New Caledonia campus, <b>three murals by the artist Kuby Kolor</b> (the sea turtle, the hibiscus and the lorikeet) hide a second layer of meaning: an <b>invisible, microscopic, cellular world</b>.</p>
         <p>With Magalie and Geneviève, we came up with Liminis, a <b>web app</b> that turns the visit into a <span className="hl">quest for life</span>. You follow the map to the murals, scan them in <b>augmented reality</b> to reveal their hidden fragments, and fill in a <b>logbook</b>.</p>

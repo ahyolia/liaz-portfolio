@@ -3,6 +3,7 @@
 import ProjectLayout from '../../../../../components/projet/ProjectLayout';
 import CaseHero from '../../../../../components/projet/CaseHero';
 import Contexte from '../../../../../components/projet/Contexte';
+import EnBref from '../../../../../components/projet/EnBref';
 import Demarche from '../../../../../components/projet/Demarche';
 import Apport from '../../../../../components/projet/Apport';
 import Galerie from '../../../../../components/projet/Galerie';
@@ -43,16 +44,25 @@ export default function Page() {
         <span className="floaty sticker sticker--aqua" data-depth="1.4" style={{ '--x': '70%', '--y': '84%', '--r': '6deg', '--size': 'auto', '--delay': '-2s' }}>One gesture, one school</span>
       </CaseHero>
 
+      <EnBref
+        lang={lang}
+        points={[
+          { label: "The brief", texte: "An immersive, interactive installation for the Pacific Spirit event, in the R410 Digital creation module." },
+          { label: "My role", texte: "Concept, design document and interactive setup, in a trio with Océane Hermant-Melas and Geneviève Mekenese." },
+          { label: "The result", texte: "A room bathed in blue, where a school of fish follows the movements of your hand. Shown at Pacific Spirit.", resultat: true },
+          { label: "Tools and duration", texte: "TouchDesigner, Unity for the scenery, webcam and optical flow. From July to October 2025." },
+        ]}
+      />
+
       <Contexte
         lang={lang}
-        fiche={[
-          { label: 'Setting', valeur: 'R410 Digital creation, BUT MMI 2, Pacific Spirit event' },
-          { label: 'Duration', valeur: 'July → October 2025' },
-          { label: 'Team', valeur: 'With Océane Hermant-Melas and Geneviève Mekenese' },
-          { label: 'My role', valeur: 'Concept, design document and interactive setup, as a trio' },
-          { label: 'Tools', valeur: 'TouchDesigner, Unity (scenery), webcam, optical flow' },
+        sommaire={[
+          { href: '#demarche', label: "The process" },
+          { href: '#video', label: "The video" },
+          { href: '#role', label: "My contribution" },
+          { href: '#galerie', label: "Pictures" },
+          { href: '#liens', label: "Links" },
         ]}
-        statut="Shown at Pacific Spirit"
       >
         <p>Éveil des Abysses (Awakening of the Abyss) is an <b>immersive, interactive installation</b> designed by three of us for the <b>Pacific Spirit</b> event, as part of the R410 <em>Digital creation</em> module in my second year of BUT MMI, at the University of New Caledonia.</p>
         <p>It all starts from one fact: <b>more than 95% of the oceans remain unexplored</b>. Faced with the unknown, we imagine. Our installation invites visitors to <span className="hl">become part of the artwork</span> rather than just watching it.</p>

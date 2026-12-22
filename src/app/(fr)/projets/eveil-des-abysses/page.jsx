@@ -3,6 +3,7 @@
 import ProjectLayout from '../../../../components/projet/ProjectLayout';
 import CaseHero from '../../../../components/projet/CaseHero';
 import Contexte from '../../../../components/projet/Contexte';
+import EnBref from '../../../../components/projet/EnBref';
 import Demarche from '../../../../components/projet/Demarche';
 import Apport from '../../../../components/projet/Apport';
 import Galerie from '../../../../components/projet/Galerie';
@@ -40,15 +41,23 @@ export default function Page() {
         <span className="floaty sticker sticker--aqua" data-depth="1.4" style={{ '--x': '70%', '--y': '84%', '--r': '6deg', '--size': 'auto', '--delay': '-2s' }}>Un geste, un banc</span>
       </CaseHero>
 
-      <Contexte
-        fiche={[
-          { label: 'Cadre', valeur: 'R410 Création numérique, BUT MMI 2, événement Pacific Spirit' },
-          { label: 'Durée', valeur: 'juillet → octobre 2025' },
-          { label: 'Équipe', valeur: 'Avec Océane Hermant-Melas et Geneviève Mekenese' },
-          { label: 'Mon rôle', valeur: 'Conception, dossier et dispositif interactif, en trio' },
-          { label: 'Outils', valeur: 'TouchDesigner, Unity (décor), webcam, flux optique' },
+      <EnBref
+        points={[
+          { label: "La consigne", texte: "Une installation immersive et interactive pour l'événement Pacific Spirit, en R410 Création numérique." },
+          { label: "Mon rôle", texte: "Conception, dossier et dispositif interactif, à trois avec Océane Hermant-Melas et Geneviève Mekenese." },
+          { label: "Le résultat", texte: "Une salle plongée dans le bleu, où un banc de poissons suit les gestes de la main. Présentée à Pacific Spirit.", resultat: true },
+          { label: "Outils et durée", texte: "TouchDesigner, Unity pour le décor, webcam et flux optique. De juillet à octobre 2025." },
         ]}
-        statut="Présenté à Pacific Spirit"
+      />
+
+      <Contexte
+        sommaire={[
+          { href: '#demarche', label: "La démarche" },
+          { href: '#video', label: "La vidéo" },
+          { href: '#role', label: "Mon apport" },
+          { href: '#galerie', label: "Images" },
+          { href: '#liens', label: "Liens" },
+        ]}
       >
         <p>Éveil des Abysses est une <b>installation immersive et interactive</b> conçue à trois pour l'événement <b>Pacific Spirit</b>, dans le cadre de la ressource R410 <em>Création numérique</em> de ma 2<sup>e</sup> année de BUT MMI, à l'Université de la Nouvelle-Calédonie.</p>
         <p>Tout part d'un constat, <b>plus de 95 % des océans restent inexplorés</b>. Face à cet inconnu, on imagine. Notre installation invite le visiteur à <span className="hl">devenir acteur de l'œuvre</span> plutôt que simple spectateur.</p>

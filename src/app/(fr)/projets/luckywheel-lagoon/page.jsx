@@ -2,8 +2,9 @@
 // pendant mon stage de BUT MMI 2 chez OFFRATEL Lagoon (2025). Visuels : l'ancienne
 // roue et les écrans de la nouvelle (maquettes Figma).
 import ProjectLayout from '../../../../components/projet/ProjectLayout';
-import CaseHero from '../../../../components/projet/CaseHero';
+import HeroEcran from '../../../../components/projet/HeroEcran';
 import Contexte from '../../../../components/projet/Contexte';
+import EnBref from '../../../../components/projet/EnBref';
 import Demarche from '../../../../components/projet/Demarche';
 import Apport from '../../../../components/projet/Apport';
 import Galerie from '../../../../components/projet/Galerie';
@@ -22,34 +23,43 @@ export const metadata = {
 export default function Page() {
   return (
     <ProjectLayout slug="luckywheel-lagoon">
-      <CaseHero
+      <HeroEcran
         slug="luckywheel-lagoon"
         eyebrow="Jeu interactif · stage"
         titre="La Grande Roue Lagoon, plus moderne et plus fun"
         accroche="Pour le stand Lagoon de la Foire du Pacifique, j'ai repensé la roue de la chance sur Figma, puis je l'ai intégrée en Nuxt, avec du son et des animations."
-        couleur="#FFE2C7"
         liens={[{ href: figma, label: 'Voir les maquettes Figma' }]}
-      >
-        <img src={`${img}/roue.webp`} alt="La nouvelle roue Lagoon : fond bleu avec bulles et poissons-clowns, roue orange avec les lots et un bouton Jouer au centre" {...ecran} data-depth="0.4" style={{ width: '92%', borderRadius: '0.75rem', boxShadow: '0 18px 40px -20px rgb(0 0 0 / 0.6)' }} />
-        <span className="floaty sticker" data-depth="1.8" style={{ '--x': '-2%', '--y': '6%', '--r': '-8deg', '--size': 'auto' }}>Foire du Pacifique</span>
-        <img className="floaty floaty--card" src={`${img}/ecran-victoire.webp`} alt="" {...ecran} data-depth="1.6" style={{ '--x': '70%', '--y': '66%', '--r': '6deg', '--size': '10rem', '--delay': '-3s', border: '4px solid var(--paper)', borderRadius: '0.5rem' }} />
-        <span className="floaty sticker sticker--aqua" data-depth="1.4" style={{ '--x': '6%', '--y': '86%', '--r': '5deg', '--size': 'auto', '--delay': '-2s' }}>119 participants</span>
-      </CaseHero>
+        captures={[
+          { src: `${img}/ecran-accueil.webp`, alt: "L'écran d'accueil : « Lagoon présente La Grande Roue Lagoon » et un bouton Je joue", width: 1364, height: 922 },
+          { src: `${img}/roue.webp`, alt: 'La nouvelle roue : lots illustrés, cercle orange et bouton Jouer au centre', width: 1364, height: 922 },
+          { src: `${img}/ecran-victoire.webp`, alt: "L'écran de victoire : « Bravo !! Vous avez gagné un poisson anti-stress », entouré de poissons-clowns, et un bouton Rejouer", width: 1364, height: 922 },
+        ]}
+        stickers={[
+          { texte: 'Foire du Pacifique', couleur: 'lilas', x: '-4%', y: '0', r: '-6deg' },
+          { texte: '119 participants', couleur: 'pervenche', x: '62%', y: '86%', r: '5deg' },
+        ]}
+      />
+
+      <EnBref
+        points={[
+          { label: "Le besoin", texte: "Moderniser la roue de la chance du stand Lagoon à la Foire du Pacifique, et la rendre plus fun." },
+          { label: "Mon rôle", texte: "UI design et intégration front, pendant mon stage de 2e année chez OFFRATEL Lagoon." },
+          { label: "Le résultat", texte: "À la Foire du Pacifique 2025, la roue a attiré 119 participants et apporté 35 prospects à Lagoon.", resultat: true },
+          { label: "Outils et durée", texte: "Figma, Nuxt (Vue.js). De septembre à novembre 2025." },
+        ]}
+      />
 
       <Contexte
         outils={[
           { nom: 'Figma', icone: '/images/tools/figma.svg' },
           { nom: 'Vue.js', icone: '/images/tools/vuejs.svg' },
         ]}
-        fiche={[
-          { label: 'Cadre', valeur: 'Stage de 2 mois (BUT MMI 2), pôle numérique d’OFFRATEL Lagoon' },
-          { label: 'Durée', valeur: 'septembre → novembre 2025' },
-          { label: 'Mon rôle', valeur: 'UI design et intégration front' },
-          { label: 'Outils', valeur: 'Figma, Nuxt (Vue.js)' },
-          { label: 'Participants', valeur: '119' },
-          { label: 'Prospects', valeur: '35' },
+        sommaire={[
+          { href: '#demarche', label: "La démarche" },
+          { href: '#role', label: "Mon apport" },
+          { href: '#galerie', label: "Images" },
+          { href: '#liens', label: "Liens" },
         ]}
-        statut="Foire du Pacifique 2025"
       >
         <p>À la <b>Foire du Pacifique, le stand Lagoon</b> propose aux visiteurs de tenter leur chance sur une roue pour gagner un stylo, un paréo, un chapeau, un ballon de plage, un poisson anti-stress… ou un mois d'abonnement.</p>
         <p>C'était ma deuxième mission pendant mon stage de 2<sup>e</sup> année de BUT MMI chez <b>OFFRATEL Lagoon</b>. On m'a confié la <b>refonte de la roue</b>, avec pour objectif de <span className="hl">la moderniser et la rendre plus fun</span>.</p>

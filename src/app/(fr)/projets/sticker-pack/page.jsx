@@ -4,6 +4,7 @@
 import ProjectLayout from '../../../../components/projet/ProjectLayout';
 import CaseHero from '../../../../components/projet/CaseHero';
 import Contexte from '../../../../components/projet/Contexte';
+import EnBref from '../../../../components/projet/EnBref';
 import Demarche from '../../../../components/projet/Demarche';
 import Apport from '../../../../components/projet/Apport';
 import Galerie from '../../../../components/projet/Galerie';
@@ -38,16 +39,23 @@ export default function Page() {
         <span className="floaty sticker sticker--aqua" data-depth="1.4" style={{ '--x': '68%', '--y': '84%', '--r': '6deg', '--size': 'auto', '--delay': '-2s' }}>Bday edition !</span>
       </CaseHero>
 
+      <EnBref
+        points={[
+          { label: "Le projet", texte: "Un pack de stickers « édition anniversaire » pour fêter mes 20 ans, avec tout ce qui me représente." },
+          { label: "Mon rôle", texte: "Direction artistique, collage et mise en page, seule." },
+          { label: "Le résultat", texte: "Le pack de stickers, publié sur Behance.", resultat: true },
+          { label: "Outils et date", texte: "Photoshop. Octobre 2025." },
+        ]}
+      />
+
       <Contexte
         outils={[{ nom: 'Photoshop', icone: '/images/tools/photoshop.svg' }]}
-        fiche={[
-          { label: 'Cadre', valeur: 'Projet perso, pour mes 20 ans' },
-          { label: 'Date', valeur: 'octobre 2025' },
-          { label: 'Équipe', valeur: 'Projet solo' },
-          { label: 'Mon rôle', valeur: 'Direction artistique, collage et mise en page' },
-          { label: 'Outils', valeur: 'Photoshop' },
+        sommaire={[
+          { href: '#demarche', label: "La démarche" },
+          { href: '#role', label: "Mon apport" },
+          { href: '#galerie', label: "Images" },
+          { href: '#liens', label: "Liens" },
         ]}
-        statut="Publié sur Behance"
       >
         <p>Pour fêter <b>mes 20 ans</b> avec un peu de nostalgie et de légèreté, j'ai créé un <b>pack de stickers « édition anniversaire »</b> avec tout ce qui me représente.</p>
         <p>L'idée m'est venue d'une vidéo YouTube d'edgykatrina, qui créait <b>une illustration par jour</b> pendant une semaine en s'inspirant de son propre Pinterest. Ce qui m'a marquée, c'est qu'<span className="hl">elle ne réfléchissait pas deux fois</span> avant de se lancer. J'ai voulu essayer la même chose.</p>

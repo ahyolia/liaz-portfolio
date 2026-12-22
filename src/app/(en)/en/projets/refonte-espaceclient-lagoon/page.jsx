@@ -1,8 +1,9 @@
 // Lagoon customer area case study, English version (/en/projets/refonte-espaceclient-lagoon/).
 // Same structure as src/app/(fr)/projets/refonte-espaceclient-lagoon/page.jsx.
 import ProjectLayout from '../../../../../components/projet/ProjectLayout';
-import CaseHero from '../../../../../components/projet/CaseHero';
+import HeroEcran from '../../../../../components/projet/HeroEcran';
 import Contexte from '../../../../../components/projet/Contexte';
+import EnBref from '../../../../../components/projet/EnBref';
 import Demarche from '../../../../../components/projet/Demarche';
 import Apport from '../../../../../components/projet/Apport';
 import Galerie from '../../../../../components/projet/Galerie';
@@ -23,31 +24,43 @@ export const metadata = {
 export default function Page() {
   return (
     <ProjectLayout slug="refonte-espaceclient-lagoon" lang={lang}>
-      <CaseHero
+      <HeroEcran
         slug="refonte-espaceclient-lagoon"
         lang={lang}
         eyebrow="UI/UX redesign · internship"
         titre="A clearer, smoother Lagoon customer area"
         accroche="During my internship at OFFRATEL Lagoon, I redesigned the customer area in Figma, then built the new design myself. It is still in production."
-        couleur="#DCE9F7"
         liens={[{ href: figma, label: 'See the Figma mockups' }]}
-      >
-        <img src={`${img}/mockup-accueil.webp`} alt="The new home page of the Lagoon customer area shown on a laptop resting on a sofa" width="1200" height="903" data-depth="0.4" style={{ width: '88%', borderRadius: '0.75rem', boxShadow: '0 18px 40px -20px rgb(0 0 0 / 0.6)' }} />
-        <span className="floaty sticker" data-depth="1.8" style={{ '--x': '-2%', '--y': '6%', '--r': '-8deg', '--size': 'auto' }}>In production</span>
-        <img className="floaty floaty--card" src={`${img}/mockup-abonnements.webp`} alt="" width="1620" height="1080" data-depth="1.6" style={{ '--x': '70%', '--y': '66%', '--r': '6deg', '--size': '10rem', '--delay': '-3s', border: '4px solid var(--paper)', borderRadius: '0.5rem' }} />
-        <span className="floaty sticker sticker--aqua" data-depth="1.4" style={{ '--x': '6%', '--y': '86%', '--r': '5deg', '--size': 'auto', '--delay': '-2s' }}>Internship 2025</span>
-      </CaseHero>
+        captures={[
+          { src: `${img}/apres-accueil.webp`, alt: 'The new integrated home page: Subscriptions, Balance due and Requests cards, and Conso+, Referral, Maintenance and Help shortcuts', width: 1280, height: 832 },
+          { src: `${img}/abonnements-sidebar-ouverte.webp`, alt: 'The My subscriptions page with the navigation open and its submenus', width: 1280, height: 832 },
+          { src: `${img}/abonnements-sidebar-reduite.webp`, alt: 'The same page with the navigation collapsed into icons: three cards per row', width: 1280, height: 832 },
+        ]}
+        stickers={[
+          { texte: 'In production', couleur: 'lilas', x: '-4%', y: '0', r: '-6deg' },
+          { texte: 'Internship 2025', couleur: 'pervenche', x: '62%', y: '86%', r: '5deg' },
+        ]}
+      />
+
+      <EnBref
+        lang={lang}
+        points={[
+          { label: "The need", texte: "Modernise Lagoon’s customer area and make the journey smoother." },
+          { label: "My role", texte: "UI/UX design, front-end dev and graphics, during my 2-month internship." },
+          { label: "The result", texte: "I integrated the new design myself. It is still in production, and customers like it.", resultat: true },
+          { label: "Tools and duration", texte: "Figma, front-end integration. From September to November 2025." },
+        ]}
+      />
 
       <Contexte
         lang={lang}
         outils={[{ nom: 'Figma', icone: '/images/tools/figma.svg' }]}
-        fiche={[
-          { label: 'Setting', valeur: '2-month internship, OFFRATEL Lagoon digital team' },
-          { label: 'Duration', valeur: 'September → November 2025' },
-          { label: 'My role', valeur: 'UI/UX design, front-end dev and graphic design' },
-          { label: 'Tools', valeur: 'Figma, front-end integration' },
+        sommaire={[
+          { href: '#demarche', label: "The process" },
+          { href: '#role', label: "My contribution" },
+          { href: '#galerie', label: "Pictures" },
+          { href: '#liens', label: "Links" },
         ]}
-        statut="In production"
       >
         <p>Lagoon is an <b>internet service provider</b> in New Caledonia. Its customers manage their subscriptions, usage and bills from an <b>online customer area</b>.</p>
         <p>During my two-month internship in the <b>OFFRATEL Lagoon digital team</b>, my mission was to propose a <b>UI/UX redesign</b> to <span className="hl">modernise the interface and make the journey smoother</span>.</p>

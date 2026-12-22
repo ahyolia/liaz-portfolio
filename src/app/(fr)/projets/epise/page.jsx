@@ -4,8 +4,9 @@
 // design patterns. Contenu tiré du cahier des charges et de l'analyse des deux dépôts ;
 // captures faites en lançant le projet en local (WAMP + ng serve).
 import ProjectLayout from '../../../../components/projet/ProjectLayout';
-import CaseHero from '../../../../components/projet/CaseHero';
+import HeroEcran from '../../../../components/projet/HeroEcran';
 import Contexte from '../../../../components/projet/Contexte';
+import EnBref from '../../../../components/projet/EnBref';
 import Demarche from '../../../../components/projet/Demarche';
 import Apport from '../../../../components/projet/Apport';
 import Galerie from '../../../../components/projet/Galerie';
@@ -30,22 +31,36 @@ export const metadata = {
 export default function Page() {
   return (
     <ProjectLayout slug="epise">
-      <CaseHero
+      <HeroEcran
         slug="epise"
         eyebrow="Site e-commerce solidaire"
         titre="EPISE, réserver ses courses à l'épicerie solidaire de l'UNC"
         accroche="Une plateforme où les étudiants réservent leurs paniers, où les donateurs proposent leurs dons, et où l'équipe de l'épicerie gère tout depuis un back-office."
-        couleur="#D5F0EE"
         liens={[
           { href: front, label: 'Code du front (Angular)' },
           { href: back, label: 'Code du back (PHP)' },
         ]}
-      >
-        <img src={`${img}/site-accueil.webp`} alt="L'accueil du site EPISE : « L'épicerie solidaire de l'UNC », avec les accès Devenir adhérent, Faire un don, Devenir bénévole et Où nous trouver" {...ecran} data-depth="0.4" style={{ width: '92%', borderRadius: '0.75rem', boxShadow: '0 18px 40px -20px rgb(0 0 0 / 0.6)' }} />
-        <span className="floaty sticker" data-depth="1.8" style={{ '--x': '-2%', '--y': '6%', '--r': '-8deg', '--size': 'auto' }}>2 paniers / semaine</span>
-        <img className="floaty floaty--card" src={`${img}/bo-produits.webp`} alt="" {...ecran} data-depth="1.6" style={{ '--x': '70%', '--y': '68%', '--r': '6deg', '--size': '10rem', '--delay': '-3s', border: '4px solid var(--ink)', borderRadius: '0.5rem' }} />
-        <span className="floaty sticker sticker--aqua" data-depth="1.4" style={{ '--x': '6%', '--y': '86%', '--r': '5deg', '--size': 'auto', '--delay': '-2s' }}>Angular + API PHP</span>
-      </CaseHero>
+        url="localhost:4200"
+        captures={[
+          { src: `${img}/site-accueil.webp`, alt: "L'accueil du site EPISE", width: 1440, height: 900 },
+          { src: `${img}/site-magasin.webp`, alt: 'Le magasin : recherche, catégories et produits avec leur stock et le bouton Ajouter au panier', width: 1440, height: 900 },
+          { src: `${img}/site-panier.webp`, alt: 'Le panier', width: 1440, height: 900 },
+          { src: `${img}/bo-produits.webp`, alt: 'Back-office : gestion des produits', width: 1440, height: 900 },
+        ]}
+        stickers={[
+          { texte: '2 paniers / semaine', couleur: 'lilas', x: '-4%', y: '0', r: '-6deg' },
+          { texte: 'Angular + API PHP', couleur: 'pervenche', x: '62%', y: '86%', r: '5deg' },
+        ]}
+      />
+
+      <EnBref
+        points={[
+          { label: "Le besoin", texte: "Une plateforme pour l'épicerie solidaire de l'UNC, qui relie les étudiants, les donateurs et l'équipe de l'épicerie." },
+          { label: "Mon rôle", texte: "Front office et UI/UX à quatre au semestre 3, puis tout le développement seule au semestre 4." },
+          { label: "Le résultat", texte: "Une plateforme en PHP MVC, puis un nouveau front en Angular branché sur une API REST. Projet d'études, non hébergé.", resultat: true },
+          { label: "Outils et année", texte: "Angular 20, PHP MVC, MySQL, Figma, Jira. Deux semestres en 2025." },
+        ]}
+      />
 
       <Contexte
         outils={[
@@ -57,15 +72,12 @@ export default function Page() {
           { nom: 'Jira', icone: '/images/tools/jira.svg' },
           { nom: 'Notion', icone: '/images/tools/notion.svg' },
         ]}
-        fiche={[
-          { label: 'Cadre', valeur: 'SAÉ 301 puis SAÉ 401, BUT MMI 2' },
-          { label: 'Année', valeur: '2025' },
-          { label: 'Semestre 3', valeur: 'En équipe avec Magalie Chen, Matéo Labiau et Hugo Galy' },
-          { label: 'Semestre 4', valeur: 'En solo, parcours Développement web et dispositifs interactifs' },
-          { label: 'Mon rôle', valeur: 'Front office et UI/UX, puis développement complet' },
-          { label: 'Outils', valeur: 'Angular 20, PHP MVC, MySQL, Figma, Notion, Jira' },
+        sommaire={[
+          { href: '#demarche', label: "La démarche" },
+          { href: '#role', label: "Mon apport" },
+          { href: '#galerie', label: "Images" },
+          { href: '#liens', label: "Liens" },
         ]}
-        statut="Projet d'études, non hébergé"
       >
         <p>EPISE est <b>l'épicerie solidaire de l'Université de la Nouvelle-Calédonie</b>. Portée par la Mission Vie Étudiante, elle aide les <b>étudiants en situation de précarité</b> à accéder à l'alimentation, aux produits d'hygiène et aux fournitures, grâce aux dons d'entreprises, de particuliers et au travail de bénévoles.</p>
         <p>Au 3<sup>e</sup> semestre, nous avons conçu à quatre sa <b>plateforme web</b>, en <b>PHP MVC</b>. Elle met en relation <span className="hl">trois profils</span>, les <b>étudiants adhérents</b> qui réservent leurs paniers, les <b>donateurs</b> qui proposent des dons, et l'<b>équipe</b> de l'épicerie qui gère les stocks depuis un back-office.</p>

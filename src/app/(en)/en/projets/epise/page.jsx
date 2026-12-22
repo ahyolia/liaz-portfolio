@@ -1,8 +1,9 @@
 // EPISE case study, English version (/en/projets/epise/).
 // Same structure as src/app/(fr)/projets/epise/page.jsx.
 import ProjectLayout from '../../../../../components/projet/ProjectLayout';
-import CaseHero from '../../../../../components/projet/CaseHero';
+import HeroEcran from '../../../../../components/projet/HeroEcran';
 import Contexte from '../../../../../components/projet/Contexte';
+import EnBref from '../../../../../components/projet/EnBref';
 import Demarche from '../../../../../components/projet/Demarche';
 import Apport from '../../../../../components/projet/Apport';
 import Galerie from '../../../../../components/projet/Galerie';
@@ -29,23 +30,38 @@ export const metadata = {
 export default function Page() {
   return (
     <ProjectLayout slug="epise" lang={lang}>
-      <CaseHero
+      <HeroEcran
         slug="epise"
         lang={lang}
         eyebrow="Solidarity e-commerce site"
         titre="EPISE, booking groceries at the UNC student food bank"
         accroche="A platform where students book their baskets, donors offer their donations, and the food bank team manages everything from a back office."
-        couleur="#D5F0EE"
         liens={[
           { href: front, label: 'Front-end code (Angular)' },
           { href: back, label: 'Back-end code (PHP)' },
         ]}
-      >
-        <img src={`${img}/site-accueil.webp`} alt="The EPISE home page: “The UNC student food bank”, with links to Become a member, Make a donation, Become a volunteer and Where to find us" {...ecran} data-depth="0.4" style={{ width: '92%', borderRadius: '0.75rem', boxShadow: '0 18px 40px -20px rgb(0 0 0 / 0.6)' }} />
-        <span className="floaty sticker" data-depth="1.8" style={{ '--x': '-2%', '--y': '6%', '--r': '-8deg', '--size': 'auto' }}>2 baskets / week</span>
-        <img className="floaty floaty--card" src={`${img}/bo-produits.webp`} alt="" {...ecran} data-depth="1.6" style={{ '--x': '70%', '--y': '68%', '--r': '6deg', '--size': '10rem', '--delay': '-3s', border: '4px solid var(--ink)', borderRadius: '0.5rem' }} />
-        <span className="floaty sticker sticker--aqua" data-depth="1.4" style={{ '--x': '6%', '--y': '86%', '--r': '5deg', '--size': 'auto', '--delay': '-2s' }}>Angular + PHP API</span>
-      </CaseHero>
+        url="localhost:4200"
+        captures={[
+          { src: `${img}/site-accueil.webp`, alt: 'The EPISE home page', width: 1440, height: 900 },
+          { src: `${img}/site-magasin.webp`, alt: 'The shop: search, categories and products with their stock and the Add to cart button', width: 1440, height: 900 },
+          { src: `${img}/site-panier.webp`, alt: 'The cart', width: 1440, height: 900 },
+          { src: `${img}/bo-produits.webp`, alt: 'Back office: managing products', width: 1440, height: 900 },
+        ]}
+        stickers={[
+          { texte: '2 baskets / week', couleur: 'lilas', x: '-4%', y: '0', r: '-6deg' },
+          { texte: 'Angular + PHP API', couleur: 'pervenche', x: '62%', y: '86%', r: '5deg' },
+        ]}
+      />
+
+      <EnBref
+        lang={lang}
+        points={[
+          { label: "The need", texte: "A platform for the UNC solidarity grocery, connecting students, donors and the grocery team." },
+          { label: "My role", texte: "Front office and UI/UX in a team of four in semester 3, then all the development on my own in semester 4." },
+          { label: "The result", texte: "A PHP MVC platform, then a new Angular front end connected to a REST API. A student project, not hosted.", resultat: true },
+          { label: "Tools and year", texte: "Angular 20, PHP MVC, MySQL, Figma, Jira. Two semesters in 2025." },
+        ]}
+      />
 
       <Contexte
         lang={lang}
@@ -58,15 +74,12 @@ export default function Page() {
           { nom: 'Jira', icone: '/images/tools/jira.svg' },
           { nom: 'Notion', icone: '/images/tools/notion.svg' },
         ]}
-        fiche={[
-          { label: 'Setting', valeur: 'SAÉ 301 then SAÉ 401 projects, BUT MMI 2' },
-          { label: 'Year', valeur: '2025' },
-          { label: 'Semester 3', valeur: 'Team with Magalie Chen, Matéo Labiau and Hugo Galy' },
-          { label: 'Semester 4', valeur: 'Solo, Web development and interactive devices track' },
-          { label: 'My role', valeur: 'Front office and UI/UX, then full development' },
-          { label: 'Tools', valeur: 'Angular 20, PHP MVC, MySQL, Figma, Notion, Jira' },
+        sommaire={[
+          { href: '#demarche', label: "The process" },
+          { href: '#role', label: "My contribution" },
+          { href: '#galerie', label: "Pictures" },
+          { href: '#liens', label: "Links" },
         ]}
-        statut="Student project, not hosted"
       >
         <p>EPISE is <b>the student food bank of the University of New Caledonia</b>. Run by the Student Life office, it helps <b>students in financial hardship</b> access food, hygiene products and supplies, thanks to donations from companies and individuals and the work of volunteers.</p>
         <p>In semester 3, four of us designed its <b>web platform</b> in <b>PHP MVC</b>. It brings together <span className="hl">three profiles</span>: <b>student members</b> who book their baskets, <b>donors</b> who offer donations, and the food bank <b>team</b>, who manages stock from a back office.</p>

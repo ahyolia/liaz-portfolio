@@ -1,8 +1,9 @@
 // "The Lagoon Big Wheel" case study, English version (/en/projets/luckywheel-lagoon/).
 // Same structure as src/app/(fr)/projets/luckywheel-lagoon/page.jsx.
 import ProjectLayout from '../../../../../components/projet/ProjectLayout';
-import CaseHero from '../../../../../components/projet/CaseHero';
+import HeroEcran from '../../../../../components/projet/HeroEcran';
 import Contexte from '../../../../../components/projet/Contexte';
+import EnBref from '../../../../../components/projet/EnBref';
 import Demarche from '../../../../../components/projet/Demarche';
 import Apport from '../../../../../components/projet/Apport';
 import Galerie from '../../../../../components/projet/Galerie';
@@ -23,20 +24,33 @@ export const metadata = {
 export default function Page() {
   return (
     <ProjectLayout slug="luckywheel-lagoon" lang={lang}>
-      <CaseHero
+      <HeroEcran
         slug="luckywheel-lagoon"
         lang={lang}
         eyebrow="Interactive game · internship"
         titre="The Lagoon Big Wheel, more modern and more fun"
         accroche="For Lagoon's stand at the Foire du Pacifique trade fair, I redesigned the wheel of fortune in Figma, then built it in Nuxt, with sound and animations."
-        couleur="#FFE2C7"
         liens={[{ href: figma, label: 'See the Figma mockups' }]}
-      >
-        <img src={`${img}/roue.webp`} alt="The new Lagoon wheel: blue background with bubbles and clownfish, an orange wheel with the prizes and a Play button in the centre" {...ecran} data-depth="0.4" style={{ width: '92%', borderRadius: '0.75rem', boxShadow: '0 18px 40px -20px rgb(0 0 0 / 0.6)' }} />
-        <span className="floaty sticker" data-depth="1.8" style={{ '--x': '-2%', '--y': '6%', '--r': '-8deg', '--size': 'auto' }}>Foire du Pacifique</span>
-        <img className="floaty floaty--card" src={`${img}/ecran-victoire.webp`} alt="" {...ecran} data-depth="1.6" style={{ '--x': '70%', '--y': '66%', '--r': '6deg', '--size': '10rem', '--delay': '-3s', border: '4px solid var(--paper)', borderRadius: '0.5rem' }} />
-        <span className="floaty sticker sticker--aqua" data-depth="1.4" style={{ '--x': '6%', '--y': '86%', '--r': '5deg', '--size': 'auto', '--delay': '-2s' }}>119 players</span>
-      </CaseHero>
+        captures={[
+          { src: `${img}/ecran-accueil.webp`, alt: 'The welcome screen: “Lagoon presents The Lagoon Big Wheel” and a Let\'s play button', width: 1364, height: 922 },
+          { src: `${img}/roue.webp`, alt: 'The new wheel: illustrated prizes, orange rim and Play button in the centre', width: 1364, height: 922 },
+          { src: `${img}/ecran-victoire.webp`, alt: 'The win screen: “Well done!! You won a stress-relief fish”, surrounded by clownfish, and a Play again button', width: 1364, height: 922 },
+        ]}
+        stickers={[
+          { texte: 'Foire du Pacifique', couleur: 'lilas', x: '-4%', y: '0', r: '-6deg' },
+          { texte: '119 players', couleur: 'pervenche', x: '62%', y: '86%', r: '5deg' },
+        ]}
+      />
+
+      <EnBref
+        lang={lang}
+        points={[
+          { label: "The need", texte: "Modernise the prize wheel on the Lagoon stand at the Foire du Pacifique, and make it more fun." },
+          { label: "My role", texte: "UI design and front-end integration, during my second-year internship at OFFRATEL Lagoon." },
+          { label: "The result", texte: "At the 2025 Foire du Pacifique, the wheel drew 119 players and brought Lagoon 35 leads.", resultat: true },
+          { label: "Tools and duration", texte: "Figma, Nuxt (Vue.js). From September to November 2025." },
+        ]}
+      />
 
       <Contexte
         lang={lang}
@@ -44,15 +58,12 @@ export default function Page() {
           { nom: 'Figma', icone: '/images/tools/figma.svg' },
           { nom: 'Vue.js', icone: '/images/tools/vuejs.svg' },
         ]}
-        fiche={[
-          { label: 'Setting', valeur: '2-month internship (BUT MMI 2), OFFRATEL Lagoon digital team' },
-          { label: 'Duration', valeur: 'September → November 2025' },
-          { label: 'My role', valeur: 'UI design and front-end integration' },
-          { label: 'Tools', valeur: 'Figma, Nuxt (Vue.js)' },
-          { label: 'Players', valeur: '119' },
-          { label: 'Leads', valeur: '35' },
+        sommaire={[
+          { href: '#demarche', label: "The process" },
+          { href: '#role', label: "My contribution" },
+          { href: '#galerie', label: "Pictures" },
+          { href: '#liens', label: "Links" },
         ]}
-        statut="Foire du Pacifique 2025"
       >
         <p>At the <b>Foire du Pacifique</b> trade fair, <b>Lagoon's stand</b> invites visitors to try their luck on a wheel to win a pen, a pareo, a hat, a beach ball, a stress-relief fish… or a month of subscription.</p>
         <p>This was my second mission during my second-year BUT MMI internship at <b>OFFRATEL Lagoon</b>. I was given the <b>redesign of the wheel</b>, with the goal of <span className="hl">making it more modern and more fun</span>.</p>

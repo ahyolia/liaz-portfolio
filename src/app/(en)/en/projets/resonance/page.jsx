@@ -3,6 +3,7 @@
 import ProjectLayout from '../../../../../components/projet/ProjectLayout';
 import CaseHero from '../../../../../components/projet/CaseHero';
 import Contexte from '../../../../../components/projet/Contexte';
+import EnBref from '../../../../../components/projet/EnBref';
 import YouTube from '../../../../../components/projet/YouTube';
 import Liens from '../../../../../components/projet/Liens';
 
@@ -37,17 +38,23 @@ export default function Page() {
         <span className="floaty sticker sticker--aqua" data-depth="1.4" style={{ '--x': '74%', '--y': '84%', '--r': '6deg', '--size': 'auto', '--delay': '-2s' }}>✶ ⋆ ˚</span>
       </CaseHero>
 
+      <EnBref
+        lang={lang}
+        points={[
+          { label: "The brief", texte: "An animated moodboard of at least 20 seconds, showing my creative world." },
+          { label: "My role", texte: "Concept and animation, on my own." },
+          { label: "The result", texte: "An animation set to “wash my sins away” by Berlioz, published on Behance.", resultat: true },
+          { label: "The format", texte: "1080p, 25 fps, 20 s minimum." },
+        ]}
+      />
+
       <Contexte
         lang={lang}
         outils={[{ nom: 'After Effects', icone: '/images/tools/aftereffects.svg' }]}
-        fiche={[
-          { label: 'Setting', valeur: 'University project, BUT MMI 3' },
-          { label: 'Team', valeur: 'Solo project' },
-          { label: 'My role', valeur: 'Concept and animation' },
-          { label: 'Format', valeur: '1080p, 25 fps, 20 s minimum' },
-          { label: 'Music', valeur: '“wash my sins away”, Berlioz' },
+        sommaire={[
+          { href: '#video', label: "The video" },
+          { href: '#liens', label: "Links" },
         ]}
-        statut="Published on Behance"
       >
         <p>The brief was to create an <b>“animated moodboard”</b> or a <b>personal showreel</b> of at least 20 seconds, representing <b>my creative world</b>, my artistic sensibility and my visual identity.</p>
         <p>Rather than a static portrait, I chose to convey <b>my inner world</b> through <span className="hl">fluid movement</span>, contrasting geometries and deep spaces, like an introspection on a self that refuses to fit in boxes.</p>

@@ -3,6 +3,7 @@
 import ProjectLayout from '../../../../../components/projet/ProjectLayout';
 import CaseHero from '../../../../../components/projet/CaseHero';
 import Contexte from '../../../../../components/projet/Contexte';
+import EnBref from '../../../../../components/projet/EnBref';
 import Questions from '../../../../../components/projet/Questions';
 import Demarche from '../../../../../components/projet/Demarche';
 import Apport from '../../../../../components/projet/Apport';
@@ -49,6 +50,16 @@ export default function Page() {
         <span className="floaty sticker" data-depth="2" style={{ '--x': '68%', '--y': '84%', '--r': '-8deg', '--size': 'auto', '--delay': '-1s' }}>New Caledonia</span>
       </CaseHero>
 
+      <EnBref
+        lang={lang}
+        points={[
+          { label: "The need", texte: "Make people want to give blood with ADSB-NC for the first time, then come back." },
+          { label: "My role", texte: "Full-stack dev and UI/UX redesign, paired with Geneviève Mekenese, in a team of four." },
+          { label: "The result", texte: "Aïma, a mobile app (PWA) connected to a Laravel API and a back office. The V1 is under review.", resultat: true },
+          { label: "Tools and duration", texte: "React Native (Expo), Laravel 12, Filament, PostgreSQL, Docker, Figma. From February to October 2026." },
+        ]}
+      />
+
       <Contexte
         lang={lang}
         outils={[
@@ -60,14 +71,12 @@ export default function Page() {
           { nom: 'Dokploy', icone: '/images/tools/dokploy-noir.svg' },
           { nom: 'Git', icone: '/images/tools/git.svg' },
         ]}
-        fiche={[
-          { label: 'Client / setting', valeur: 'ADSB-NC, BUT MMI 3 project' },
-          { label: 'Duration', valeur: 'February → October 2026' },
-          { label: 'Team', valeur: '2 devs, 2 comms' },
-          { label: 'My role', valeur: 'Full-stack dev and UI/UX redesign' },
-          { label: 'Tools', valeur: 'ClickUp, Figma, React Native (Expo), Laravel 12, Filament, PostgreSQL, Docker, Dokploy' },
+        sommaire={[
+          { href: '#demarche', label: "The process" },
+          { href: '#role', label: "My contribution" },
+          { href: '#galerie', label: "Pictures" },
+          { href: '#liens', label: "Links" },
         ]}
-        statut="V1 under review"
       >
         <p>During our third year of BUT MMI, we worked with the <b>ADSB-NC</b>, the <b>New Caledonia Blood Donors Association</b>. In our team of four, Geneviève Mekenese and I handled <b>development</b>, while Emmy Vergé and Hugo Galy took care of the <b>communication strategy</b>.</p>
         <p>Together, we came up with <b>Aïma</b>, a <b>mobile app</b> that can also be installed from the browser (PWA). It is connected to a <b>Laravel API</b> and a <b>back office</b>, so the association can manage its content on its own. Our UX strategy teammates wrote the content, handled the legal framework and illustrated the cards, and my dev partner and I <b>designed how the app works</b> before building it.</p>

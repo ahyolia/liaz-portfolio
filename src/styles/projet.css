@@ -404,3 +404,239 @@
 .project-card__resume { color: var(--teal-ink); }
 .project-card__tags { margin-block-start: var(--space-2xs); color: var(--teal-ink); font-weight: 600; }
 .project-card__tags li + li::before { content: '✦'; margin-inline: 0.6em; font-size: 0.75em; color: #9C7FB3; }
+
+/* ==========================================================================
+   « En bref » (EnBref.jsx) : l'essentiel en 30 secondes, sous l'en-tête
+   ========================================================================== */
+.pj-bref { padding-block: var(--space-l) var(--space-xl); }
+.pj-bref__grille { display: grid; gap: var(--space-s); margin: 0; }
+@media (min-width: 40rem) { .pj-bref__grille { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 64rem) { .pj-bref__grille { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.pj-bref__case {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  padding: var(--space-m);
+  border-radius: 1.25rem;
+  background: var(--paper);
+  box-shadow: 0 1px 2px rgb(var(--shadow-color) / 0.08), 0 20px 36px -26px rgb(var(--shadow-color) / 0.5);
+}
+/* Le résultat, mis en avant : jaune beurre, statut collé en bumper prune */
+.pj-bref__case--resultat { background: var(--beurre); }
+.pj-bref__label { color: var(--ink-soft); font-size: var(--step--1); font-weight: 600; }
+.pj-bref__case--resultat .pj-bref__label { color: var(--prune); }
+.pj-bref__texte { margin: 0; max-width: none; color: var(--teal-ink); font-size: var(--step-0); font-weight: 600; line-height: 1.4; }
+.pj-bref__statut {
+  --r: 3deg;
+  position: absolute;
+  top: -0.9rem;
+  right: 0.75rem;
+  display: inline-grid;
+  grid-template-columns: auto;
+  padding: 0.4rem 0.7rem 0.3rem;
+  font-size: var(--step--1);
+}
+/* Sommaire de la page : sous le titre « Le contexte », dans la colonne de
+   gauche ; surlignage jaune beurre au survol */
+.pj-contexte__tete { display: grid; gap: var(--space-l); align-content: start; }
+.pj-sommaire__titre { color: var(--ink-soft); font-size: var(--step--1); }
+.pj-sommaire ul { display: flex; flex-wrap: wrap; gap: 0 var(--space-m); margin-block-start: 0.25rem; }
+@media (min-width: 64rem) { .pj-sommaire ul { flex-direction: column; } }
+.pj-sommaire__lien {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding-block: 0.3rem;
+  color: var(--teal-ink);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.25s;
+}
+.pj-sommaire__lien::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0.3rem;
+  z-index: -1;
+  height: 0.55em;
+  background: color-mix(in srgb, var(--beurre) 80%, transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease);
+}
+.pj-sommaire__fleche { transition: translate 0.25s var(--ease); }
+.pj-sommaire__lien:hover, .pj-sommaire__lien:focus-visible { color: var(--prune); }
+.pj-sommaire__lien:hover::before, .pj-sommaire__lien:focus-visible::before { transform: scaleX(1); }
+.pj-sommaire__lien:hover .pj-sommaire__fleche { translate: 0 3px; }
+
+/* Sections de lecture : un trait fin au-dessus, sur la largeur du contenu,
+   pour bien les délimiter sans fond de couleur */
+.pj-feuille { padding-block: var(--space-xl); }
+.pj-feuille > .container::before {
+  content: "";
+  display: block;
+  grid-column: 1 / -1;
+  height: 1.5px;
+  margin-block-end: var(--space-xl);
+  background: color-mix(in srgb, var(--ink) 18%, transparent);
+}
+.pj-bref + .pj-feuille > .container::before { display: none; }
+.pj-bref + .pj-feuille { padding-block-start: var(--space-2xl); }
+.pj-feuille .pj-titre { margin-block-end: 0; }
+
+/* Contexte sans fiche : titre à gauche, texte à droite sur grand écran */
+.pj-contexte--seul { gap: var(--space-m); }
+@media (min-width: 64rem) {
+  .pj-contexte--seul { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) !important; gap: var(--space-2xl); }
+}
+.pj-contexte--seul .pj-contexte__texte { max-width: 68ch; }
+.pj-contexte--seul .pj-contexte__texte > p:first-child { font-size: var(--step-1); line-height: 1.5; }
+
+/* Liens en bas de fiche : boutons plus petits */
+.pj-liens .case-links { gap: 0.5rem; }
+.pj-liens .case-links .btn { padding: 0.6em 1.05em; font-size: var(--step--1); }
+
+/* ==========================================================================
+   « Ce que j'ai fait » (Realisations.jsx) : une ligne par mission
+   ========================================================================== */
+.pj-reals { display: grid; gap: var(--space-2xl); margin-block-start: var(--space-xl); }
+.pj-real { display: grid; gap: var(--space-l); align-items: center; max-width: none; }
+@media (min-width: 56rem) {
+  .pj-real { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: var(--space-2xl); }
+  /* Une ligne sur deux : le visuel passe à gauche */
+  .pj-real:nth-child(even) .pj-real__texte { order: 2; }
+}
+.pj-real__texte { display: grid; gap: var(--space-xs); justify-items: start; }
+.pj-real__texte > p { max-width: 52ch; }
+.pj-real__num { color: #9C7FB3; font-family: var(--font-bumper); font-size: var(--step-1); font-weight: 700; line-height: 1; }
+.pj-real__titre { font-size: var(--step-3); line-height: 1.1; letter-spacing: -0.01em; color: var(--teal-ink); }
+/* Mon rôle : en petit, souligné au marqueur jaune beurre */
+.pj-real__role {
+  color: var(--prune);
+  font-size: var(--step--1);
+  font-weight: 700;
+  background: linear-gradient(color-mix(in srgb, var(--beurre) 80%, transparent), color-mix(in srgb, var(--beurre) 80%, transparent)) 0 85% / 100% 0.5em no-repeat;
+}
+.pj-real__liens { display: flex; flex-wrap: wrap; gap: 0.3rem var(--space-m); margin-block-start: var(--space-2xs); }
+
+/* Visuel : capture arrondie ; la 2e image se pose en carte, en bas, un peu de travers */
+.pj-real__visuel { position: relative; }
+.pj-real__visuel img {
+  display: block;
+  width: 100%;
+  border-radius: 1rem;
+  box-shadow: 0 30px 60px -40px rgb(var(--shadow-color) / 0.7);
+  cursor: zoom-in;
+  transition: rotate 0.4s var(--ease), translate 0.4s var(--ease);
+}
+.pj-real__visuel > * { display: block; width: 100%; padding: 0; border: 0; background: none; }
+.pj-real__visuel--duo { padding-block-end: 12%; }
+/* la lightbox enveloppe les images dans des boutons : on vise le 2e enfant */
+.pj-real__visuel--duo > :nth-child(2) {
+  position: absolute;
+  right: -3%;
+  bottom: 0;
+  width: 52%;
+  rotate: 4deg;
+  transition: rotate 0.4s var(--ease), translate 0.4s var(--ease);
+}
+.pj-real__visuel--duo > :nth-child(2) img, .pj-real__visuel--duo > img:nth-child(2) {
+  border-radius: 0.85rem;
+  box-shadow: 0 2px 4px rgb(var(--shadow-color) / 0.15), 0 24px 40px -18px rgb(var(--shadow-color) / 0.65);
+}
+.pj-real:nth-child(even) .pj-real__visuel--duo > :nth-child(2) { right: auto; left: -3%; rotate: -4deg; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .pj-real__visuel--duo:hover > :nth-child(2) { rotate: 0deg; translate: 0 -6px; }
+}
+
+/* ==========================================================================
+   En-tête « écran qui s'ouvre » (HeroEcran.jsx, animé par initHeroEcran)
+   ========================================================================== */
+.pj-ecran { overflow-x: clip; }
+.pj-ecran__grille {
+  display: grid;
+  gap: var(--space-xl);
+  align-items: center;
+  margin-block-start: var(--space-m);
+}
+@media (min-width: 64rem) {
+  .pj-ecran__grille { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--space-xl); }
+}
+.pj-ecran__titre { font-size: clamp(2.3rem, 1.1rem + 3.4vw, 4.4rem); }
+
+/* La scène : perspective pour la bascule 3D de la fenêtre */
+.pj-ecran__scene {
+  position: relative;
+  padding-block: var(--space-m);
+  perspective: 1400px;
+}
+.pj-ecran__fenetre {
+  overflow: hidden;
+  border-radius: clamp(0.75rem, 1.5vw, 1.5rem);
+  background: var(--paper);
+  box-shadow: 0 2px 4px rgb(var(--shadow-color) / 0.12), 0 40px 60px -34px rgb(var(--shadow-color) / 0.7);
+  transform-origin: 30% 50%;
+  will-change: transform;
+}
+/* Barre du navigateur : trois points et l'adresse */
+.pj-ecran__barre {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-s);
+  padding: 0.45rem 0.75rem;
+  background: var(--paper);
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+}
+.pj-ecran__points { display: flex; gap: 0.4rem; }
+.pj-ecran__points i { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--lilas); }
+.pj-ecran__points i:nth-child(2) { background: var(--beurre); }
+.pj-ecran__points i:nth-child(3) { background: var(--pervenche); }
+.pj-ecran__url {
+  justify-self: center;
+  min-width: min(100%, 12rem);
+  padding: 0.15rem 0.8rem;
+  border-radius: 99px;
+  background: var(--bg);
+  color: var(--ink-soft);
+  font-size: 0.75rem;
+  text-align: center;
+}
+/* Les captures se succèdent en fondu, au même endroit */
+.pj-ecran__captures { display: grid; }
+.pj-ecran__captures img {
+  grid-area: 1 / 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  opacity: 0;
+  transition: opacity 0.9s var(--ease);
+}
+.pj-ecran__captures img.est-visible { opacity: 1; }
+
+/* Stickers posés autour de la fenêtre */
+.pj-ecran__sticker {
+  position: absolute;
+  left: var(--x, 0);
+  top: var(--y, 0);
+  z-index: 3;
+  padding: 0.5rem 0.85rem 0.4rem;
+  border-radius: 3px;
+  background: var(--lilas);
+  color: var(--prune);
+  font-family: var(--font-bumper);
+  font-size: clamp(0.85rem, 0.7rem + 0.4vw, 1.15rem);
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  rotate: var(--r, 0deg);
+  box-shadow: 0 1px 1px rgb(var(--shadow-color) / 0.15), 0 14px 22px -16px rgb(var(--shadow-color) / 0.6);
+}
+.pj-ecran__sticker--pervenche { background: var(--pervenche); }
+
+.pj-ecran + .pj-bref { padding-block-start: var(--space-m); }

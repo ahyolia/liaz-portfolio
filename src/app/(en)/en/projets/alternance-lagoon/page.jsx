@@ -1,9 +1,10 @@
 // Lagoon work-study case study, English version (/en/projets/alternance-lagoon/).
 // Same structure as src/app/(fr)/projets/alternance-lagoon/page.jsx.
 import ProjectLayout from '../../../../../components/projet/ProjectLayout';
-import CaseHero from '../../../../../components/projet/CaseHero';
+import HeroEcran from '../../../../../components/projet/HeroEcran';
 import Contexte from '../../../../../components/projet/Contexte';
-import Demarche from '../../../../../components/projet/Demarche';
+import EnBref from '../../../../../components/projet/EnBref';
+import Realisations from '../../../../../components/projet/Realisations';
 import Apport from '../../../../../components/projet/Apport';
 import Galerie from '../../../../../components/projet/Galerie';
 import Liens from '../../../../../components/projet/Liens';
@@ -31,49 +32,64 @@ export const metadata = {
 export default function Page() {
   return (
     <ProjectLayout slug="alternance-lagoon" lang={lang}>
-      <CaseHero
+      <HeroEcran
         slug="alternance-lagoon"
         lang={lang}
         eyebrow="Work-study · 2026 → 2027"
         titre="A year of work-study in Lagoon's digital team"
         accroche="At OFFRATEL Lagoon, I designed and built front-end pages for lagoon.nc and Lagoon Business. I also worked on the Tenjity accessibility module and took part in the acceptance testing of a new ERP."
-        couleur="#D7F3F4"
         liens={[
           { href: liens.site, label: 'Visit lagoon.nc' },
           { href: liens.business200, label: 'See the Business 200 page' },
         ]}
-      >
-        <img src={`${lagoon}/offres/bento.webp`} alt="lagoon.nc Offers page, bento grid with 3 good reasons to choose Lagoon, the quiz and the advisor" {...capture} data-depth="0.4" style={{ width: '92%', borderRadius: '0.75rem', boxShadow: '0 18px 40px -20px rgb(0 0 0 / 0.6)' }} />
-        <span className="floaty sticker" data-depth="1.8" style={{ '--x': '-2%', '--y': '6%', '--r': '-8deg', '--size': 'auto' }}>Live in production</span>
-        <img className="floaty floaty--card" src={`${business}/business-200.webp`} alt="" width="1534" height="769" data-depth="1.6" style={{ '--x': '70%', '--y': '72%', '--r': '6deg', '--size': '10rem', '--delay': '-3s', border: '4px solid var(--ink)', borderRadius: '0.5rem' }} />
-        <span className="floaty sticker sticker--aqua" data-depth="1.4" style={{ '--x': '6%', '--y': '86%', '--r': '5deg', '--size': 'auto', '--delay': '-2s' }}>Figma → code</span>
-      </CaseHero>
+        url="lagoon.nc"
+        captures={[
+          { src: `${lagoon}/offres/bento.webp`, alt: 'lagoon.nc Offers page, bento grid with 3 good reasons to choose Lagoon, the quiz and the advisor', ...capture },
+          { src: `${lagoon}/offres/forfaits.webp`, alt: 'lagoon.nc Offers page, internet plan picker', ...capture },
+          { src: `${lagoon}/offres/offres-speciales.webp`, alt: 'lagoon.nc Offers page, special offers', ...capture },
+          { src: `${business}/business-200.webp`, alt: 'Lagoon Business Business 200 page', ...capture },
+        ]}
+        stickers={[
+          { texte: 'Live in production', couleur: 'lilas', x: '-4%', y: '0', r: '-6deg' },
+          { texte: 'Figma → code', couleur: 'pervenche', x: '62%', y: '86%', r: '5deg' },
+        ]}
+      />
+
+      {/* The essentials in 30 seconds, then the details for those who want to dig in */}
+      <EnBref
+        lang={lang}
+        points={[
+          { label: 'The need', texte: 'Evolve Lagoon’s websites, for individuals (<b>lagoon.nc</b>) and for companies (<b>Lagoon Business</b>).' },
+          { label: 'My role', texte: 'Front-end dev and UI/UX. Depending on the page, the Figma mockups, the front-end integration, or both.' },
+          { label: 'The result', texte: 'The lagoon.nc Home and Offers pages, Business solutions and Business 200 are live today.', resultat: true },
+          { label: 'Tools and duration', texte: 'Figma, front-end integration. 1 year, until February 2027.' },
+        ]}
+      />
 
       <Contexte
         lang={lang}
-        outils={[{ nom: 'Figma', icone: '/images/tools/figma.svg' }]}
-        fiche={[
-          { label: 'Setting', valeur: "BUT MMI 3 work-study, OFFRATEL Lagoon's digital team" },
-          { label: 'Duration', valeur: '1 year, until February 2027' },
-          { label: 'My role', valeur: 'Front-end dev and UI/UX' },
-          { label: 'Tools', valeur: 'Figma, front-end integration' },
+        sommaire={[
+          { href: '#realisations', label: 'What I did' },
+          { href: '#role', label: 'My contribution' },
+          { href: '#galerie', label: 'Pictures' },
+          { href: '#liens', label: 'Links' },
         ]}
-        statut="Live"
       >
         <p><b>OFFRATEL Lagoon</b> is a New Caledonian internet provider. After my 2025 internship on the <a href="/en/projets/refonte-espaceclient-lagoon/">customer area</a> and the <a href="/en/projets/luckywheel-lagoon/">Big Wheel</a>, I came back to the <b>digital team</b> for my third-year BUT MMI work-study.</p>
         <p>I worked on Lagoon's websites, <b>lagoon.nc</b> for individuals and <b>Lagoon Business</b> for companies. Depending on the page, I did <span className="hl">the Figma mockups, the front-end integration, or both</span>. These pages are live today.</p>
         <p>Alongside that, I contributed to the <a href="/en/projets/tenjity/"><b>Tenjity</b></a> accessibility module, and I took part in the <b>testing and acceptance of the new So'Bloo ERP</b>, with Skazy and Lagoon's teams.</p>
       </Contexte>
 
-      <Demarche
+      <Realisations
         lang={lang}
-        etapes={[
+        missions={[
           {
             titre: 'The lagoon.nc redesign',
+            role: 'Front-end integration · Figma mockup of the form',
             texte: 'I integrated the redesigned Home and Offers pages of the website. I also designed the mockup of the “Schedule a call” form, to be called back by an advisor.',
             images: [
-              { src: `${lagoon}/accueil/accueil-mag.webp`, alt: 'lagoon.nc home page, Lagoon Mag section with its article carousel', width: 1534, height: 770 },
-              { src: `${lagoon}/offres/forfaits.webp`, alt: 'lagoon.nc Offers page, internet plan picker with the cart', width: 1534, height: 770 },
+              { src: `${lagoon}/offres/bento.webp`, alt: 'lagoon.nc Offers page, bento grid with 3 good reasons to choose Lagoon, the quiz and the advisor', ...capture },
+              { src: `${lagoon}/offres/formulaire-rappel.webp`, alt: 'Schedule a call form, to be called back by a Lagoon advisor', ...capture },
             ],
             liens: [
               { href: liens.site, label: 'lagoon.nc' },
@@ -82,10 +98,11 @@ export default function Page() {
           },
           {
             titre: 'New Lagoon Business pages',
+            role: 'Figma mockup · front-end integration',
             texte: 'For the business website, I integrated the new Business solutions page. Then I designed the mockup of the Business 200 page and integrated it.',
             images: [
-              { src: `${business}/solutions-entreprises.webp`, alt: 'Lagoon Business Business solutions page, with the contact form', width: 1534, height: 768 },
               { src: `${business}/business-200.webp`, alt: 'Lagoon Business Business 200 page, “Business 100 becomes Business 200”', ...capture },
+              { src: `${business}/solutions-entreprises.webp`, alt: 'Lagoon Business Business solutions page, with the contact form', width: 1534, height: 768 },
             ],
             liens: [
               { href: liens.business200, label: 'Business 200 page' },
@@ -94,10 +111,11 @@ export default function Page() {
           },
           {
             titre: 'The Lagoon Business customer area',
+            role: 'Figma mockups',
             texte: 'In the business customer area, I designed the mockups of a button to contact your sales rep and of the Pro filtering page, where companies choose which categories of websites are allowed or blocked.',
             images: [
-              { src: `${business}/espace-client/rappel-commercial.webp`, alt: 'Lagoon Business customer area home, with the Contact your sales rep button at the bottom right', width: 1534, height: 753 },
               { src: `${business}/espace-client/filtrage-pro.webp`, alt: 'Lagoon Business customer area Pro filtering page, with allowed or blocked website categories', width: 1534, height: 749 },
+              { src: `${business}/espace-client/rappel-commercial.webp`, alt: 'Lagoon Business customer area home, with the Contact your sales rep button at the bottom right', width: 1534, height: 753 },
             ],
             liens: [
               { href: liens.figmaRappel, label: 'Sales callback mockup' },
@@ -106,8 +124,9 @@ export default function Page() {
           },
           {
             titre: 'Tenjity',
+            role: 'Front-end development · mockup and integration',
             texte: 'I contributed to the front-end development of the Tenjity accessibility module, after tests with the Valentin Haüy association. I also designed the tenjity.com article page and integrated it.',
-            image: { src: '/images/projets/tenjity/vignette-module.webp', alt: 'The Tenjity accessibility module and its settings', width: 1200, height: 900 },
+            images: [{ src: '/images/projets/tenjity/vignette-module.webp', alt: 'The Tenjity accessibility module and its settings', width: 1200, height: 900 }],
             liens: [{ href: '/en/projets/tenjity/', label: 'See the Tenjity case study' }],
           },
         ]}

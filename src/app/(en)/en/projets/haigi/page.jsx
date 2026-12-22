@@ -3,6 +3,7 @@
 import ProjectLayout from '../../../../../components/projet/ProjectLayout';
 import CaseHero from '../../../../../components/projet/CaseHero';
 import Contexte from '../../../../../components/projet/Contexte';
+import EnBref from '../../../../../components/projet/EnBref';
 import Demarche from '../../../../../components/projet/Demarche';
 import Apport from '../../../../../components/projet/Apport';
 import Galerie from '../../../../../components/projet/Galerie';
@@ -38,17 +39,25 @@ export default function Page() {
         <span className="floaty sticker sticker--aqua" data-depth="1.4" style={{ '--x': '6%', '--y': '86%', '--r': '5deg', '--size': 'auto', '--delay': '-2s' }}>Fictional brand</span>
       </CaseHero>
 
+      <EnBref
+        lang={lang}
+        points={[
+          { label: "The brief", texte: "Create the identity of a fictional brand, for our first brand design project." },
+          { label: "My role", texte: "Concept, moodboard, logo and print items, paired with Geneviève Mekenese." },
+          { label: "The result", texte: "The Haigi identity, from the moodboard to the printed items, published on Behance.", resultat: true },
+          { label: "Tools and year", texte: "Illustrator. 2024." },
+        ]}
+      />
+
       <Contexte
         lang={lang}
         outils={[{ nom: 'Illustrator', icone: '/images/tools/illustrator.svg' }]}
-        fiche={[
-          { label: 'Setting', valeur: 'First brand design project, BUT MMI 1' },
-          { label: 'Year', valeur: '2024' },
-          { label: 'Team', valeur: 'Duo with Geneviève Mekenese' },
-          { label: 'My role', valeur: 'Concept, moodboard, logo and applications' },
-          { label: 'Tools', valeur: 'Illustrator' },
+        sommaire={[
+          { href: '#demarche', label: "The process" },
+          { href: '#role', label: "My contribution" },
+          { href: '#galerie', label: "Pictures" },
+          { href: '#liens', label: "Links" },
         ]}
-        statut="Published on Behance"
       >
         <p>Haigi is a <b>fictional brand</b>, created for our <b>first brand design project</b> in BUT MMI, as a duo with Geneviève Mekenese.</p>
         <p>The idea is <b>a capsule that contains a unique liquid</b>. Once broken, it solidifies into <b>the object you need</b>. You can even mix several liquids to <span className="hl">combine functions</span>, like a lamp-mug.</p>

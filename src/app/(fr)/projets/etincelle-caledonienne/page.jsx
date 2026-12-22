@@ -4,6 +4,7 @@
 import ProjectLayout from '../../../../components/projet/ProjectLayout';
 import CaseHero from '../../../../components/projet/CaseHero';
 import Contexte from '../../../../components/projet/Contexte';
+import EnBref from '../../../../components/projet/EnBref';
 import Questions from '../../../../components/projet/Questions';
 import YouTube from '../../../../components/projet/YouTube';
 import Demarche from '../../../../components/projet/Demarche';
@@ -47,19 +48,27 @@ export default function Page() {
         <span className="floaty sticker sticker--aqua" data-depth="1.4" style={{ '--x': '70%', '--y': '84%', '--r': '6deg', '--size': 'auto', '--delay': '-2s' }}>Coup de cœur du jury ♥</span>
       </CaseHero>
 
+      <EnBref
+        points={[
+          { label: "La consigne", texte: "Un web-documentaire de 4 à 6 minutes pour le concours Les Étincelles Calédoniennes, avec NC la 1ère." },
+          { label: "Mon rôle", texte: "Gestion de projet, prise de son et interviews, en binôme avec Geneviève Mekenese." },
+          { label: "Le résultat", texte: "Le film a été diffusé par NC la 1ère et a reçu le prix Coup de cœur du jury.", resultat: true },
+          { label: "Outils et année", texte: "ClickUp, Canva, micros-cravates et perche. 2026." },
+        ]}
+      />
+
       <Contexte
         outils={[
           { nom: 'Canva', icone: '/images/tools/canva.svg' },
           { nom: 'DaVinci Resolve', icone: '/images/tools/davinciresolve.svg' },
         ]}
-        fiche={[
-          { label: 'Cadre', valeur: 'Concours Les Étincelles Calédoniennes, NC la 1ère' },
-          { label: 'Année', valeur: '2026' },
-          { label: 'Équipe', valeur: 'Binôme avec Geneviève Mekenese' },
-          { label: 'Mon rôle', valeur: 'Gestion de projet, prise de son, interviews' },
-          { label: 'Outils', valeur: 'ClickUp, Canva, micros-cravates, perche' },
+        sommaire={[
+          { href: '#video', label: "Le film" },
+          { href: '#demarche', label: "La démarche" },
+          { href: '#role', label: "Mon apport" },
+          { href: '#galerie', label: "Images" },
+          { href: '#liens', label: "Liens" },
         ]}
-        statut="Prix Coup de cœur du jury"
       >
         <p>Pour le concours <b><em>Les Étincelles Calédoniennes</em></b>, en partenariat avec NC la 1ère, nous devions réaliser un <b>web-documentaire de 4 à 6 minutes</b>, avec un calendrier serré et entrecoupé de périodes d'alternance. Je l'ai réalisé en binôme avec Geneviève Mekenese.</p>
         <p>Notre film suit <b>Mirella Avae</b>, surveillante au lycée Apollinaire Anova de Païta. On sous-estime souvent les éducateurs, alors que pour elle, ce métier est le prolongement naturel de son rôle de maman. Un portrait intime pour mettre en lumière <span className="hl">les travailleurs de l'ombre</span>, et leur rendre hommage.</p>

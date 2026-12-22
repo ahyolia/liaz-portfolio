@@ -3,6 +3,7 @@
 import ProjectLayout from '../../../../../components/projet/ProjectLayout';
 import CaseHero from '../../../../../components/projet/CaseHero';
 import Contexte from '../../../../../components/projet/Contexte';
+import EnBref from '../../../../../components/projet/EnBref';
 import Demarche from '../../../../../components/projet/Demarche';
 import Apport from '../../../../../components/projet/Apport';
 import Galerie from '../../../../../components/projet/Galerie';
@@ -48,6 +49,16 @@ export default function Page() {
         <span className="floaty sticker sticker--aqua" data-depth="1.4" style={{ '--x': '58%', '--y': '86%', '--r': '6deg', '--size': 'auto', '--delay': '-2s' }}>May the wind turn in your favour!</span>
       </CaseHero>
 
+      <EnBref
+        lang={lang}
+        points={[
+          { label: "The brief", texte: "Design and build a complete board game, with a technological innovation and elements of New Caledonia." },
+          { label: "My role", texte: "Concept, making, branding and communication, in a trio with Magalie Chen and Geneviève Mekenese." },
+          { label: "The result", texte: "A board with four rotating levels and an app to draw the cards, shown at the game fair on April 4, 2025.", resultat: true },
+          { label: "Tools and duration", texte: "Adobe suite, 3D printing, laser cutting, React Native (Expo). From March to April 2025." },
+        ]}
+      />
+
       <Contexte
         lang={lang}
         outils={[
@@ -57,14 +68,12 @@ export default function Page() {
           { nom: 'React', icone: '/images/tools/react.svg' },
           { nom: 'Figma', icone: '/images/tools/figma.svg' },
         ]}
-        fiche={[
-          { label: 'Setting', valeur: 'SAÉ 302 Producing content for multimedia communication, BUT MMI 2, board game fair' },
-          { label: 'Duration', valeur: 'March → April 2025' },
-          { label: 'Team', valeur: 'Elitz, with Magalie Chen and Geneviève Mekenese' },
-          { label: 'My role', valeur: 'Concept, fabrication, branding and communication, as a trio' },
-          { label: 'Tools', valeur: 'Adobe suite, 3D modelling and printing, laser cutting, React Native (Expo)' },
+        sommaire={[
+          { href: '#demarche', label: "The process" },
+          { href: '#role', label: "My contribution" },
+          { href: '#galerie', label: "Pictures" },
+          { href: '#liens', label: "Links" },
         ]}
-        statut="Shown at the game fair"
       >
         <p>Windtell is the <b>board game</b> the three of us created for the <b>SAÉ 302</b> project, <em>Producing content for multimedia communication</em>, in my second year of BUT MMI, and presented at the programme's <b>board game fair</b> on April 4, 2025.</p>
         <p>We had to <b>design and build a complete game</b>, with <span className="hl">a technological innovation</span> and <b>elements of New Caledonia</b>, then handle its communication.</p>

@@ -4,6 +4,7 @@
 import ProjectLayout from '../../../../components/projet/ProjectLayout';
 import CaseHero from '../../../../components/projet/CaseHero';
 import Contexte from '../../../../components/projet/Contexte';
+import EnBref from '../../../../components/projet/EnBref';
 import Demarche from '../../../../components/projet/Demarche';
 import Apport from '../../../../components/projet/Apport';
 import Galerie from '../../../../components/projet/Galerie';
@@ -43,6 +44,15 @@ export default function Page() {
         <span className="floaty sticker sticker--aqua" data-depth="1.4" style={{ '--x': '10%', '--y': '84%', '--r': '6deg', '--size': 'auto', '--delay': '-2s' }}>Sans compte ni installation</span>
       </CaseHero>
 
+      <EnBref
+        points={[
+          { label: "Le projet", texte: "Une appli web qui transforme la visite des fresques du campus de l'UNC en quête du vivant." },
+          { label: "Mon rôle", texte: "UI/UX design et branding, avec Magalie Chen au dev et Geneviève Mekenese à l'UI/UX." },
+          { label: "Le résultat", texte: "Un prototype en ligne, avec la carte, le scan en réalité augmentée, le carnet de bord et les familiers.", resultat: true },
+          { label: "Outils et année", texte: "Figma, Photoshop et Affinity pour le design, Vue, Leaflet et MindAR pour l'appli. 2026." },
+        ]}
+      />
+
       <Contexte
         outils={[
           { nom: 'Figma', icone: '/images/tools/figma.svg' },
@@ -52,14 +62,12 @@ export default function Page() {
           { nom: 'Vue.js', icone: '/images/tools/vuejs.svg' },
           { nom: 'Git', icone: '/images/tools/git.svg' },
         ]}
-        fiche={[
-          { label: 'Cadre', valeur: "BUT MMI 3, projet Micro-Mondes, campus de l'UNC" },
-          { label: 'Année', valeur: '2026' },
-          { label: 'Équipe', valeur: 'Avec Magalie Chen (dev) et Geneviève Mekenese (UI/UX)' },
-          { label: 'Mon rôle', valeur: 'UI/UX design et branding' },
-          { label: 'Outils', valeur: 'Figma, Photoshop, Affinity, Canva ; Vue, Leaflet, MindAR, PWA hors-ligne, Netlify' },
+        sommaire={[
+          { href: '#demarche', label: "La démarche" },
+          { href: '#role', label: "Mon apport" },
+          { href: '#galerie', label: "Images" },
+          { href: '#liens', label: "Liens" },
         ]}
-        statut="Prototype en ligne"
       >
         <p>Sur le campus de l'Université de la Nouvelle-Calédonie, <b>trois fresques de l'artiste Kuby Kolor</b> (la tortue marine, l'hibiscus et le loriquet) cachent un second niveau de lecture, un <b>monde invisible, microscopique et cellulaire</b>.</p>
         <p>Avec Magalie et Geneviève, nous avons imaginé Liminis, une <b>appli web</b> qui transforme la visite en <span className="hl">quête du vivant</span>. On suit la carte jusqu'aux fresques, on les scanne en <b>réalité augmentée</b> pour révéler leurs fragments cachés, et on remplit un <b>carnet de bord</b>.</p>

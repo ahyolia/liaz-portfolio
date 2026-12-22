@@ -4,6 +4,7 @@
 import ProjectLayout from '../../../../components/projet/ProjectLayout';
 import CaseHero from '../../../../components/projet/CaseHero';
 import Contexte from '../../../../components/projet/Contexte';
+import EnBref from '../../../../components/projet/EnBref';
 import YouTube from '../../../../components/projet/YouTube';
 import Liens from '../../../../components/projet/Liens';
 
@@ -35,16 +36,21 @@ export default function Page() {
         <span className="floaty sticker sticker--aqua" data-depth="1.4" style={{ '--x': '74%', '--y': '84%', '--r': '6deg', '--size': 'auto', '--delay': '-2s' }}>✶ ⋆ ˚</span>
       </CaseHero>
 
+      <EnBref
+        points={[
+          { label: "La consigne", texte: "Un moodboard animé d'au moins 20 secondes, qui représente mon univers créatif." },
+          { label: "Mon rôle", texte: "Concept et animation, seule." },
+          { label: "Le résultat", texte: "Une animation sur « wash my sins away » de Berlioz, publiée sur Behance.", resultat: true },
+          { label: "Le format", texte: "1080p, 25 images/s, 20 s minimum." },
+        ]}
+      />
+
       <Contexte
         outils={[{ nom: 'After Effects', icone: '/images/tools/aftereffects.svg' }]}
-        fiche={[
-          { label: 'Cadre', valeur: 'Projet universitaire, BUT MMI 3' },
-          { label: 'Équipe', valeur: 'Projet individuel' },
-          { label: 'Mon rôle', valeur: 'Concept et animation' },
-          { label: 'Format', valeur: '1080p, 25 images/s, 20 s minimum' },
-          { label: 'Musique', valeur: '« wash my sins away », Berlioz' },
+        sommaire={[
+          { href: '#video', label: "La vidéo" },
+          { href: '#liens', label: "Liens" },
         ]}
-        statut="Publié sur Behance"
       >
         <p>La consigne était de réaliser un <b>« moodboard animé »</b> ou un <b>showreel personnel</b> d'au moins 20 secondes, qui représente <b>mon univers créatif</b>, ma sensibilité artistique et mon identité visuelle.</p>
         <p>Plutôt qu'un portrait figé, j'ai choisi de traduire <b>mon monde intérieur</b> par des <span className="hl">mouvements fluides</span>, des géométries qui contrastent et des espaces profonds, comme une introspection sur un moi qui échappe aux cases.</p>

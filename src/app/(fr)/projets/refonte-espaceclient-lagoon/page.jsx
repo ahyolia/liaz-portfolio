@@ -2,8 +2,9 @@
 // d'OFFRATEL Lagoon, sept. → nov. 2025). Visuels : captures avant / après,
 // pages abonnements (navigation ouverte et réduite) et maquettes Figma.
 import ProjectLayout from '../../../../components/projet/ProjectLayout';
-import CaseHero from '../../../../components/projet/CaseHero';
+import HeroEcran from '../../../../components/projet/HeroEcran';
 import Contexte from '../../../../components/projet/Contexte';
+import EnBref from '../../../../components/projet/EnBref';
 import Demarche from '../../../../components/projet/Demarche';
 import Apport from '../../../../components/projet/Apport';
 import Galerie from '../../../../components/projet/Galerie';
@@ -22,29 +23,40 @@ export const metadata = {
 export default function Page() {
   return (
     <ProjectLayout slug="refonte-espaceclient-lagoon">
-      <CaseHero
+      <HeroEcran
         slug="refonte-espaceclient-lagoon"
         eyebrow="Refonte UI/UX · stage"
         titre="Un espace client Lagoon plus clair et plus fluide"
         accroche="Pendant mon stage chez OFFRATEL Lagoon, j'ai repensé l'espace client sur Figma puis intégré moi-même le nouveau design. Il est toujours en production."
-        couleur="#DCE9F7"
         liens={[{ href: figma, label: 'Voir les maquettes Figma' }]}
-      >
-        <img src={`${img}/mockup-accueil.webp`} alt="Le nouvel accueil de l'espace client Lagoon affiché sur un ordinateur portable posé sur un canapé" width="1200" height="903" data-depth="0.4" style={{ width: '88%', borderRadius: '0.75rem', boxShadow: '0 18px 40px -20px rgb(0 0 0 / 0.6)' }} />
-        <span className="floaty sticker" data-depth="1.8" style={{ '--x': '-2%', '--y': '6%', '--r': '-8deg', '--size': 'auto' }}>En production</span>
-        <img className="floaty floaty--card" src={`${img}/mockup-abonnements.webp`} alt="" width="1620" height="1080" data-depth="1.6" style={{ '--x': '70%', '--y': '66%', '--r': '6deg', '--size': '10rem', '--delay': '-3s', border: '4px solid var(--paper)', borderRadius: '0.5rem' }} />
-        <span className="floaty sticker sticker--aqua" data-depth="1.4" style={{ '--x': '6%', '--y': '86%', '--r': '5deg', '--size': 'auto', '--delay': '-2s' }}>Stage 2025</span>
-      </CaseHero>
+        captures={[
+          { src: `${img}/apres-accueil.webp`, alt: "Le nouvel accueil intégré : cartes Abonnements, Solde restant dû et Demandes, et raccourcis Conso+, Parrainage, Maintenances et Aide", width: 1280, height: 832 },
+          { src: `${img}/abonnements-sidebar-ouverte.webp`, alt: 'La page Mes abonnements avec la navigation ouverte et ses sous-menus', width: 1280, height: 832 },
+          { src: `${img}/abonnements-sidebar-reduite.webp`, alt: 'La même page avec la navigation réduite en icônes : trois cartes par ligne', width: 1280, height: 832 },
+        ]}
+        stickers={[
+          { texte: 'En production', couleur: 'lilas', x: '-4%', y: '0', r: '-6deg' },
+          { texte: 'Stage 2025', couleur: 'pervenche', x: '62%', y: '86%', r: '5deg' },
+        ]}
+      />
+
+      <EnBref
+        points={[
+          { label: "Le besoin", texte: "Moderniser l'espace client de Lagoon et rendre le parcours plus fluide." },
+          { label: "Mon rôle", texte: "UI/UX design, dev front et graphisme, pendant mon stage de 2 mois." },
+          { label: "Le résultat", texte: "J'ai intégré moi-même le nouveau design. Il est toujours en production, et les clients l'apprécient.", resultat: true },
+          { label: "Outils et durée", texte: "Figma, intégration front. De septembre à novembre 2025." },
+        ]}
+      />
 
       <Contexte
         outils={[{ nom: 'Figma', icone: '/images/tools/figma.svg' }]}
-        fiche={[
-          { label: 'Cadre', valeur: 'Stage de 2 mois, pôle numérique d’OFFRATEL Lagoon' },
-          { label: 'Durée', valeur: 'septembre → novembre 2025' },
-          { label: 'Mon rôle', valeur: 'UI/UX design, dev front et graphisme' },
-          { label: 'Outils', valeur: 'Figma, intégration front' },
+        sommaire={[
+          { href: '#demarche', label: "La démarche" },
+          { href: '#role', label: "Mon apport" },
+          { href: '#galerie', label: "Images" },
+          { href: '#liens', label: "Liens" },
         ]}
-        statut="En production"
       >
         <p>Lagoon est un <b>fournisseur d'accès à internet</b> en Nouvelle-Calédonie. Ses clients gèrent leurs abonnements, leur consommation et leurs factures depuis un <b>espace client en ligne</b>.</p>
         <p>Pendant mon stage de deux mois au <b>pôle numérique d'OFFRATEL Lagoon</b>, ma mission était d'en proposer une <b>refonte UI/UX</b> pour <span className="hl">moderniser l'interface et rendre le parcours plus fluide</span>.</p>

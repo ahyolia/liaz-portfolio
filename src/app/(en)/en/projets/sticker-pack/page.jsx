@@ -3,6 +3,7 @@
 import ProjectLayout from '../../../../../components/projet/ProjectLayout';
 import CaseHero from '../../../../../components/projet/CaseHero';
 import Contexte from '../../../../../components/projet/Contexte';
+import EnBref from '../../../../../components/projet/EnBref';
 import Demarche from '../../../../../components/projet/Demarche';
 import Apport from '../../../../../components/projet/Apport';
 import Galerie from '../../../../../components/projet/Galerie';
@@ -40,17 +41,25 @@ export default function Page() {
         <span className="floaty sticker sticker--aqua" data-depth="1.4" style={{ '--x': '68%', '--y': '84%', '--r': '6deg', '--size': 'auto', '--delay': '-2s' }}>Bday edition!</span>
       </CaseHero>
 
+      <EnBref
+        lang={lang}
+        points={[
+          { label: "The project", texte: "An “anniversary edition” sticker pack for my 20th birthday, with everything that represents me." },
+          { label: "My role", texte: "Art direction, collage and layout, on my own." },
+          { label: "The result", texte: "The sticker pack, published on Behance.", resultat: true },
+          { label: "Tools and date", texte: "Photoshop. October 2025." },
+        ]}
+      />
+
       <Contexte
         lang={lang}
         outils={[{ nom: 'Photoshop', icone: '/images/tools/photoshop.svg' }]}
-        fiche={[
-          { label: 'Setting', valeur: 'Personal project, for my 20th birthday' },
-          { label: 'Date', valeur: 'October 2025' },
-          { label: 'Team', valeur: 'Solo project' },
-          { label: 'My role', valeur: 'Art direction, collage and layout' },
-          { label: 'Tools', valeur: 'Photoshop' },
+        sommaire={[
+          { href: '#demarche', label: "The process" },
+          { href: '#role', label: "My contribution" },
+          { href: '#galerie', label: "Pictures" },
+          { href: '#liens', label: "Links" },
         ]}
-        statut="Published on Behance"
       >
         <p>To celebrate <b>turning 20</b> with a bit of nostalgia and lightness, I created a <b>“birthday edition” sticker pack</b> featuring everything that represents me.</p>
         <p>The idea came from a YouTube video by edgykatrina, who made <b>one illustration a day</b> for a week, inspired by her own Pinterest. What struck me was that <span className="hl">she didn't think twice</span> before diving in. I wanted to try the same thing.</p>

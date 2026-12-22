@@ -3,6 +3,7 @@
 import ProjectLayout from '../../../../../components/projet/ProjectLayout';
 import CaseHero from '../../../../../components/projet/CaseHero';
 import Contexte from '../../../../../components/projet/Contexte';
+import EnBref from '../../../../../components/projet/EnBref';
 import Questions from '../../../../../components/projet/Questions';
 import YouTube from '../../../../../components/projet/YouTube';
 import Demarche from '../../../../../components/projet/Demarche';
@@ -37,17 +38,25 @@ export default function Page() {
         <span className="floaty sticker sticker--aqua" data-depth="1.4" style={{ '--x': '72%', '--y': '84%', '--r': '6deg', '--size': 'auto', '--delay': '-2s' }}>Make a wish!</span>
       </CaseHero>
 
+      <EnBref
+        lang={lang}
+        points={[
+          { label: "The brief", texte: "A CV-style pitch video, under one minute, for the Personal and Professional Project course." },
+          { label: "My role", texte: "Writing, directing and editing, on my own. Geneviève Mekenese and Magalie Chen helped me with the framing." },
+          { label: "The result", texte: "A video under 60 seconds, with voice-over and music, handed in in October 2026.", resultat: true },
+          { label: "Format and duration", texte: "16:9, under 60 s. October 5 to 26, 2026." },
+        ]}
+      />
+
       <Contexte
         lang={lang}
         outils={[{ nom: 'DaVinci Resolve', icone: '/images/tools/davinciresolve.svg' }]}
-        fiche={[
-          { label: 'Setting', valeur: 'Career project course, BUT MMI 3' },
-          { label: 'Duration', valeur: 'October 5 → 26, 2026' },
-          { label: 'Team', valeur: 'Solo project' },
-          { label: 'My role', valeur: 'Writing, directing, editing, framing' },
-          { label: 'Format', valeur: '16:9, under 60 s, voice-over and music' },
+        sommaire={[
+          { href: '#video', label: "The video" },
+          { href: '#demarche', label: "The process" },
+          { href: '#role', label: "My contribution" },
+          { href: '#galerie', label: "Pictures" },
         ]}
-        statut="Delivered"
       >
         <p>For the Personal and Professional Project course, we had to make a <b>CV-style pitch video</b>: <b>under one minute</b> to make people want to know more about us.</p>
         <p>Rather than listing what I can do, I chose to show <b>what makes me who I am, in fragments</b>. Trained in development, what drives me is <span className="hl">the human behind the screen</span>, and that is what is leading me towards <b>UX design</b>. And as a fiction reader, I learned very early on to <b>imagine worlds</b> that don't exist yet.</p>

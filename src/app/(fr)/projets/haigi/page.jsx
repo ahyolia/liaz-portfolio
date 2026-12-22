@@ -3,6 +3,7 @@
 import ProjectLayout from '../../../../components/projet/ProjectLayout';
 import CaseHero from '../../../../components/projet/CaseHero';
 import Contexte from '../../../../components/projet/Contexte';
+import EnBref from '../../../../components/projet/EnBref';
 import Demarche from '../../../../components/projet/Demarche';
 import Apport from '../../../../components/projet/Apport';
 import Galerie from '../../../../components/projet/Galerie';
@@ -35,16 +36,23 @@ export default function Page() {
         <span className="floaty sticker sticker--aqua" data-depth="1.4" style={{ '--x': '6%', '--y': '86%', '--r': '5deg', '--size': 'auto', '--delay': '-2s' }}>Marque fictive</span>
       </CaseHero>
 
+      <EnBref
+        points={[
+          { label: "La consigne", texte: "Créer l'identité d'une marque fictive, pour notre premier projet de design de marque." },
+          { label: "Mon rôle", texte: "Concept, moodboard, logo et supports, en binôme avec Geneviève Mekenese." },
+          { label: "Le résultat", texte: "L'identité de Haigi, du moodboard jusqu'aux supports imprimés, publiée sur Behance.", resultat: true },
+          { label: "Outils et année", texte: "Illustrator. 2024." },
+        ]}
+      />
+
       <Contexte
         outils={[{ nom: 'Illustrator', icone: '/images/tools/illustrator.svg' }]}
-        fiche={[
-          { label: 'Cadre', valeur: 'Premier projet de design de marque, BUT MMI 1' },
-          { label: 'Année', valeur: '2024' },
-          { label: 'Équipe', valeur: 'Binôme avec Geneviève Mekenese' },
-          { label: 'Mon rôle', valeur: 'Concept, moodboard, logo et supports' },
-          { label: 'Outils', valeur: 'Illustrator' },
+        sommaire={[
+          { href: '#demarche', label: "La démarche" },
+          { href: '#role', label: "Mon apport" },
+          { href: '#galerie', label: "Images" },
+          { href: '#liens', label: "Liens" },
         ]}
-        statut="Publié sur Behance"
       >
         <p>Haigi est une <b>marque fictive</b>, créée pour notre <b>premier projet de design de marque</b> en BUT MMI, en binôme avec Geneviève Mekenese.</p>
         <p>L'idée est <b>une capsule qui contient un liquide unique</b>. Une fois brisée, elle se solidifie en <b>l'objet dont on a besoin</b>. On peut même mélanger plusieurs liquides pour <span className="hl">combiner les fonctions</span>, comme une lampe-tasse.</p>

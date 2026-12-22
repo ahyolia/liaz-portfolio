@@ -970,6 +970,61 @@ function initOutils() {
 
 // En-tête : un fond ivoire dès qu'on a défilé ; il se cache quand on descend
 // et revient dès qu'on remonte (styles .site-header--fond / --cache dans base.css)
+// En-tête avec un écran : la fenêtre penchée se redresse au scroll, les stickers montent plus vite (parallaxe), et les
+// captures se succèdent en fondu tant que l'en-tête est visible
+function initHeroEcran() {
+  const hero = document.querySelector('[data-ecran]');
+  if (!hero) return;
+  const scene = hero.querySelector('[data-ecran-scene]');
+  const fenetre = hero.querySelector('[data-ecran-fenetre]');
+  const stickers = hero.querySelectorAll('[data-ecran-sticker]');
+
+  gsap.from(scene, { autoAlpha: 0, y: 80, duration: 1.1, ease: 'power3.out', delay: 0.35 });
+  if (stickers.length) gsap.from(stickers, { scale: 0, duration: 0.6, stagger: 0.12, ease: 'back.out(2.5)', delay: 1 });
+
+  gsap.fromTo(fenetre, { rotateY: -16, rotateX: 6 }, {
+    rotateY: 0,
+    rotateX: 0,
+    ease: 'none',
+    scrollTrigger: { trigger: scene, start: 'top 60%', end: 'bottom 20%', scrub: 0.6 },
+  });
+  stickers.forEach((sticker, i) => {
+    gsap.to(sticker, {
+      y: (-40 - i * 30) * (window.innerWidth < 640 ? 0.5 : 1),
+      ease: 'none',
+      scrollTrigger: { trigger: scene, start: 'top 85%', end: 'bottom top', scrub: true },
+    });
+  });
+
+  // Diaporama des captures
+  const images = [...hero.querySelectorAll('[data-ecran-captures] img')];
+  if (images.length < 2) return;
+  let index = 0;
+  let minuteur;
+  const suivante = () => {
+    images[index].classList.remove('est-visible');
+    index = (index + 1) % images.length;
+    images[index].classList.add('est-visible');
+  };
+  new IntersectionObserver(([entree]) => {
+    clearInterval(minuteur);
+    if (entree.isIntersecting) minuteur = setInterval(suivante, 3200);
+  }).observe(fenetre);
+}
+
+// Parallaxe au scroll sur les fiches projet : les visuels de « Ce que j'ai
+// fait » glissent à des vitesses différentes (la 2e image, posée en carte, va plus vite)
+function initParallaxe() {
+  gsap.utils.toArray('[data-parallaxe]').forEach((el) => {
+    const force = Number(el.dataset.parallaxe) || 1;
+    gsap.fromTo(el, { y: 28 * force }, {
+      y: -28 * force,
+      ease: 'none',
+      scrollTrigger: { trigger: el.closest('.pj-real') ?? el, start: 'top bottom', end: 'bottom top', scrub: true },
+    });
+  });
+}
+
 function initHeader() {
   const header = document.querySelector('.site-header');
   if (!header) return;
@@ -1017,6 +1072,8 @@ if (!prefersReducedMotion) {
   initCoureur();
   initCurseur();
   initMagnetique();
+  initParallaxe();
+  initHeroEcran();
 }
 
 // Les éléments animés étaient masqués par la classe .anim-attente (posée dans

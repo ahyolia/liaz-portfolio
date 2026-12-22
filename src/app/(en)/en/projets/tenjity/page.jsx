@@ -1,8 +1,9 @@
 // Tenjity case study, English version (/en/projets/tenjity/).
 // Same structure as src/app/(fr)/projets/tenjity/page.jsx.
 import ProjectLayout from '../../../../../components/projet/ProjectLayout';
-import CaseHero from '../../../../../components/projet/CaseHero';
+import HeroEcran from '../../../../../components/projet/HeroEcran';
 import Contexte from '../../../../../components/projet/Contexte';
+import EnBref from '../../../../../components/projet/EnBref';
 import Demarche from '../../../../../components/projet/Demarche';
 import Apport from '../../../../../components/projet/Apport';
 import Galerie from '../../../../../components/projet/Galerie';
@@ -26,23 +27,37 @@ export const metadata = {
 export default function Page() {
   return (
     <ProjectLayout slug="tenjity" lang={lang}>
-      <CaseHero
+      <HeroEcran
         slug="tenjity"
         lang={lang}
         eyebrow="Web accessibility · work-study"
         titre="Tenjity, making the web more accessible in New Caledonia"
         accroche="During my work-study at OFFRATEL Lagoon, I contributed to the Tenjity accessibility module, after testing it with the Valentin Haüy association, and to the website that presents it."
-        couleur="#FFF1B8"
         liens={[
           { href: site, label: 'Try Tenjity' },
           { href: article, label: 'Read the article on the tests' },
         ]}
-      >
-        <img src={`${img}/site-accueil.webp`} alt="The tenjity.com home page: “Want a more accessible website?”, with the module's settings (zooms, cursor, tints, dark mode)" width="1600" height="910" data-depth="0.4" style={{ width: '92%', borderRadius: '0.75rem', boxShadow: '0 18px 40px -20px rgb(0 0 0 / 0.6)' }} />
-        <span className="floaty sticker" data-depth="1.8" style={{ '--x': '-2%', '--y': '6%', '--r': '-8deg', '--size': 'auto' }}>Tested with the AVH</span>
-        <img className="floaty floaty--card" src={`${img}/module-curseur.webp`} alt="" width="1200" height="827" data-depth="1.6" style={{ '--x': '74%', '--y': '70%', '--r': '7deg', '--size': '9rem', '--delay': '-3s', border: '4px solid var(--ink)', borderRadius: '0.5rem' }} />
-        <span className="floaty sticker sticker--aqua" data-depth="1.4" style={{ '--x': '6%', '--y': '86%', '--r': '5deg', '--size': 'auto', '--delay': '-2s' }}>RGAA & WCAG</span>
-      </CaseHero>
+        url="tenjity.com"
+        captures={[
+          { src: `${img}/site-accueil.webp`, alt: "The tenjity.com home page: “Want a more accessible website?”, with the module's settings (zooms, cursor, tints, dark mode)", width: 1600, height: 910 },
+          { src: `${img}/article-en-ligne.webp`, alt: 'The live article page on tenjity.com: “The AVH tests Tenjity for a more inclusive digital world”', width: 1440, height: 1000 },
+          { src: `${img}/module-teintes.webp`, alt: 'Greyscale and contrast settings', width: 1200, height: 890 },
+        ]}
+        stickers={[
+          { texte: 'Tested with the AVH', couleur: 'lilas', x: '-4%', y: '0', r: '-6deg' },
+          { texte: 'RGAA & WCAG', couleur: 'pervenche', x: '62%', y: '86%', r: '5deg' },
+        ]}
+      />
+
+      <EnBref
+        lang={lang}
+        points={[
+          { label: "The need", texte: "Let every visitor adapt a website to their needs, with an accessibility module offered by Lagoon." },
+          { label: "My role", texte: "Front-end dev and UI/UX, during my work-study at OFFRATEL Lagoon." },
+          { label: "The result", texte: "I worked on the magnifier and dark mode, and integrated the tenjity.com article page. The module is live.", resultat: true },
+          { label: "Tools and year", texte: "Figma, Nuxt (Vue.js). 2026." },
+        ]}
+      />
 
       <Contexte
         lang={lang}
@@ -50,13 +65,12 @@ export default function Page() {
           { nom: 'Figma', icone: '/images/tools/figma.svg' },
           { nom: 'Vue.js', icone: '/images/tools/vuejs.svg' },
         ]}
-        fiche={[
-          { label: 'Setting', valeur: 'BUT MMI 3 work-study, OFFRATEL Lagoon' },
-          { label: 'Year', valeur: '2026' },
-          { label: 'My role', valeur: 'Front-end dev and UI/UX' },
-          { label: 'Tools', valeur: 'Figma, Nuxt (Vue.js)' },
+        sommaire={[
+          { href: '#demarche', label: "The process" },
+          { href: '#role', label: "My contribution" },
+          { href: '#galerie', label: "Pictures" },
+          { href: '#liens', label: "Links" },
         ]}
-        statut="Live"
       >
         <p>Tenjity is a <b>web accessibility module</b> developed in New Caledonia and offered by Lagoon. Once installed on a website, it lets every visitor <b>adapt it to their needs</b>, with zooms and a magnifier, a dyslexia-friendly font, cursor options, a screen reader, dark mode, tints and contrast settings.</p>
         <p>During my <b>third-year BUT MMI work-study</b> at OFFRATEL Lagoon, I contributed to its development, especially <span className="hl">the magnifier and dark mode</span>, based on feedback from tests carried out with the <b>Valentin Haüy association</b> (a French association for blind and visually impaired people).</p>

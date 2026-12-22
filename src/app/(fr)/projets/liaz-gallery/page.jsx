@@ -4,6 +4,7 @@
 import ProjectLayout from '../../../../components/projet/ProjectLayout';
 import CaseHero from '../../../../components/projet/CaseHero';
 import Contexte from '../../../../components/projet/Contexte';
+import EnBref from '../../../../components/projet/EnBref';
 import Demarche from '../../../../components/projet/Demarche';
 import Apport from '../../../../components/projet/Apport';
 import Video from '../../../../components/projet/Video';
@@ -40,6 +41,15 @@ export default function Page() {
         <img className="floaty floaty--icon" src="/images/tools/unity.svg" alt="" width="48" height="48" data-depth="1.2" style={{ '--x': '84%', '--y': '0%', '--r': '10deg', '--size': '3.5rem', '--delay': '-4s', background: 'var(--paper)', padding: '0.6rem' }} />
       </CaseHero>
 
+      <EnBref
+        points={[
+          { label: "Le projet", texte: "Une galerie d'art en 3D qui affiche en direct les résultats d'une recherche d'images, pour le cours XR et Interactions." },
+          { label: "Mon rôle", texte: "Conception et développement, seule." },
+          { label: "Le résultat", texte: "On cherche à la voix, et les images s'accrochent aux murs. La version 1.1 est publiée, pour PC.", resultat: true },
+          { label: "Outils et année", texte: "Unity 6, C#, API Serper, Whisper, OpenXR. 2026." },
+        ]}
+      />
+
       <Contexte
         outils={[
           { nom: 'Unity', icone: '/images/tools/unity.svg' },
@@ -47,14 +57,13 @@ export default function Page() {
           { nom: 'Visual Studio Code', icone: '/images/tools/vscode.svg' },
           { nom: 'Git', icone: '/images/tools/git.svg' },
         ]}
-        fiche={[
-          { label: 'Cadre', valeur: 'Cours XR et Interactions, BUT MMI 3' },
-          { label: 'Année', valeur: '2026' },
-          { label: 'Équipe', valeur: 'Projet solo' },
-          { label: 'Mon rôle', valeur: 'Conception et développement' },
-          { label: 'Outils', valeur: 'Unity 6 (URP), C#, UnityWebRequest, API Serper, reconnaissance vocale Windows, Whisper (whisper.unity), OpenXR' },
+        sommaire={[
+          { href: '#demarche', label: "La démarche" },
+          { href: '#video', label: "La vidéo" },
+          { href: '#role', label: "Mon apport" },
+          { href: '#galerie', label: "Images" },
+          { href: '#liens', label: "Liens" },
         ]}
-        statut="Version 1.1 publiée"
       >
         <p>Pour le cours <em>XR et Interactions</em> de Gilles Énée, j'ai <b>conçu et développé seule</b> une <b>galerie d'art en 3D sous Unity</b>, capable d'afficher en direct les <b>résultats d'une recherche Google Images</b>.</p>
         <p>On dit « recherche », on énonce ce qu'on veut voir, puis on marque une pause. Les images trouvées sur le web sont aussitôt <b>accrochées aux murs comme des tableaux</b>, et on visite la galerie <b>en pilotant un drone</b>.</p>
