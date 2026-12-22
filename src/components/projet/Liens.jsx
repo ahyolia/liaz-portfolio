@@ -4,9 +4,9 @@ import { t } from '../../i18n';
 
 export default function Liens({ titre, liens, lang = 'fr' }) {
   return (
-    <section className="section" aria-labelledby="liens">
+    <section className="pj-section" aria-labelledby="liens">
       <div className="container stack reveal">
-        <h2 id="liens">{titre ?? t(lang).liens}</h2>
+        <h2 id="liens" className="pj-titre">{titre ?? t(lang).liens}</h2>
         <ul className="case-links list-reset" role="list">
           {liens.map((lien, i) => (
             <li key={lien.href}>

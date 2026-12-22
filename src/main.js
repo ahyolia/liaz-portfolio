@@ -17,7 +17,7 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
 let lenis = null;
 
 function initSmoothScroll() {
-  const lenis = new Lenis({ autoRaf: false });
+  const lenis = new Lenis({ autoRaf: false, anchors: true });
 
   // Lenis prévient ScrollTrigger à chaque scroll…
   lenis.on('scroll', ScrollTrigger.update);
@@ -121,10 +121,10 @@ function initCaseHero() {
   const marks = hero.querySelectorAll('.mark');
   const tl = gsap
     .timeline({ defaults: { ease: 'power3.out' } })
-    .from(hero.querySelectorAll('.case-hero'), { autoAlpha: 0, y: 30, duration: 0.7 })
-    .from(hero.querySelectorAll('.case-hero__tab, .eyebrow, .case-hero__num'), { autoAlpha: 0, y: 12, duration: 0.5, stagger: 0.08 }, '-=0.4')
+    .from(hero.querySelectorAll('.pj-hero__retour'), { autoAlpha: 0, y: 12, duration: 0.5 })
+    .from(hero.querySelectorAll('.pj-hero__scene'), { autoAlpha: 0, y: 30, duration: 0.8 }, '-=0.3')
     .from(words, { yPercent: 110, duration: 0.8, stagger: 0.045 }, '-=0.2')
-    .from(hero.querySelectorAll('.lead, .cluster'), { autoAlpha: 0, y: 20, duration: 0.6, stagger: 0.1 }, '-=0.5');
+    .from(hero.querySelectorAll('.pj-hero__meta, .lead, .cluster'), { autoAlpha: 0, y: 20, duration: 0.6, stagger: 0.1 }, '-=0.5');
   if (phones.length) tl.from(phones, { autoAlpha: 0, y: 140, rotation: (i) => (i ? 14 : -14), duration: 1.1, stagger: 0.15, ease: 'back.out(1.3)' }, 0.25);
   if (floaties.length) tl.from(floaties, { scale: 0, duration: 0.6, stagger: 0.08, ease: 'back.out(2.5)' }, '-=0.6');
   if (marks.length) tl.fromTo(marks, { backgroundSize: '0% 0.35em' }, { backgroundSize: '100% 0.35em', duration: 0.8, ease: 'power2.inOut' }, '-=0.4');
@@ -464,17 +464,490 @@ function initSons() {
   });
 }
 
+// ---- Accueil : nom en lettres, bandeau, projets à la une, liste ----------
+
+const DOMAINES_COULEURS = ['dev', 'ux', '3d', 'video', 'motion', 'graphisme'];
+
+// Découpe le texte de [data-lettres] en mots (.mot, insécables) puis en
+// lettres (.lettre). Chaque lettre reçoit une couleur de domaine et une
+// inclinaison, utilisées au survol (accueil.css). Renvoie les lettres.
+function initLettres() {
+  const lettres = [];
+  document.querySelectorAll('[data-lettres]').forEach((el) => {
+    const walk = (parent) => {
+      [...parent.childNodes].forEach((node) => {
+        if (node.nodeType === Node.ELEMENT_NODE) return walk(node);
+        if (node.nodeType !== Node.TEXT_NODE) return;
+        const frag = document.createDocumentFragment();
+        node.textContent.split(/(\s+)/).forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) return frag.append(part);
+          const mot = document.createElement('span');
+          mot.className = 'mot';
+          mot.setAttribute('aria-hidden', 'true');
+          Array.from(part).forEach((car) => {
+            const lettre = document.createElement('span');
+            lettre.className = 'lettre';
+            lettre.textContent = car;
+            const i = lettres.length;
+            lettre.style.setProperty('--c-vif', `var(--c-${DOMAINES_COULEURS[i % DOMAINES_COULEURS.length]}-vif)`);
+            lettre.style.setProperty('--penche', `${((i * 37) % 17) - 8}deg`);
+            mot.append(lettre);
+            lettres.push(lettre);
+          });
+          frag.append(mot);
+        });
+        node.replaceWith(frag);
+      });
+    };
+    walk(el);
+  });
+  return lettres;
+}
+
+// Entrée du hero : les lettres sautent en place une à une, puis le reste
+function initHeroEntree(lettres) {
+  const hero = document.querySelector('.hv');
+  if (!hero) return;
+  gsap.timeline({ defaults: { ease: 'power3.out' } })
+    .from(lettres, {
+      yPercent: 120,
+      rotation: (i) => ((i * 53) % 40) - 20,
+      autoAlpha: 0,
+      duration: 0.9,
+      ease: 'back.out(1.7)',
+      stagger: 0.03,
+    }, 0.1)
+    .from(hero.querySelectorAll('.hv__metier, .hv__actions'), { autoAlpha: 0, y: 24, duration: 0.7, stagger: 0.12 }, '-=0.5')
+    // Les bumper stickers sont « collés » un par un : ils arrivent un peu trop
+    // grands et penchés, puis s'aplatissent sur la page
+    .from(hero.querySelectorAll('[data-bumper]'), {
+      autoAlpha: 0,
+      scale: 1.25,
+      rotation: (i) => (i % 2 ? 9 : -9),
+      y: -30,
+      duration: 0.55,
+      ease: 'back.out(2.2)',
+      stagger: 0.18,
+      clearProps: 'transform',
+    }, 0.35);
+}
+
+// Bandeau défilant : avance en continu, accélère avec la vitesse du scroll
+// et change de sens quand on remonte
+function initMarquee() {
+  document.querySelectorAll('[data-marquee]').forEach((marquee) => {
+    const piste = marquee.querySelector('.marquee__piste');
+    const groupe = piste?.firstElementChild;
+    if (!groupe) return;
+    let largeur = groupe.offsetWidth;
+    let position = 0;
+    let vitesse = 1;
+    let sens = 1;
+    let penche = 0; // les lettres penchent quand on scrolle vite
+    const BASE = 60; // px/s
+
+    window.addEventListener('resize', () => { largeur = groupe.offsetWidth; });
+    ScrollTrigger.create({
+      trigger: marquee,
+      start: 'top bottom',
+      end: 'bottom top',
+      onUpdate: (self) => {
+        const v = self.getVelocity();
+        if (Math.abs(v) < 20) return;
+        sens = v < 0 ? -1 : 1;
+        vitesse = Math.min(1 + Math.abs(v) / 250, 9);
+      },
+    });
+    gsap.ticker.add((_, delta) => {
+      vitesse += (1 - vitesse) * 0.04; // revient doucement à la vitesse de base
+      position -= (BASE * vitesse * sens * delta) / 1000;
+      if (position <= -largeur) position += largeur;
+      if (position > 0) position -= largeur;
+      penche += ((vitesse - 1) * sens * -1.2 - penche) * 0.1;
+      piste.style.transform = `translateX(${position}px) skewX(${penche.toFixed(2)}deg)`;
+    });
+  });
+}
+
+// Projets à la une : la section reste fixée et les cartes défilent à
+// l'horizontale pendant le scroll (grand écran) ; les images glissent un
+// peu moins vite que leur carte (parallaxe)
+function initUne() {
+  const section = document.querySelector('[data-une]');
+  const piste = section?.querySelector('[data-une-piste]');
+  if (!piste) return;
+
+  gsap.matchMedia().add('(min-width: 64rem)', () => {
+    const distance = () => Math.max(0, piste.scrollWidth - window.innerWidth);
+    // Les cartes penchent dans le sens du mouvement, puis se redressent
+    const medias = piste.querySelectorAll('.une__media');
+    const penche = gsap.quickTo(medias, 'skewX', { duration: 0.5, ease: 'power3.out' });
+    let redresse;
+    const pencheAvant = penche;
+    const pencher = (v) => { pencheAvant(v); clearTimeout(redresse); redresse = setTimeout(() => pencheAvant(0), 120); };
+    const defilement = gsap.to(piste, {
+      x: () => -distance(),
+      ease: 'none',
+      scrollTrigger: {
+        trigger: section,
+        start: 'top top',
+        end: () => `+=${distance()}`,
+        pin: true,
+        scrub: 1,
+        invalidateOnRefresh: true,
+        onUpdate: (self) => pencher(gsap.utils.clamp(-7, 7, self.getVelocity() / -250)),
+      },
+    });
+
+    piste.querySelectorAll('[data-une-image]').forEach((img) => {
+      gsap.fromTo(img, { xPercent: -6, scale: 1.14 }, {
+        xPercent: 6,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: img.closest('.une__carte'),
+          containerAnimation: defilement,
+          start: 'left right',
+          end: 'right left',
+          scrub: true,
+        },
+      });
+    });
+  });
+}
+
+// Bandeau contact (bumper sticker) : il se « colle » quand il arrive à l'écran
+function initBumperContact() {
+  const bumper = document.querySelector('[data-bumper-contact]');
+  if (!bumper) return;
+  gsap.from(bumper, {
+    autoAlpha: 0,
+    scale: 1.15,
+    rotation: 7,
+    y: -40,
+    duration: 0.6,
+    ease: 'back.out(2)',
+    clearProps: 'transform',
+    scrollTrigger: { trigger: bumper, start: 'top 80%', once: true },
+    onComplete: () => jouer('pose'),
+  });
+}
+
+// Pied de page : au clic, mon lapin s'écrase, saute en faisant un salto,
+// change de couleur en l'air et retombe sur la vague
+function initLapinFooter() {
+  const bouton = document.querySelector('[data-lapin-saut]');
+  if (!bouton) return;
+  const lapin = bouton.querySelector('.lapin');
+  const couleurs = ['#F2C230', '#7FCBA4', '#F49AC1', '#7DB8E8'];
+  let n = 0;
+  let enLair = false;
+
+  bouton.addEventListener('click', () => {
+    n = (n + 1) % couleurs.length;
+    if (prefersReducedMotion) { bouton.style.color = couleurs[n]; return; }
+    if (enLair) return;
+    enLair = true;
+    jouer('pop');
+    gsap.timeline({ onComplete: () => { enLair = false; } })
+      .to(lapin, { scaleY: 0.75, scaleX: 1.15, duration: 0.1, ease: 'power2.out', transformOrigin: '50% 100%' })
+      .to(lapin, { y: -110, scaleY: 1.1, scaleX: 0.92, rotation: 360, duration: 0.42, ease: 'power2.out' })
+      .call(() => { bouton.style.color = couleurs[n]; }, null, '-=0.2')
+      .to(lapin, { y: 0, scaleY: 1, scaleX: 1, duration: 0.32, ease: 'power2.in' })
+      .call(() => jouer('pose'))
+      .to(lapin, { scaleY: 0.85, scaleX: 1.1, duration: 0.08, yoyo: true, repeat: 1, ease: 'power1.out' })
+      .set(lapin, { rotation: 0 });
+  });
+}
+
+// ---- Effets communs à tout le site ------------------------------------------
+
+// Curseur : une étoile qui suit la souris et un anneau qui la rattrape,
+// grossit sur les liens et les boutons
+function initCurseur() {
+  if (!window.matchMedia('(pointer: fine)').matches) return;
+  const etoile = document.createElement('div');
+  etoile.className = 'curseur';
+  etoile.setAttribute('aria-hidden', 'true');
+  etoile.innerHTML = '<svg viewBox="8 8 48 48"><polygon points="32,12.5 37.6,25.8 52,27 41,36.4 44.3,50.5 32,43 19.7,50.5 23,36.4 12,27 26.4,25.8" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg>';
+  const anneau = document.createElement('div');
+  anneau.className = 'curseur-anneau';
+  anneau.setAttribute('aria-hidden', 'true');
+  document.body.append(etoile, anneau);
+
+  const eX = gsap.quickTo(etoile, 'x', { duration: 0.12, ease: 'power3' });
+  const eY = gsap.quickTo(etoile, 'y', { duration: 0.12, ease: 'power3' });
+  const aX = gsap.quickTo(anneau, 'x', { duration: 0.45, ease: 'power3' });
+  const aY = gsap.quickTo(anneau, 'y', { duration: 0.45, ease: 'power3' });
+
+  document.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    eX(e.clientX); eY(e.clientY);
+    aX(e.clientX); aY(e.clientY);
+    etoile.classList.add('est-visible');
+    anneau.classList.add('est-visible');
+  });
+  document.documentElement.addEventListener('pointerleave', () => {
+    etoile.classList.remove('est-visible');
+    anneau.classList.remove('est-visible');
+  });
+
+  document.addEventListener('pointerover', (e) => {
+    const lien = e.target.closest('a, button, [role="button"], summary, label, select');
+    anneau.classList.toggle('sur-lien', Boolean(lien));
+  });
+}
+
+// Boutons « magnétiques » : ils se laissent attirer par la souris, puis
+// reviennent en place avec un petit rebond
+function initMagnetique() {
+  if (!window.matchMedia('(pointer: fine)').matches) return;
+  document.querySelectorAll('[data-magnetique], .btn, .site-nav a, .site-son').forEach((el) => {
+    const xTo = gsap.quickTo(el, 'x', { duration: 0.4, ease: 'power3' });
+    const yTo = gsap.quickTo(el, 'y', { duration: 0.4, ease: 'power3' });
+    el.addEventListener('pointermove', (e) => {
+      const r = el.getBoundingClientRect();
+      xTo((e.clientX - (r.left + r.width / 2)) * 0.3);
+      yTo((e.clientY - (r.top + r.height / 2)) * 0.3);
+    });
+    el.addEventListener('pointerleave', () => {
+      gsap.to(el, { x: 0, y: 0, duration: 0.8, ease: 'elastic.out(1, 0.4)', overwrite: true });
+    });
+  });
+}
+
+// Transitions de page : six bandes de couleur montent avant de quitter la
+// page, puis se retirent à l'arrivée sur la suivante (le <head> garde le
+// rideau fermé au premier affichage : classe .rideau-ferme, voir Squelette.jsx)
+// Transition de page : au clic, plein de lapins-stickers de couleur se collent
+// les uns sur les autres jusqu'à couvrir l'écran ; sur la page suivante, on
+// les retire un par un, du haut de la pile vers le bas.
+function initRideau() {
+  const fond = document.querySelector('.rideau__fond');
+  const lapin = document.querySelector('.rideau__lapin');
+  if (!fond || !lapin) return;
+  const html = document.documentElement;
+
+  if (html.classList.contains('rideau-ferme')) {
+    gsap.set(fond, { clipPath: 'circle(150% at 50% 50%)' });
+    gsap.set(lapin, { autoAlpha: 1 });
+    html.classList.remove('rideau-ferme');
+    gsap.timeline({ delay: 0.1 })
+      // Le lapin saute hors de l'écran, puis le rond se referme
+      .to(lapin, { y: -30, duration: 0.18, ease: 'power2.out' })
+      .to(lapin, { y: 40, scale: 0, duration: 0.25, ease: 'back.in(2)' })
+      .to(fond, { clipPath: 'circle(0% at 50% 50%)', duration: 0.45, ease: 'power3.inOut' }, '-=0.1')
+      .set(lapin, { autoAlpha: 0, y: 0, scale: 1 });
+  }
+
+  // Retour arrière (page restaurée depuis le cache) : rien ne couvre la page
+  window.addEventListener('pageshow', (e) => {
+    if (!e.persisted) return;
+    gsap.set(fond, { clipPath: 'circle(0% at 50% 50%)' });
+    gsap.set(lapin, { autoAlpha: 0 });
+  });
+
+  document.addEventListener('click', (e) => {
+    const lien = e.target.closest('a[href]');
+    if (!lien || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if ((lien.target && lien.target !== '_self') || lien.hasAttribute('download')) return;
+    const url = new URL(lien.href, location.href);
+    if (url.origin !== location.origin || !/^https?:$/.test(url.protocol)) return;
+    // Ancre dans la même page, ou fichier (CV, PDF…) : pas de transition
+    if (url.pathname === location.pathname && url.search === location.search) return;
+    if (/\.[a-z0-9]+$/i.test(url.pathname) && !url.pathname.endsWith('.html')) return;
+
+    e.preventDefault();
+    try { sessionStorage.setItem('rideau', '1'); } catch { /* navigation privée */ }
+    jouer('page');
+    const x = `${e.clientX || innerWidth / 2}px`;
+    const y = `${e.clientY || innerHeight / 2}px`;
+    gsap.timeline({ onComplete: () => { location.href = url.href; } })
+      .fromTo(fond, { clipPath: `circle(0% at ${x} ${y})` }, { clipPath: `circle(150% at ${x} ${y})`, duration: 0.5, ease: 'power3.in' })
+      .fromTo(lapin, { autoAlpha: 1, scale: 0, rotation: -25 }, { scale: 1, rotation: 0, duration: 0.35, ease: 'back.out(2.2)' }, '-=0.15');
+  });
+}
+
+
+// ---- Accueil : la page réagit au scroll et à la souris ----------------------
+
+// Le lapin coureur : il avance en bas de l'écran avec le scroll (sa position =
+// où on en est dans la page), bondit à chaque élan, se retourne quand on remonte
+function initCoureur() {
+  const coureur = document.querySelector('[data-coureur]');
+  if (!coureur) return;
+  const lapin = coureur.querySelector('[data-coureur-lapin]');
+  const allerX = gsap.quickTo(coureur, 'x', { duration: 0.6, ease: 'power3.out' });
+  let dernier = window.scrollY;
+  let parcouru = 0;
+  let sens = 1;
+  let repos;
+
+  const placer = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const progres = max > 0 ? window.scrollY / max : 0;
+    // On s'arrête avant le bouton « haut de page », en bas à droite
+    const piste = window.innerWidth - coureur.offsetWidth - 7 * 16;
+    allerX(progres * Math.max(0, piste));
+  };
+
+  window.addEventListener('scroll', () => {
+    const d = window.scrollY - dernier;
+    dernier = window.scrollY;
+    if (!d) return;
+    sens = d > 0 ? 1 : -1;
+    parcouru += Math.abs(d);
+    // Un bond tous les ~120 px de scroll
+    const hauteur = Math.abs(Math.sin((parcouru / 120) * Math.PI));
+    gsap.set(lapin, { y: -hauteur * 26, scaleX: sens, rotation: sens * (hauteur * 8 - 4) });
+    coureur.style.setProperty('--ombre', 1 - hauteur * 0.5);
+    placer();
+    clearTimeout(repos);
+    repos = setTimeout(() => {
+      gsap.to(lapin, { y: 0, rotation: 0, duration: 0.4, ease: 'bounce.out' });
+      coureur.style.setProperty('--ombre', 1);
+    }, 140);
+  }, { passive: true });
+  window.addEventListener('resize', placer);
+  placer();
+
+  lapin.addEventListener('click', () => {
+    jouer('pop');
+    gsap.timeline()
+      .to(lapin, { scaleY: 0.8, duration: 0.1, ease: 'power2.out' })
+      .to(lapin, { y: -90, scaleY: 1.1, rotation: `+=${sens * 360}`, duration: 0.45, ease: 'power2.out' })
+      .to(lapin, { y: 0, scaleY: 1, duration: 0.4, ease: 'bounce.out' })
+      .set(lapin, { rotation: 0 });
+  });
+
+  // Le pied de page a son propre lapin : celui-ci s'efface
+  const pied = document.querySelector('.site-footer');
+  if (pied) new IntersectionObserver(([e]) => coureur.classList.toggle('coureur--cache', e.isIntersecting)).observe(pied);
+}
+
+// Hero : les bumpers suivent un peu la souris (chacun à sa profondeur) et
+// s'envolent à des vitesses différentes quand on descend ; le nom remonte
+// plus lentement que la page
+function initHeroScroll() {
+  const hero = document.querySelector('.hv');
+  const bumpers = gsap.utils.toArray('.hv [data-bumper]');
+  if (!hero || !bumpers.length) return;
+
+  // On attend la fin de l'entrée (les bumpers sont « collés » un par un)
+  gsap.delayedCall(1.6, () => {
+    gsap.to(hero.querySelector('.hv__texte'), {
+      y: -80,
+      ease: 'none',
+      scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true },
+    });
+    bumpers.forEach((b, i) => {
+      gsap.to(b, {
+        yPercent: -60 - i * 45,
+        rotation: (i % 2 ? 1 : -1) * (6 + i * 3),
+        ease: 'none',
+        scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.6 },
+      });
+    });
+
+    if (!window.matchMedia('(pointer: fine)').matches) return;
+    const suivis = bumpers.map((b) => ({
+      x: gsap.quickTo(b, 'x', { duration: 0.8, ease: 'power3.out' }),
+      y: gsap.quickTo(b, 'y', { duration: 0.8, ease: 'power3.out' }),
+    }));
+    hero.addEventListener('pointermove', (e) => {
+      const r = hero.getBoundingClientRect();
+      const dx = (e.clientX - r.left) / r.width - 0.5;
+      const dy = (e.clientY - r.top) / r.height - 0.5;
+      suivis.forEach((s, i) => { const p = 14 + i * 10; s.x(dx * p); s.y(dy * p); });
+    });
+    hero.addEventListener('pointerleave', () => suivis.forEach((s) => { s.x(0); s.y(0); }));
+  });
+}
+
+// Présentation : la photo s'ouvre comme une fenêtre pendant le scroll
+function initPhotoRevele() {
+  const img = document.querySelector('[data-photo-revele] img');
+  if (!img) return;
+  gsap.fromTo(img,
+    { clipPath: 'inset(22% 18% 22% 18% round 1.5rem)', scale: 1.18 },
+    {
+      clipPath: 'inset(0% 0% 0% 0% round 1.5rem)',
+      scale: 1,
+      ease: 'none',
+      scrollTrigger: { trigger: img, start: 'top 95%', end: 'center 55%', scrub: 0.6 },
+    });
+}
+
+// À propos : toucher (ou cliquer) la photo me fait bouder, et inversement.
+// Au survol, le CSS fait déjà l'échange ; ici on garde l'état pour le tactile
+// et le clavier. Marche aussi sans animations.
+function initPhotoHumeur() {
+  document.querySelectorAll('[data-photo-humeur] .ap-photo__bouton').forEach((bouton) => {
+    bouton.addEventListener('click', () => {
+      const boude = bouton.getAttribute('aria-pressed') !== 'true';
+      bouton.setAttribute('aria-pressed', String(boude));
+      jouer(boude ? 'pop' : 'pose');
+    });
+  });
+}
+
+// À propos : les bumper stickers se collent d'un coup quand on arrive dessus
+function initBumpersColles() {
+  document.querySelectorAll('[data-bumper-colle]').forEach((bumper, i) => {
+    gsap.from(bumper, {
+      autoAlpha: 0,
+      scale: 1.12,
+      rotation: i % 2 ? -6 : 6,
+      y: -36,
+      duration: 0.6,
+      ease: 'back.out(2)',
+      clearProps: 'transform,opacity,visibility',
+      scrollTrigger: { trigger: bumper, start: 'top 82%', once: true },
+      onComplete: () => jouer('pose'),
+    });
+  });
+}
+
+// À propos : les tuiles d'outils arrivent par petits paquets, avec un rebond
+function initOutils() {
+  const tuiles = gsap.utils.toArray('[data-outil]');
+  if (!tuiles.length) return;
+  gsap.set(tuiles, { autoAlpha: 0, y: 24, scale: 0.85, rotation: () => gsap.utils.random(-8, 8) });
+  ScrollTrigger.batch(tuiles, {
+    start: 'top 90%',
+    once: true,
+    onEnter: (lot) => gsap.to(lot, {
+      autoAlpha: 1, y: 0, scale: 1, rotation: 0,
+      duration: 0.5, ease: 'back.out(2.2)', stagger: 0.04,
+      clearProps: 'transform',
+    }),
+  });
+}
+
 initSons();
 initExternalLinks();
+initPhotoHumeur();
 initCarousels();
 initLightbox();
 initGalleryFilters();
 
 if (!prefersReducedMotion) {
   lenis = initSmoothScroll();
+  initRideau();
+  initHeroEntree(initLettres());
   initCaseHero();
   initReveal();
   initStickers();
+  initMarquee();
+  initUne();
+  initBumperContact();
+  initHeroScroll();
+  initPhotoRevele();
+  initBumpersColles();
+  initOutils();
+  initCoureur();
+  initCurseur();
+  initMagnetique();
 }
 
 // Les éléments animés étaient masqués par la classe .anim-attente (posée dans
@@ -485,4 +958,6 @@ requestAnimationFrame(() => requestAnimationFrame(() => {
   document.documentElement.classList.remove('anim-attente');
 }));
 
+initLapinFooter();
 initBackToTop();
+

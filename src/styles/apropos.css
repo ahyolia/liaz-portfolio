@@ -1,0 +1,292 @@
+/* ==========================================================================
+   Page À propos (src/components/apropos/APropos.jsx)
+   Même DA que l'accueil : titres IBM Plex Sans prune, bumper stickers,
+   photos arrondies à l'ombre douce. Animations : src/main.js
+   (initPhotoHumeur, initBumpersColles, initOutils).
+   ========================================================================== */
+
+.ap-titre,
+.ap-section__titre {
+  color: var(--prune);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.ap-titre { font-size: var(--step-6); }
+.ap-section__titre { font-size: var(--step-5); margin-block-end: var(--space-l); }
+
+/* ---- Présentation + photo ---------------------------------------------- */
+.ap-intro { padding-block: var(--space-xl) var(--space-2xl); }
+.ap-intro__grille {
+  display: grid;
+  gap: var(--space-xl);
+  align-items: center;
+}
+@media (min-width: 64rem) {
+  .ap-intro__grille { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--space-2xl); }
+}
+.ap-intro__texte > * + * { margin-block-start: var(--space-s); }
+.ap-intro__sous {
+  margin-block-start: var(--space-m);
+  font-size: var(--step-2);
+  color: var(--teal-ink);
+}
+.ap-intro__texte p { max-width: 62ch; }
+.ap-intro__texte strong { color: var(--prune); }
+
+.ap-photo { justify-self: center; width: min(100%, 26rem); }
+.ap-photo__bouton {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: 1.5rem;
+  rotate: 2deg;
+  transition: rotate 0.45s var(--ease), scale 0.45s var(--ease);
+}
+.ap-photo__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 6;
+  object-fit: cover;
+  border-radius: 1.5rem;
+  background: var(--surface-media);
+  box-shadow: 0 2px 4px rgb(var(--shadow-color) / 0.12), 0 24px 40px -24px rgb(var(--shadow-color) / 0.55);
+}
+.ap-photo__img--boude {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.25s var(--ease);
+}
+.ap-photo__bouton[aria-pressed='true'] .ap-photo__img--boude { opacity: 1; }
+.ap-photo__bouton[aria-pressed='true'] { rotate: -2deg; }
+.ap-photo__bouton:focus-visible { outline: 3px solid var(--prune); outline-offset: 6px; }
+@media (hover: hover) {
+  .ap-photo__bouton:hover .ap-photo__img--boude { opacity: 1; }
+  .ap-photo__bouton:hover { rotate: -2deg; scale: 1.02; }
+}
+
+/* Bumper lilas sous la présentation */
+.ap-bumper {
+  max-width: 46rem;
+  margin-block-start: var(--space-xl);
+  margin-inline: auto;
+}
+.ap-bumper .bumper__texte { text-align: left; font-size: clamp(1.2rem, 0.8rem + 1.2vw, 1.9rem); }
+
+/* ---- Sections formation / expériences ---------------------------------- */
+.ap-section { padding-block: var(--space-xl); }
+
+/* Formation : une ligne par diplôme */
+.diplomes { border-block-start: 1px solid var(--rule-line); }
+.diplome {
+  display: grid;
+  gap: var(--space-2xs) var(--space-m);
+  padding-block: var(--space-m);
+  border-block-end: 1px solid var(--rule-line);
+}
+@media (min-width: 48rem) {
+  .diplome { grid-template-columns: 9rem minmax(0, 1fr) auto; align-items: baseline; }
+}
+.diplome__annees {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--step-1);
+  color: var(--prune);
+}
+.diplome__titre { font-size: var(--step-2); line-height: 1.15; }
+.diplome__lieu { margin-block-start: 0.25rem; color: var(--ink-soft); }
+.diplome__parcours { margin-block-start: 0.25rem; font-weight: 600; }
+.diplome__matieres {
+  margin-block-start: var(--space-2xs);
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+  max-width: 70ch;
+}
+.diplome__statut {
+  font-family: var(--font-body);
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+/* Expériences : l'année reste collée à gauche pendant qu'on lit le poste */
+.postes { display: grid; gap: var(--space-xl); }
+.poste { display: grid; gap: var(--space-s); }
+@media (min-width: 64rem) {
+  .poste { grid-template-columns: 12rem minmax(0, 1fr); gap: var(--space-xl); align-items: start; }
+  .poste__repere { position: sticky; top: 6rem; }
+}
+.poste__repere { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; }
+@media (min-width: 64rem) { .poste__repere { flex-direction: column; } }
+.poste__annee {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--step-5);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--prune);
+}
+.poste__type { font-family: var(--font-body); font-size: var(--step--1); color: var(--ink-soft); }
+.poste__carte {
+  padding: var(--space-m) var(--space-m) var(--space-l);
+  border-radius: 1.25rem;
+  background: var(--paper);
+  box-shadow: 0 1px 2px rgb(var(--shadow-color) / 0.08), 0 20px 36px -26px rgb(var(--shadow-color) / 0.5);
+}
+.poste__tete { display: flex; align-items: center; gap: var(--space-s); }
+.poste__logo {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  padding: 0.4rem;
+  border-radius: 0.9rem;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--rule-line);
+}
+.poste__logo img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+.poste__titre { font-size: var(--step-2); line-height: 1.15; }
+.poste__entreprise { margin-block-start: 0.2rem; color: var(--ink-soft); }
+.poste__resume { margin-block-start: var(--space-s); max-width: 68ch; }
+.poste__missions { display: grid; gap: var(--space-s); margin-block-start: var(--space-m); }
+.poste__mission {
+  padding-inline-start: var(--space-s);
+  border-inline-start: 3px solid var(--lilas);
+}
+.poste__mission-titre { font-size: var(--step-0); font-weight: 700; color: var(--prune); }
+.poste__mission p { margin-block-start: 0.25rem; max-width: 68ch; }
+.poste__liens { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
+.poste__carte .xp__vignettes { margin-block-start: var(--space-m); }
+
+/* ---- Outils : fond lilas aux bords en vagues --------------------------- */
+.ap-outils {
+  --vague: 1.75rem;
+  position: relative;
+  margin-block: calc(var(--space-xl) + var(--vague));
+  padding-block: var(--space-xl);
+  background: var(--lilas);
+}
+.ap-outils::before,
+.ap-outils::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--vague);
+  background: var(--lilas);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='28'%3E%3Cpath d='M0 28V14C20 2 60 2 80 14S140 26 160 14V28Z'/%3E%3C/svg%3E") 0 100% / 10rem 100% repeat-x;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='28'%3E%3Cpath d='M0 28V14C20 2 60 2 80 14S140 26 160 14V28Z'/%3E%3C/svg%3E") 0 100% / 10rem 100% repeat-x;
+}
+.ap-outils::before { bottom: calc(100% - 1px); }
+.ap-outils::after { top: calc(100% - 1px); rotate: 180deg; }
+
+.outils { display: grid; gap: var(--space-xl); }
+@media (min-width: 64rem) { .outils { grid-template-columns: 1fr 1fr; gap: var(--space-2xl); } }
+.outils__titre { font-size: var(--step-3); color: var(--prune); }
+.outils__groupe { margin-block-start: var(--space-m); }
+.outils__sous-titre {
+  font-family: var(--font-body);
+  font-size: var(--step--1);
+  font-weight: 500;
+  color: var(--prune);
+}
+.outils__liste {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.25rem, 1fr));
+  gap: 0.6rem;
+  margin-block-start: var(--space-2xs);
+}
+.outil {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 0.9rem;
+  background: var(--paper);
+  font-size: var(--step--1);
+  font-weight: 600;
+  line-height: 1.15;
+  box-shadow: 0 1px 1px rgb(var(--shadow-color) / 0.1), 0 10px 18px -14px rgb(var(--shadow-color) / 0.5);
+  transition: translate 0.3s var(--ease), rotate 0.3s var(--ease);
+}
+.outil img { flex: none; width: 1.75rem; height: 1.75rem; object-fit: contain; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .outil:hover { translate: 0 -3px; rotate: -3deg; }
+  .outil:nth-child(even):hover { rotate: 3deg; }
+}
+
+
+/* Les lignes de liste prennent toute la largeur (base.css limite li/p à --measure) */
+.diplome, .poste, .poste__mission, .outil, .ap-contact__reseaux li, .poste__repere, .poste__liens { max-width: none; }
+
+/* ---- Contact + CV ------------------------------------------------------
+   À gauche : titre, phrase, les deux actions (le CV d'abord), puis mon adresse
+   et mes réseaux. À droite : l'aperçu de la vraie page du CV,
+   posée de biais, avec un bumper « Mon CV » collé dessus. */
+.ap-contact { padding-block: var(--space-xl) var(--space-2xl); }
+.ap-contact__grille { display: grid; gap: var(--space-xl); align-items: center; }
+@media (min-width: 56rem) {
+  .ap-contact__grille { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--space-2xl); }
+}
+.ap-contact__titre { margin-block-end: var(--space-s); }
+.ap-contact__intro { max-width: 46ch; font-size: var(--step-1); line-height: 1.45; }
+.ap-contact__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-block-start: var(--space-m); }
+.ap-contact__actions .btn { display: inline-flex; align-items: center; gap: 0.55rem; }
+.ap-contact__actions .icon { width: 1.05rem; height: 1.05rem; }
+.ap-contact__mail {
+  display: inline-block;
+  margin-block-start: var(--space-l);
+  font-size: var(--step-2);
+  font-weight: 700;
+  color: var(--prune);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+.ap-contact__mail:hover { text-decoration-color: var(--beurre); }
+.ap-contact__reseaux { display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; margin-block-start: var(--space-s); }
+.ap-contact__reseaux a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--teal-ink);
+  font-size: var(--step-1);
+  font-weight: 600;
+  text-decoration: none;
+}
+.ap-contact__reseaux a:hover { color: var(--prune); text-decoration: underline; }
+.ap-contact__reseaux .icon { width: 1.35rem; height: 1.35rem; }
+
+.ap-cv { position: relative; justify-self: center; width: min(100%, 24rem); padding-block-start: var(--space-s); }
+.ap-cv__feuille {
+  display: block;
+  rotate: 3deg;
+  transition: rotate 0.45s var(--ease), translate 0.45s var(--ease);
+}
+.ap-cv__feuille img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.6rem;
+  box-shadow: 0 2px 4px rgb(var(--shadow-color) / 0.12), 0 28px 44px -26px rgb(var(--shadow-color) / 0.6);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .ap-cv__feuille:hover { rotate: 0deg; translate: 0 -8px; }
+}
+.ap-cv__bumper {
+  --r: -8deg;
+  position: absolute;
+  top: 0;
+  left: -1.25rem;
+  grid-template-columns: auto;
+  padding: 0.55rem 1.1rem 0.45rem;
+  pointer-events: none;
+}
+.ap-cv__bumper .bumper__texte { font-size: clamp(1.4rem, 1rem + 1.2vw, 2rem); text-align: left; }
+@media (max-width: 30rem) { .ap-cv__bumper { left: -0.25rem; } }

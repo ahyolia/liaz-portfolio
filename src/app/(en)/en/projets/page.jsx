@@ -12,8 +12,7 @@ export default function Page() {
       <section className="section" aria-labelledby="titre-page">
         <div className="container stack" style={{ '--flow': 'var(--space-l)' }}>
           <header className="stack">
-            <p className="eyebrow">Selection</p>
-            <h1 id="titre-page">Projects</h1>
+            <h1 id="titre-page" className="titre-page">Projects</h1>
             <p className="lead">Welcome! Here you'll find my projects in development, design and visual creation, made during my studies, for contests or just for me. Enjoy!</p>
           </header>
 

@@ -56,9 +56,9 @@ export default function Flipbook({ titre, intro, pages, largeur, hauteur, legend
   };
 
   return (
-    <section className="section" aria-labelledby="flipbook">
+    <section className="pj-section" aria-labelledby="flipbook">
       <div className="container stack" style={{ '--flow': 'var(--space-l)' }}>
-        <h2 id="flipbook" className="reveal">{titre ?? ui.feuilleter}</h2>
+        <h2 id="flipbook" className="pj-titre reveal">{titre ?? ui.feuilleter}</h2>
         {intro && <p className="section-intro reveal" dangerouslySetInnerHTML={{ __html: intro }} />}
 
         <div className="flipbook" role="group" aria-roledescription={ui.livre} aria-label={legende} tabIndex={0} onKeyDown={clavier}>

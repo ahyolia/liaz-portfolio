@@ -1,56 +1,63 @@
 /* ==========================================================================
-   Design tokens — thème « ticket de caisse et notes papier », rétro pop
+   Design tokens : base neutre, une couleur par domaine (palette Solarized)
    ========================================================================== */
 
 :root {
-  /* ---- Palette « Candy » ---------------------------------------------- */
-  --aqua: #86DCE0;         /* couleurs de la palette d'origine */
-  --pink: #FC5971;
-  --yellow: #DDD658;
+  /* ---- Base neutre : la couleur vient des photos et des domaines -------
+     Encre gris foncé, fond ivoire, titres et pied de page prune, accent jaune beurre */
+  --teal-ink: #1C2326;      /* encre (texte courant, boutons) : gris très foncé */
+  --ink-soft: #555C60;      /* texte secondaire */
+  --prune: #45233F;         /* titres et pied de page (11,6:1 sur l'ivoire) */
+  --paper: #FFFCF7;         /* cartes, feuilles */
+  --bg: #F5EEE3;            /* fond de page : ivoire */
+  --beurre: #F2D46B;        /* accent : jaune beurre (texte prune dessus : 9,2:1) */
+  --lilas: #CDB9DC;         /* prune très claire (texte prune dessus : 7:1) */
+  --cream: #EDE3D3;         /* surfaces légèrement teintées (tickets, encarts) */
 
-  /* Teintes dérivées, plus foncées, pour garder du texte lisible */
-  --teal-ink: #1E3A44;     /* encre (texte courant) */
-  --pink-deep: #C02B47;    /* accents en petit texte, boutons (≥ 4,5:1 sur tous les fonds clairs du site) */
+  /* ---- Couleurs des domaines (palette Solarized) -----------------------
+     -vif : décor seulement (points, rideau, lettres au survol), jamais en petit texte.
+     sans suffixe : version foncée, lisible en texte (≥ 4,9:1 sur le fond et le blanc). */
+  --c-dev-vif: #268BD2;      --c-dev: #1F6FA8;
+  --c-ux-vif: #2AA198;       --c-ux: #16756D;
+  --c-3d-vif: #6C71C4;       --c-3d: #5257A8;
+  --c-video-vif: #D33682;    --c-video: #B02A6B;
+  --c-motion-vif: #CB4B16;   --c-motion: #A63D12;
+  --c-graphisme-vif: #B58900; --c-graphisme: #7D5F00;
 
-  --cream: #FCF9E3;        /* papier ticket, teinté jaune */
-  --paper: #FFFFFF;        /* feuilles blanches (cahier, polaroid) */
-  --bg: #F6F1EB;           /* fond de page : plus soutenu que les feuilles blanches */
+  /* Anciennes couleurs « candy », gardées le temps de la refonte des autres
+     pages (bandeaux, post-its) : remappées en teintes douces des domaines */
+  --aqua: #D3ECE8;
+  --yellow: #F1E3AE;
+  --pink: var(--c-motion-vif);
+  --pink-deep: var(--c-motion);
 
-  /* Anciennes palettes (pour revenir en arrière, remplacer les valeurs) :
-     Lorie de park : violet #A285BA · pink #E65887 · green #BDC473 · peach #FAB37F · ink #3F2A55
-     Swurby Cream : brown #80401C · violet #7B4B94 · tan #DABA87 · cream #FEEBC1 · mint #B4D9D2
-     Prune : plum #451638 · coral #FF855E · aqua #B0E0E2 · cream #F7F1D7 · ink #2B0F23 */
-
-  /* ---- Rôles (le CSS n'utilise que ces variables) ----------------------
-     Contrastes sur fond de page :
-     teal-ink ≈ 12:1 · pink-deep ≈ 5:1 (4,7:1 sur le rose pâle) · pink ≈ 2,8:1, d'où --color-display (3,4:1) pour les titres géants
-     blanc / pink-deep ≈ 5,7:1 · teal-ink / aqua ≈ 7.6:1 · teal-ink / yellow ≈ 7.9:1
-     ⚠ aqua, pink et yellow purs : jamais en couleur de petit texte. */
+  /* ---- Rôles ----------------------------------------------------------- */
   --ink: var(--teal-ink);
   --color-bg: var(--bg);
   --color-text: var(--teal-ink);
-  --color-display: #EB4560;           /* très grands titres (PORTFOLIO) : rose un peu plus soutenu que --pink, ≥ 3:1 sur le fond */
-  --color-accent: var(--pink-deep);   /* petits textes d'accent, soulignés */
-  --color-pop: var(--pink-deep);      /* boutons, stickers */
+  --color-display: var(--teal-ink);
+  --color-accent: var(--c-motion);    /* petits textes d'accent (sur-titres) */
+  --color-pop: var(--teal-ink);       /* boutons principaux */
   --color-pop-text: var(--paper);
   --color-highlight: var(--yellow);   /* surlignage, sélection */
-  --focus-ring: var(--teal-ink);
+  --focus-ring: var(--c-dev);
 
-  /* Décor papier */
-  --rule-margin: var(--pink);   /* marge du cahier */
-  --rule-line: #BFE4E8;         /* lignes du cahier */
-  --grid-line: #D3EDEF;         /* papier quadrillé */
-  --dot: #E2CDD1;               /* pois du fond de page */
-  --line-soft: rgb(30 58 68 / 0.45);   /* pointillés */
-  --ink-soft: #4A6169;                 /* texte secondaire, 6:1 sur blanc (au lieu d'opacités) */
-  --shadow-color: 30 58 68;            /* ombres teintées */
+  /* Décor */
+  --rule-margin: var(--c-motion-vif);
+  --rule-line: #E6DBCB;
+  --grid-line: #ECE2D3;
+  --line-soft: rgb(var(--shadow-color) / 0.45);   /* pointillés */
+  --line: rgb(var(--shadow-color) / 0.14);        /* filets fins */
+  --surface-media: #EADFCE;            /* fond sous les images */
+  --shadow-color: 28 35 38;
 
   /* ---- Polices -------------------------------------------------------- */
-  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
-  --weight-display: 600; /* Fraunces est variable : 500 à 700 chargés */
+  --font-display: 'IBM Plex Sans', system-ui, 'Segoe UI', sans-serif; /* titres : Plex Sans grasse (le condensé reste aux bumpers) */
+  --weight-display: 700;
   --font-body: 'IBM Plex Sans', system-ui, 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace; /* tickets de caisse uniquement */
-  --font-hand: 'Gochi Hand', 'Comic Sans MS', cursive;
+  --font-bumper: 'IBM Plex Sans Condensed', 'Arial Narrow', sans-serif;
+  --font-hand: 'IBM Plex Sans', system-ui, 'Segoe UI', sans-serif; /* ancien manuscrit, remplacé */
 
   /* ---- Échelle typographique fluide (mobile → desktop, ratio ~1.25) --- */
   --step--2: clamp(0.72rem, 0.70rem + 0.10vw, 0.78rem);

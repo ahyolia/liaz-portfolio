@@ -1,4 +1,4 @@
-// "Video pitch" case study, English version (/en/projets/accroche-video/).
+// "Reflections" (video pitch) case study, English version (/en/projets/accroche-video/).
 // Same structure as src/app/(fr)/projets/accroche-video/page.jsx.
 import ProjectLayout from '../../../../../components/projet/ProjectLayout';
 import CaseHero from '../../../../../components/projet/CaseHero';
@@ -15,7 +15,7 @@ const plan = { width: 1600, height: 900 };
 const dossier = 'https://docs.google.com/document/d/1lDpBRgB1o5dEIid0T1EbdoPAUWVk-DbG7Uu09WHcnLk/edit?usp=sharing';
 
 export const metadata = {
-  title: 'Video pitch, introducing myself in one minute — Camélia Amin Handoyo',
+  title: 'Reflections, introducing myself in one minute — Camélia Amin Handoyo',
   description:
     'A self-introduction video under one minute long, written, directed and edited on my own for the BUT MMI career project course.',
   alternates: { languages: { fr: '/projets/accroche-video/' } },
@@ -28,7 +28,7 @@ export default function Page() {
         slug="accroche-video"
         lang={lang}
         eyebrow="Video"
-        titre="Video pitch, introducing myself in under a minute"
+        titre="Reflections, introducing myself in under a minute"
         accroche="One minute to show where I build, where I step back, and where my ambitions are calling me."
         couleur="#FCE7C8"
       >

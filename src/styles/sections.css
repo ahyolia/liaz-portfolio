@@ -1,184 +1,7 @@
 /* ==========================================================================
-   Sections de l'accueil et de la page À propos
+   Sections des pages À propos et Projets, et des fiches projet
+   (l'accueil a sa propre feuille : accueil.css)
    ========================================================================== */
-
-/* ---- Hero --------------------------------------------------------------- */
-.hero { padding-block: var(--space-xl) var(--space-2xl); }
-
-.hero__inner {
-  display: grid;
-  grid-template-areas:
-    'word'
-    'skills'
-    'name';
-  gap: var(--space-xl);
-}
-
-.hero__word {
-  grid-area: word;
-  max-width: none;
-  font-family: var(--font-display);
-  font-size: clamp(2.3rem, 17vw - 0.5rem, 10rem); /* tient en largeur dès 320px */
-  font-weight: var(--weight-display);
-  line-height: 0.9;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
-  color: var(--color-display);
-}
-
-.hero__skills {
-  grid-area: skills;
-  justify-self: end;
-  width: min(100%, 19rem);
-  rotate: 3deg;
-}
-
-.hero__skills .receipt__row { text-transform: uppercase; }
-
-.hero__name {
-  grid-area: name;
-  font-family: var(--font-display);
-  font-style: italic;
-  font-weight: 500;
-  font-size: var(--step-5);
-  line-height: 1;
-  color: var(--color-accent);
-}
-
-@media (min-width: 48rem) {
-  .hero__inner {
-    grid-template-areas:
-      'word'
-      'desk'
-      'name';
-  }
-}
-
-/* ---- Table de travail du hero (composant HeroDesk) ---------------------
-   Chaque objet est placé par --x / --y (en % de la table) et --r ;
-   le JS ajoute translate (glisser-déposer + parallaxe). */
-.desk {
-  grid-area: skills;
-  position: relative;
-  height: 30rem;
-  margin-block: calc(-1 * var(--space-m));
-  touch-action: pan-y;
-  z-index: 2; /* objets posables par-dessus « PORTFOLIO » et le nom */
-}
-
-@media (min-width: 48rem) { .desk { grid-area: desk; height: 26rem; } }
-@media (min-width: 64rem) { .desk { height: 24rem; } }
-
-.desk__objet {
-  position: absolute;
-  left: var(--x);
-  top: var(--y);
-  rotate: var(--r, 0deg);
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
-  transition: translate 0.5s var(--ease), scale 0.2s var(--ease), box-shadow 0.2s var(--ease);
-}
-
-.desk__objet:hover { scale: 1.04; }
-.desk__objet.is-dragging { cursor: grabbing; scale: 1.08; transition: scale 0.2s var(--ease); }
-
-.desk__objet img { -webkit-user-drag: none; pointer-events: none; }
-
-/* Cartes de projets : petits tirages photo avec légende manuscrite */
-.desk__projet {
-  display: grid;
-  gap: 0.35rem;
-  width: clamp(9rem, 18vw, 14rem);
-  padding: 0.5rem 0.5rem 0.6rem;
-  background: var(--paper);
-  color: var(--ink);
-  text-decoration: none;
-  box-shadow: var(--shadow-paper);
-}
-
-.desk__projet img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0.2rem; }
-.desk__projet-titre { font-family: var(--font-hand); font-size: var(--step-0); line-height: 1.1; }
-.desk__projet:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
-
-/* Ticket collé au bord droit de la table (placé à 76 %, il dépassait sur
-   tablette et téléphone). Il passe au-dessus des post-its par son z-index inline. */
-.desk__ticket { width: min(16rem, 40vw); left: auto; right: 0; }
-.desk__ticket .hero__skills { width: 100%; rotate: 0deg; }
-
-.desk__postit { width: 11rem; max-width: none; font-size: var(--step-0); }
-
-.desk__sticker { width: var(--w); filter: drop-shadow(0 6px 8px rgb(var(--shadow-color) / 0.25)); }
-.desk__sticker img { display: block; width: 100%; height: auto; }
-
-.desk__astuce {
-  position: absolute;
-  left: 0;
-  bottom: -1.5rem;
-  margin: 0;
-  font-size: var(--step--1);
-  color: var(--ink-soft);
-  pointer-events: none;
-}
-
-/* Téléphone : objets un peu plus petits, ticket plus étroit */
-@media (max-width: 47.99rem) {
-  .desk__projet { width: 8rem; }
-  /* Texte resserré pour que chaque compétence tienne sur une ligne */
-  .desk__ticket { width: 10.5rem; font-size: var(--step--2); }
-  .desk__ticket .receipt { padding-inline: var(--space-s); }
-  .desk__postit { width: 8rem; font-size: var(--step--1); }
-  .desk__sticker { width: calc(var(--w) * 0.6); }
-}
-
-/* ---- Aperçu « Camélia ? » ---------------------------------------------- */
-.about-preview { padding-block: var(--space-2xl) var(--space-3xl); }
-
-.about-preview__inner {
-  display: grid;
-  gap: var(--space-xl);
-  align-items: center;
-}
-
-.about-preview .polaroid { justify-self: center; width: 100%; }
-
-.about-preview__title {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-weight: 500;
-  font-size: var(--step-6);
-  line-height: 1;
-  color: var(--color-accent);
-}
-
-.about-preview__subtitle {
-  font-size: var(--step--1);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-}
-
-@media (min-width: 48rem) {
-  .about-preview__inner { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
-}
-
-/* Post-it « Disponible ! » : le titre en manuscrit, les dates en texte normal
-   pour qu'elles se lisent au premier coup d'œil (encre sur jaune ≈ 7,9:1) */
-.dispo {
-  display: grid;
-  gap: var(--space-3xs);
-  width: fit-content;
-  margin-inline-start: var(--space-2xs);
-  font-family: var(--font-body);
-  font-size: var(--step-0);
-  line-height: 1.35;
-}
-.dispo__titre {
-  font-family: var(--font-hand);
-  font-size: var(--step-2);
-  line-height: 1;
-  color: var(--color-accent);
-}
-.dispo strong { font-size: var(--step-1); }
 
 /* ---- À propos : cahier + polaroids ------------------------------------- */
 .about-intro {
@@ -362,18 +185,7 @@
   .tool-sticker[data-side='right'] { right: var(--x); }
 }
 
-/* ---- Carrousel « Mes meilleurs projets ! » ------------------------------ */
-.showcase { padding-block: var(--space-3xl) var(--space-2xl); }
-
-.showcase__title {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-weight: 500;
-  font-size: var(--step-5);
-  color: var(--color-accent);
-  text-align: right;
-}
-
+/* ---- Carrousel (étapes de la Démarche des fiches projet) -------------- */
 .carousel {
   --item: min(78vw, 30rem);
   position: relative;
@@ -407,23 +219,6 @@
 }
 
 .carousel > li { scroll-snap-align: center; }
-
-.carousel__media {
-  margin-block-end: var(--space-s);
-  overflow: hidden;
-  border-radius: 1.25rem;
-  background: var(--paper);
-  box-shadow: 0 18px 40px -24px rgb(var(--shadow-color) / 0.45);
-}
-
-.carousel__media img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  transition: scale 0.4s var(--ease);
-}
-
-.card:has(.card__link:hover) .carousel__media img { scale: 1.04; }
 
 /* Flèches précédent / suivant */
 .carousel-nav {
@@ -460,18 +255,6 @@
 .carousel-btn .icon { width: 1.25rem; height: 1.25rem; }
 .carousel-btn--prev .icon { scale: -1 1; }
 
-.carousel__caption {
-  text-align: center;
-  color: var(--color-text);
-}
-
-.carousel__caption h3 { font-size: var(--step-2); }
-
-.carousel__caption p {
-  max-width: none;
-  font-size: var(--step--1);
-}
-
 /* Carte centrale mise en avant (navigateurs récents, si animations autorisées) */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
@@ -485,56 +268,6 @@
 @keyframes carousel-focus {
   0%, 100% { scale: 0.86; opacity: 0.7; }
   50% { scale: 1; opacity: 1; }
-}
-
-.showcase__cta {
-  max-width: none;
-  margin-block-start: var(--space-l);
-  text-align: center;
-}
-
-/* ---- Bandeau contact ---------------------------------------------------- */
-.contact-band { padding-block: var(--space-2xl) var(--space-3xl); }
-
-.contact-band__inner {
-  display: grid;
-  gap: var(--space-xl);
-  align-items: center;
-}
-
-.contact-band__title {
-  font-size: var(--step-3);
-  text-transform: uppercase;
-}
-
-.contact-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-l) var(--space-xl);
-  padding: 0;
-  list-style: none;
-}
-
-.contact-links a {
-  display: grid;
-  justify-items: center;
-  gap: var(--space-2xs);
-  font-weight: 600;
-  text-decoration: none;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-.contact-links .icon {
-  width: 3rem;
-  height: 3rem;
-  transition: rotate 0.2s var(--ease);
-}
-
-.contact-links a:hover .icon { rotate: -8deg; }
-
-@media (min-width: 48rem) {
-  .contact-band__inner { grid-template-columns: 1fr auto; }
 }
 
 /* ---- Couverture « éventail de cartes » (projets sans capture) ----------- */
@@ -1023,7 +756,7 @@ img.process-step__visual--card {
 
 .gallery-filters button {
   padding: 0.4em 1em;
-  border: 1.5px solid var(--ink);
+  border: 1px solid var(--line);
   border-radius: var(--radius-pill);
   background: transparent;
   color: var(--ink);
@@ -1033,8 +766,8 @@ img.process-step__visual--card {
   transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
 }
 
-.gallery-filters button:hover:not([aria-pressed="true"]) { background: var(--yellow); }
-.gallery-filters button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.gallery-filters button:hover:not([aria-pressed="true"]) { background: rgb(var(--shadow-color) / 0.06); }
+.gallery-filters button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--paper); }
 
 .gallery {
   columns: 2;
@@ -1349,21 +1082,80 @@ img.process-step__visual--card {
 
 .youtube-note { font-size: var(--step--1); max-width: none; }
 
-/* Filtre de la page Projets : mêmes pastilles que la galerie, alignées à gauche */
-.project-filters { justify-content: flex-start; }
+/* Filtres de la page Projets : du texte simple, le filtre actif est souligné en noir */
+.project-filters { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-l); }
+.project-filters button {
+  padding: 0.2em 0;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: underline 2px transparent;
+  text-underline-offset: 0.35em;
+  transition: color 0.2s var(--ease), text-decoration-color 0.2s var(--ease);
+}
+.project-filters button:hover { color: var(--ink); }
+.project-filters button[aria-pressed="true"] { color: var(--ink); text-decoration-color: var(--ink); }
 
-/* Page Projets : grille des cartes plus large que le reste de la page
-   (marges latérales réduites) ; le titre et les filtres restent dans le
-   conteneur normal. Les cartes sont un peu plus compactes en 3 colonnes. */
+/* Page Projets : deux colonnes alignées sur le titre et les filtres,
+   pour laisser de la place aux images */
 .project-grid {
-  --large: min(100vw - 2 * var(--space-xl), 84rem);
-  width: var(--large);
-  max-width: none;
-  margin-inline: calc((100% - var(--large)) / 2);
+  column-gap: var(--space-xl);
+  row-gap: var(--space-2xl);
 }
 
-.project-grid .card h2 { font-size: var(--step-2); }
-.project-grid .card .annotation { font-size: var(--step-0); }
+/* Carte projet (ProjectCard.jsx) : l'image porte la carte, le texte est posé
+   dessous sans cadre ; une seule couleur d'accent, au survol */
+.project-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+.project-card:has(.card__link:hover) { translate: none; }
+
+.project-card__media {
+  margin-block-end: var(--space-xs);
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: var(--surface-media);
+  box-shadow: 0 30px 60px -40px rgb(var(--shadow-color) / 0.6);
+}
+.project-card__media > img { aspect-ratio: 16 / 10; transition: scale 0.5s var(--ease); }
+.project-card:has(.card__link:hover) .project-card__media > img,
+.project-card:has(.card__link:focus-visible) .project-card__media > img { scale: 1.03; }
+
+.project-card__tete {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-s);
+}
+.project-card__titre { font-size: var(--step-3); letter-spacing: -0.01em; }
+.project-card__titre a { text-decoration: underline transparent; text-decoration-thickness: 2px; text-underline-offset: 0.15em; transition: text-decoration-color 0.2s var(--ease); }
+.project-card:has(.card__link:hover) .project-card__titre a { text-decoration-color: currentColor; }
+.project-card__annee {
+  flex-shrink: 0;
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+  font-variant-numeric: tabular-nums;
+}
+
+.project-card__cadre { color: var(--ink-soft); }
+.project-card__resume { max-width: 60ch; color: var(--ink-soft); }
+
+/* Mots-clés : texte discret séparé par des points, sans pastilles */
+.project-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  margin-block-start: var(--space-3xs);
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+}
+.project-card__tags li + li::before { content: '·'; margin-inline: 0.5em; }
 
 /* ---- Livre feuilletable (Flipbook) ------------------------------------- */
 .flipbook {
@@ -1693,3 +1485,6 @@ img.process-step__visual--card {
 /* Mentions légales : le texte occupe toute la largeur des feuilles (sinon la
    mesure de lecture laisse un grand vide à droite) */
 .legal :is(.receipt, .notebook) p { max-width: none; }
+
+/* Titre de la page Projets : condensé, en capitales et en couleur, comme l'accueil */
+.titre-page { font-size: var(--step-6); color: var(--prune); letter-spacing: -0.02em; line-height: 1; }

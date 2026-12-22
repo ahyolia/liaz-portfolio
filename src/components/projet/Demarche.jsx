@@ -22,9 +22,9 @@ function dispositionImages(images) {
 export default function Demarche({ titre, etapes, lang = 'fr' }) {
   const ui = t(lang);
   return (
-    <section className="section" aria-labelledby="demarche">
+    <section className="pj-section" aria-labelledby="demarche">
       <div className="container stack" style={{ '--flow': 'var(--space-l)' }}>
-        <h2 id="demarche" className="reveal">{titre ?? ui.demarche}</h2>
+        <h2 id="demarche" className="pj-titre reveal">{titre ?? ui.demarche}</h2>
         <div className="process-carousel reveal" data-carousel-root="" data-lightbox="">
           <ol className="carousel" data-carousel="" data-carousel-start="0" tabIndex={0} aria-label={ui.etapes}>
             {etapes.map((etape, i) => (
@@ -65,7 +65,7 @@ export default function Demarche({ titre, etapes, lang = 'fr' }) {
                 ) : (
                   <div className="process-step__visual slot"><span>{ui.ajouteIci} : {etape.attendu ?? ui.unVisuel}</span></div>
                 )}
-                <p className="process-step__num annotation">{numero(i)}</p>
+                <p className="process-step__num" aria-hidden="true">{numero(i)}</p>
                 <h3>{etape.titre}</h3>
                 <p dangerouslySetInnerHTML={{ __html: etape.texte }} />
                 {etape.liens && (

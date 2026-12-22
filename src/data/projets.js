@@ -32,6 +32,20 @@ export const DOMAINES = [
 
 export const projets = [
   {
+    slug: 'alternance-lagoon',
+    domaines: ['dev', 'ux'],
+    aLaUne: true,
+    titre: 'Alternance Lagoon',
+    annee: '2026',
+    cadre: 'Alternance - OFFRATEL Lagoon',
+    resume:
+      "Un an au pôle numérique de Lagoon. J'ai fait les maquettes et l'intégration front de pages de lagoon.nc et de Lagoon Business, en ligne aujourd'hui.",
+    roles: 'dev front · ui/ux design',
+    tags: ['Intégration front', 'Figma', 'UI/UX', 'Alternance'],
+    en: { titre: "Lagoon work-study", cadre: "Work-study - OFFRATEL Lagoon", resume: "A year in Lagoon's digital team. I designed and built front-end pages for lagoon.nc and Lagoon Business, which are live today.", roles: "front-end dev · ui/ux design", tags: ["Front-end integration", "Figma", "UI/UX", "Work-study"] },
+    image: { src: '/images/pro/lagoon/offres/bento.webp', width: 1534, height: 769 },
+  },
+  {
     slug: 'aima',
     domaines: ['dev', 'ux'],
     aLaUne: true,
@@ -74,14 +88,14 @@ export const projets = [
   {
     slug: 'accroche-video',
     domaines: ['video'],
-    titre: 'Accroche vidéo',
+    titre: 'Reflections',
     annee: '2026',
     cadre: 'BUT MMI 3 - Cours PPP',
     resume:
       "Me présenter en moins d'une minute, par fragments, là où je construis, là où je respire, et là où je me projette.",
     roles: 'écriture · réalisation · montage',
     tags: ['Vidéo', 'Écriture', 'Montage', 'Voix off'],
-    en: { titre: "Video pitch", cadre: "BUT MMI 3 - Career project course", resume: "Introducing myself in under a minute, in fragments: where I build, where I breathe, and where I see myself going.", roles: "writing · directing · editing", tags: ["Video", "Writing", "Editing", "Voice-over"] },
+    en: { titre: "Reflections", cadre: "BUT MMI 3 - Career project course", resume: "Introducing myself in under a minute, in fragments: where I build, where I breathe, and where I see myself going.", roles: "writing · directing · editing", tags: ["Video", "Writing", "Editing", "Voice-over"] },
     image: { src: '/images/projets/cv-video/miniature-bougies.webp', width: 1600, height: 900 },
   },
   {
@@ -140,7 +154,6 @@ export const projets = [
   {
     slug: 'yearbook-2025',
     domaines: ['graphisme'],
-    aLaUne: true,
     titre: 'Yearbook 2025',
     annee: '2025',
     cadre: "IUT de Nouvelle-Calédonie - Proposition élue",

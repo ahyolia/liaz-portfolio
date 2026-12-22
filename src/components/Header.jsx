@@ -1,9 +1,10 @@
 'use client';
 // En-tête du site, commun à toutes les pages (inclus par components/Squelette.jsx).
 // Composant client : il lit l'URL courante pour marquer le lien actif (aria-current)
-// et pour proposer la même page dans l'autre langue (bouton FR / EN).
+// La langue est choisie automatiquement (script dans Squelette.jsx) ; le lien
+// vers l'autre langue est dans le pied de page (LienLangue.jsx).
 import { usePathname } from 'next/navigation';
-import { t, chemin, autreLangue } from '../i18n';
+import { t, chemin } from '../i18n';
 
 export default function Header({ lang = 'fr' }) {
   const ui = t(lang);
@@ -20,7 +21,7 @@ export default function Header({ lang = 'fr' }) {
     <header className="site-header">
       <div className="container site-header__inner">
         <a className="site-logo" href={accueil} aria-current={chemin_ === accueil || chemin_ === accueil.replace(/\/$/, '') ? 'page' : undefined}>
-          liazfolio<svg className="site-logo__mark" aria-hidden="true"><use href="/icons.svg#asterisk"></use></svg>
+          <span className="lapin" aria-hidden="true"></span>liazfolio<svg className="site-logo__mark" aria-hidden="true"><use href="/icons.svg#asterisk"></use></svg>
         </a>
         <nav aria-label={ui.navPrincipale}>
           <ul className="site-nav">
@@ -28,12 +29,6 @@ export default function Header({ lang = 'fr' }) {
               <li key={lien.href}><a href={lien.href} aria-current={actif(lien.href)}>{lien.label}</a></li>
             ))}
             <li><a className="site-nav__cta" href={`${chemin(lang, '/a-propos/')}#contact`}>{ui.contact}</a></li>
-            <li>
-              {/* Même page dans l'autre langue */}
-              <a className="site-langue" href={autreLangue(chemin_)} hrefLang={ui.langue.hreflang} lang={ui.langue.hreflang} aria-label={ui.langue.label} title={ui.langue.label}>
-                {ui.langue.code}
-              </a>
-            </li>
             <li>
               {/* Sound design : activé / coupé par src/main.js (initSons) */}
               <button type="button" className="site-son" data-son="" aria-pressed="false" aria-label={ui.son} title={ui.activerSon}>

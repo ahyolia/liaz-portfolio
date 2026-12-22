@@ -1,4 +1,4 @@
-// Fiche projet « Accroche vidéo » : vidéo de présentation de type CV, en moins
+// Fiche projet « Reflections » (accroche vidéo) : vidéo de présentation de type CV, en moins
 // d'une minute (cours PPP, BUT MMI 3). Contenu tiré du dossier de préparation.
 import ProjectLayout from '../../../../components/projet/ProjectLayout';
 import CaseHero from '../../../../components/projet/CaseHero';
@@ -14,7 +14,7 @@ const plan = { width: 1600, height: 900 };
 const dossier = 'https://docs.google.com/document/d/1lDpBRgB1o5dEIid0T1EbdoPAUWVk-DbG7Uu09WHcnLk/edit?usp=sharing';
 
 export const metadata = {
-  title: 'Accroche vidéo, me présenter en une minute — Camélia Amin Handoyo',
+  title: 'Reflections, me présenter en une minute — Camélia Amin Handoyo',
   description:
     "Une vidéo de présentation de moins d'une minute, écrite, réalisée et montée seule pour le cours PPP du BUT MMI.",
 };
@@ -25,7 +25,7 @@ export default function Page() {
       <CaseHero
         slug="accroche-video"
         eyebrow="Vidéo"
-        titre="Accroche vidéo, me présenter en moins d'une minute"
+        titre="Reflections, me présenter en moins d'une minute"
         accroche="Une minute pour montrer là où je construis, là où je prends du recul, et vers où m'appellent mes ambitions."
         couleur="#FCE7C8"
       >

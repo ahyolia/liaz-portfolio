@@ -1,4 +1,4 @@
-// Section « rendu final » : mosaïque filtrable (pastilles), agrandissement au clic.
+// Section « rendu final » : mosaïque filtrable (filtres en texte), agrandissement au clic.
 //
 // Props : titre, intro (HTML simple), filtres [{ id, label }],
 // items [{ cat, legende, variante?, images }]
@@ -25,9 +25,9 @@ function Image({ img }) {
 export default function Galerie({ titre, intro, filtres, items, lang = 'fr' }) {
   const ui = t(lang);
   return (
-    <section className="section" aria-labelledby="galerie">
+    <section className="pj-section" aria-labelledby="galerie">
       <div className="container stack" style={{ '--flow': 'var(--space-l)' }}>
-        <h2 id="galerie" className="reveal">{titre}</h2>
+        <h2 id="galerie" className="pj-titre reveal">{titre}</h2>
         {intro && <p className="section-intro reveal" dangerouslySetInnerHTML={{ __html: intro }} />}
         <div className="gallery-panel reveal" data-gallery="" data-lightbox="">
           <div className="gallery-filters" role="group" aria-label={ui.filtrerGalerie}>

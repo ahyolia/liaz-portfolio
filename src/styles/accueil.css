@@ -1,0 +1,355 @@
+/* ==========================================================================
+   Accueil (src/components/accueil/) et éléments partagés avec les autres
+   pages : domaines des projets (.domaines), lien fléché (.lien-fleche)
+   ========================================================================== */
+
+.hv { padding-block: clamp(2.5rem, 7vh, 5rem) var(--space-2xl); }
+.hv__grille { display: grid; gap: var(--space-2xl); align-items: center; }
+@media (min-width: 64rem) {
+  /* Toute la hauteur de l'écran sous le menu : nom à gauche, bumpers à droite */
+  .hv { display: grid; align-items: center; min-height: calc(100svh - 5rem); }
+  .hv__grille { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--space-xl); }
+}
+
+.hv__texte { display: grid; gap: var(--space-m); justify-items: start; }
+
+.hv__nom {
+  font-size: clamp(3.4rem, 0.5rem + 5vw, 7rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: var(--prune);
+}
+.hv__ligne { display: block; }
+.hv__ligne + .hv__ligne { padding-inline-start: 0.6em; } /* léger décalage, plus éditorial */
+
+/* Lettres découpées par main.js : chacune réagit au survol dans une couleur de domaine */
+.lettre {
+  display: inline-block;
+  transition: color 0.25s var(--ease), translate 0.35s var(--ease), rotate 0.35s var(--ease);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .lettre:hover { color: var(--c-vif); translate: 0 -0.08em; rotate: var(--penche, -6deg); }
+}
+.mot { display: inline-block; white-space: nowrap; }
+
+.hv__metier { font-size: var(--step-2); color: var(--ink-soft); max-width: 30ch; }
+.hv__metier strong { color: var(--ink); font-weight: 600; }
+
+/* ---- Bumper stickers ---------------------------------------------------
+   Autocollants de pare-chocs : aplat de couleur, gros titre condensé, une
+   image à gauche et les petites mentions en bas, comme les vrais. Le grain
+   d'impression est un bruit SVG très léger ; au survol, le coin se décolle. */
+.bumpers { display: grid; gap: var(--space-s); }
+.bumper {
+  --fond: #F2C230;
+  --dos: #FBF1CC; /* l'envers du papier, visible quand le coin se décolle */
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--space-s);
+  padding: 0.9rem 1.1rem 0.45rem;
+  border-radius: 3px;
+  background: var(--fond);
+  color: var(--prune);
+  box-shadow: 0 1px 1px rgb(var(--shadow-color) / 0.15), 0 18px 28px -20px rgb(var(--shadow-color) / 0.55);
+  rotate: var(--r, 0deg);
+  transition: rotate 0.45s var(--ease), translate 0.45s var(--ease), scale 0.45s var(--ease);
+}
+/* Trois couleurs de la palette : prune (texte jaune beurre), lilas et jaune beurre (texte prune) */
+.bumper--prune { --fond: var(--prune); --dos: #E9DDE6; --r: -2deg; color: var(--beurre); }
+.bumper--lilas { --fond: var(--lilas); --dos: #F1EAF5; --r: 1.5deg; }
+.bumper--beurre { --fond: var(--beurre); --dos: #FBF1CC; --r: -1deg; }
+@media (min-width: 48rem) {
+  .bumper--lilas { translate: 1.5rem 0; }
+  .bumper--beurre { translate: -0.5rem 0; }
+}
+
+/* Grain d'impression */
+.bumper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+/* Coin qui se décolle au survol */
+.bumper::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  background: linear-gradient(to top left, var(--bg) 50%, var(--dos) 50%);
+  box-shadow: -3px -3px 6px -3px rgb(var(--shadow-color) / 0.35);
+  transition: width 0.35s var(--ease), height 0.35s var(--ease);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .bumper:hover { rotate: 0deg; scale: 1.02; }
+  .bumper:hover::after { width: 1.75rem; height: 1.75rem; }
+}
+
+.bumper__image {
+  height: clamp(4.25rem, 2.5rem + 4vw, 6.5rem);
+  width: auto;
+  max-width: none;
+  rotate: -5deg;
+  filter: drop-shadow(0 2px 2px rgb(var(--shadow-color) / 0.25));
+}
+.bumper__texte {
+  max-width: none;
+  font-family: var(--font-bumper);
+  font-size: clamp(1.45rem, 0.9rem + 1.5vw, 2.35rem);
+  font-weight: 700;
+  line-height: 0.92;
+  text-align: right;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.bumper__sous {
+  display: block;
+  margin-block-start: 0.45em;
+  font-family: var(--font-body);
+  font-size: max(0.4em, 0.75rem);
+  font-weight: 600;
+  line-height: 1.2;
+  text-transform: none;
+}
+.bumper__mentions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  max-width: none;
+  padding-block-start: 0.45rem;
+  font-size: 0.55rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+@media (max-width: 30rem) { .bumper__mentions span:nth-child(2) { display: none; } }
+
+/* ---- Bandeau défilant (marquee) ---------------------------------------- */
+.marquee {
+  position: relative;
+  overflow: hidden;
+  width: calc(100% + 2rem);
+  margin-inline: -1rem;
+  padding-block: var(--space-xs) var(--space-2xs);
+  background: var(--prune);
+  color: var(--beurre);
+  rotate: -1deg;
+  box-shadow: 0 1px 1px rgb(var(--shadow-color) / 0.15), 0 18px 28px -20px rgb(var(--shadow-color) / 0.55);
+}
+/* Même grain d'impression que les bumpers */
+.marquee::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.marquee-cadre { overflow-x: clip; padding-block: var(--space-l); }
+.marquee__piste { display: flex; width: max-content; }
+.marquee__groupe { display: flex; flex-shrink: 0; }
+.marquee__groupe li {
+  display: flex;
+  align-items: center;
+  font-family: var(--font-bumper);
+  font-size: var(--step-4);
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.marquee__etoile { margin-inline: 0.6em; font-size: 0.55em; }
+/* Sans GSAP (animations réduites) : le bandeau reste immobile */
+
+/* ---- Projets à la une -------------------------------------------------- */
+.une { padding-block: var(--space-2xl); }
+
+.une__tete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-s);
+  margin-block-end: var(--space-xl);
+}
+.une__titre { font-size: var(--step-6); color: var(--prune); letter-spacing: -0.02em; line-height: 1; }
+
+/* Petit écran ou animations réduites : cartes les unes sous les autres */
+.une__piste {
+  display: grid;
+  gap: var(--space-2xl);
+  width: min(100% - 2 * var(--space-m), var(--container));
+  margin-inline: auto;
+}
+
+.une__carte { display: grid; gap: var(--space-m); }
+.une__carte:has(.card__link:hover) { translate: none; }
+
+.une__media {
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: var(--surface-media);
+  box-shadow: 0 30px 60px -40px rgb(var(--shadow-color) / 0.6);
+}
+.une__media img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  transition: scale 0.6s var(--ease);
+}
+.une__carte:has(.card__link:hover) .une__media img { scale: 1.04; }
+
+.une__infos { display: grid; gap: var(--space-2xs); }
+.une__nom { font-size: var(--step-3); letter-spacing: -0.01em; }
+.une__nom a { text-decoration: underline transparent 2px; text-underline-offset: 0.15em; transition: text-decoration-color 0.25s var(--ease); }
+.une__carte:has(.card__link:hover) .une__nom a { text-decoration-color: currentColor; }
+.une__cadre { color: var(--ink-soft); }
+.une__resume { max-width: 52ch; }
+
+/* Grand écran avec animations : défilement horizontal (voir initUne dans main.js) */
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  /* Coupe seulement à gauche et à droite : les éclaboussures dépassent en haut */
+  .une__fenetre { overflow-x: clip; }
+  .une__piste {
+    display: flex;
+    gap: var(--space-xl);
+    width: max-content;
+    margin-inline: 0;
+    padding-inline: max(var(--space-m), (100vw - var(--container)) / 2);
+  }
+  /* Épinglée en haut de l'écran : on laisse la place du menu flottant */
+  .une { padding-block: 7rem var(--space-l); }
+  .une__tete { margin-block-end: var(--space-l); }
+  /* Assez petites pour tenir en entier dans la hauteur de l'écran
+     (menu + titre + texte de la carte ≈ 32rem, l'image est en 16/10) */
+  .une__carte { width: min(44rem, 62vw, (100svh - 32rem) * 1.6); }
+}
+
+/* ---- Présentation ------------------------------------------------------- */
+.apropos { padding-block: var(--space-2xl) var(--space-3xl); border-block-start: 1px solid var(--line); }
+.apropos__grille { display: grid; gap: var(--space-xl); align-items: center; }
+@media (min-width: 48rem) {
+  .apropos__grille { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); }
+}
+.apropos__photo { justify-self: center; width: min(100%, 26rem); }
+.apropos__photo img {
+  width: 100%;
+  border-radius: 1.5rem;
+  rotate: -2deg;
+  box-shadow: 0 30px 60px -36px rgb(var(--shadow-color) / 0.7);
+  transition: rotate 0.5s var(--ease), scale 0.5s var(--ease);
+}
+.apropos__photo:hover img { rotate: 1deg; scale: 1.02; }
+.apropos__titre { font-size: var(--step-6); color: var(--prune); letter-spacing: -0.02em; line-height: 1; }
+.apropos__metier { color: var(--ink-soft); font-family: var(--font-mono); font-size: var(--step--1); }
+
+
+/* ---- Bandeau contact : un grand bumper sticker ----------------------------- */
+.contact-band { padding-block: var(--space-2xl) var(--space-3xl); }
+.bumper--contact { --r: -1.5deg; }
+.bumper--contact {
+  column-gap: var(--space-l);
+  padding: clamp(1.25rem, 3vw, 2.5rem) clamp(1.25rem, 3vw, 2.75rem) 0.6rem;
+}
+.bumper--contact .bumper__image { height: clamp(7rem, 4rem + 9vw, 14rem); rotate: -8deg; }
+.bumper--contact { grid-template-columns: auto minmax(0, 1fr) auto; }
+.bumper--contact .contact-band__signature { height: clamp(5rem, 2rem + 8vw, 11rem); rotate: 10deg; align-self: start; }
+.bumper--contact .bumper__mentions { padding-block-start: var(--space-s); font-size: 0.65rem; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  /* Plus grand : il se redresse sans grossir, et le coin se décolle davantage */
+  .bumper--contact:hover { scale: 1; }
+  .bumper--contact:hover::after { width: 2.75rem; height: 2.75rem; }
+}
+
+.contact-band__contenu { display: grid; gap: var(--space-m); }
+.contact-band__titre {
+  font-family: var(--font-bumper);
+  font-size: clamp(2.4rem, 0.8rem + 4.6vw, 5.5rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+/* Liens : en capitales condensées, soulignés comme écrits au marqueur ;
+   au survol, ils passent en étiquette encre */
+.contact-links { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-m); }
+.contact-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.1em 0.3em;
+  margin-inline: -0.3em;
+  border-radius: 2px;
+  color: var(--ink);
+  font-family: var(--font-bumper);
+  font-size: var(--step-2);
+  font-weight: 700;
+  text-transform: uppercase;
+  text-decoration: underline 3px;
+  text-underline-offset: 0.18em;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+.contact-links a:hover { background: var(--ink); color: var(--fond); text-decoration-color: transparent; }
+.contact-links .icon { width: 0.85em; height: 0.85em; }
+
+@media (max-width: 40rem) {
+  /* Petit écran : l'image passe au-dessus, en coin */
+  .bumper--contact { grid-template-columns: minmax(0, 1fr); }
+  .bumper--contact .bumper__image { position: absolute; top: -2.5rem; right: 0.5rem; height: 6rem; }
+  .bumper--contact .contact-band__signature { display: none; }
+}
+
+/* ---- Le lapin coureur (Coureur.jsx, initCoureur dans main.js) ----------- */
+.coureur {
+  position: fixed;
+  z-index: 80;
+  left: clamp(0.75rem, 2vw, 1.5rem);
+  bottom: clamp(0.5rem, 1.5vw, 1rem);
+  pointer-events: none;
+  transition: opacity 0.35s var(--ease), translate 0.35s var(--ease);
+}
+.coureur--cache { opacity: 0; translate: 0 2rem; }
+.coureur__lapin {
+  display: block;
+  width: clamp(2.75rem, 2rem + 2vw, 3.75rem);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--prune);
+  cursor: pointer;
+  pointer-events: auto;
+  transform-origin: 50% 100%;
+}
+.coureur--cache .coureur__lapin { pointer-events: none; }
+.coureur__lapin .lapin { display: block; width: 100%; }
+.coureur__lapin:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; border-radius: 0.5rem; }
+/* Son ombre au sol, qui rétrécit quand il saute */
+.coureur::after {
+  content: '';
+  position: absolute;
+  left: 15%;
+  right: 15%;
+  bottom: -0.3rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background: rgb(var(--shadow-color) / 0.18);
+  scale: var(--ombre, 1) 1;
+}
+@media (prefers-reduced-motion: reduce) { .coureur { display: none; } }
+
+/* Présentation : les trois boutons sur une seule ligne (grand écran) */
+/* (ils passent à la ligne seulement si la colonne est vraiment trop étroite) */
+@media (min-width: 64rem) {
+  .apropos .cluster { gap: 0.5rem; }
+  .apropos .cluster .btn { padding-inline: 1em; font-size: 0.95rem; white-space: nowrap; }
+}

@@ -18,9 +18,6 @@ body {
   display: flex;
   flex-direction: column;
   background-color: var(--color-bg);
-  /* Papier pointillé */
-  background-image: radial-gradient(var(--dot) 1.5px, transparent 1.6px);
-  background-size: 1.75rem 1.75rem;
   color: var(--color-text);
   font-family: var(--font-body);
   font-size: var(--step-0);
@@ -53,7 +50,7 @@ a {
   text-underline-offset: 0.2em;
 }
 
-a:hover { text-decoration-color: var(--color-accent); }
+a:hover { text-decoration-color: currentColor; }
 
 /* Focus visible : anneau corail sur fond prune, encre sur papier (voir components.css) */
 :focus-visible {
@@ -117,46 +114,24 @@ a:hover { text-decoration-color: var(--color-accent); }
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2xs);
-  padding: 0.85em 1.6em;
-  border: 1.5px solid transparent;
+  gap: 0.5em;
+  padding: 0.8em 1.4em;
+  border: 2px solid var(--ink);
   border-radius: var(--radius-pill);
-  background: var(--color-pop);
-  color: var(--color-pop-text);
-  font-size: var(--step--1);
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  line-height: 1.2;
-  text-decoration: none;
-  box-shadow: 0 8px 20px -10px var(--color-pop);
-  transition:
-    translate 0.2s var(--ease),
-    box-shadow 0.2s var(--ease),
-    background-color 0.2s var(--ease),
-    color 0.2s var(--ease);
-}
-
-.btn:hover {
-  translate: 0 -2px;
-  background: color-mix(in srgb, var(--color-pop), black 12%);
-  box-shadow: 0 12px 24px -10px var(--color-pop);
-}
-
-.btn:active { translate: 0 0; }
-
-/* Bouton secondaire : contour, se remplit au survol */
-.btn--ghost {
-  border-color: currentColor;
-  background: transparent;
-  color: var(--ink);
-  box-shadow: none;
-}
-
-.btn--ghost:hover {
   background: var(--ink);
   color: var(--paper);
-  box-shadow: none;
+  font-size: var(--step-0);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: translate 0.2s var(--ease), background-color 0.2s var(--ease), color 0.2s var(--ease);
 }
+.btn:hover { translate: 0 -2px; }
+.btn:active { translate: 0 1px; }
+
+/* Bouton secondaire : contour encre, se remplit au survol */
+.btn--ghost { background: transparent; color: var(--ink); }
+.btn--ghost:hover { background: var(--ink); color: var(--paper); }
 
 .cluster {
   display: flex;
@@ -547,7 +522,7 @@ a:hover { text-decoration-color: var(--color-accent); }
 /* Logo + astérisque rose qui tourne au survol */
 .site-logo {
   display: inline-flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 0.1em;
   font-family: var(--font-display);
   font-size: var(--step-1);
@@ -555,7 +530,30 @@ a:hover { text-decoration-color: var(--color-accent); }
   text-decoration: none;
 }
 
+/* Mascotte : mon lapin en linogravure (tracé de mon tampon). L'image sert de
+   masque, donc il prend la couleur du texte */
+.lapin {
+  display: inline-block;
+  flex-shrink: 0;
+  aspect-ratio: 1211 / 1175;
+  background: currentColor;
+  -webkit-mask: url('/images/mascotte/lapin-logo.svg') center / contain no-repeat;
+  mask: url('/images/mascotte/lapin-logo.svg') center / contain no-repeat;
+}
+.lapin--grain {
+  -webkit-mask-image: url('/images/mascotte/lapin-lino.svg');
+  mask-image: url('/images/mascotte/lapin-lino.svg');
+}
+/* Petit écran : le menu manque de place, le lapin du logo s'efface */
+@media (max-width: 30rem) { .site-logo .lapin { display: none; } }
+.site-logo .lapin { width: 1.55em; margin-inline-end: 0.3em; transition: rotate 0.4s var(--ease), scale 0.4s var(--ease); }
+@media (prefers-reduced-motion: no-preference) {
+  /* Coup de tampon au survol */
+  .site-logo:hover .lapin { rotate: -12deg; scale: 1.12; }
+}
+
 .site-logo__mark {
+  align-self: flex-start;
   width: 0.6em;
   height: 0.6em;
   margin-top: 0.05em;
@@ -565,7 +563,7 @@ a:hover { text-decoration-color: var(--color-accent); }
 
 .site-logo:hover .site-logo__mark { rotate: 120deg; }
 
-/* Liens : chaque lien a sa couleur candy, façon sticker */
+/* Liens : sobres, la page en cours est marquée par un fond léger */
 .site-nav {
   display: flex;
   align-items: center;
@@ -574,9 +572,6 @@ a:hover { text-decoration-color: var(--color-accent); }
   list-style: none;
 }
 
-.site-nav li:nth-child(1) { --pill: var(--aqua); }
-.site-nav li:nth-child(2) { --pill: var(--yellow); }
-
 .site-nav a {
   display: inline-block;
   padding: 0.65em 1.25em;
@@ -584,28 +579,15 @@ a:hover { text-decoration-color: var(--color-accent); }
   font-size: var(--step--1);
   font-weight: 600;
   text-decoration: none;
-  transition: background-color 0.2s var(--ease), rotate 0.2s var(--ease), color 0.2s var(--ease);
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
 }
 
-.site-nav a:hover,
-.site-nav a[aria-current='page'] {
-  background: var(--pill);
-  color: var(--ink);
-}
-
-.site-nav a:hover { rotate: -3deg; }
+.site-nav a:hover { background: rgb(var(--shadow-color) / 0.06); }
+.site-nav a[aria-current='page'] { background: rgb(var(--shadow-color) / 0.1); color: var(--ink); }
 
 /* Bouton Contact */
-.site-nav .site-nav__cta {
-  background: var(--color-pop);
-  color: var(--color-pop-text);
-}
-
-.site-nav .site-nav__cta:hover {
-  background: color-mix(in srgb, var(--color-pop), black 12%);
-  color: var(--color-pop-text);
-  rotate: 3deg;
-}
+.site-nav .site-nav__cta { background: var(--beurre); color: var(--ink); }
+.site-nav .site-nav__cta:hover { background: #F6DE8C; color: var(--ink); }
 
 /* Petit mobile : pas la place pour 3 liens, Contact reste dans le pied de page */
 @media (max-width: 30rem) {
@@ -617,7 +599,7 @@ a:hover { text-decoration-color: var(--color-accent); }
 }
 
 /* ---- Contenu ------------------------------------------------------------ */
-main { flex: 1; }
+main { flex: 1; overflow-x: clip; } /* les éléments posés de travers (bumpers, bandeau) n'élargissent pas la page sur mobile */
 
 /* ---- Icônes (sprite public/icons.svg) ---------------------------------- */
 /* Usage : <svg class="icon" aria-hidden="true"><use href="/icons.svg#mail"></use></svg> */
@@ -627,93 +609,90 @@ main { flex: 1; }
   flex-shrink: 0;
 }
 
-/* ---- Footer : bas de ticket crème, bord dentelé en haut ---------------- */
+/* ---- Footer : fond prune sur toute la largeur, bord du haut en vagues,
+   et mon lapin assis sur la vague ------------------------------------------ */
 .site-footer {
-  --band: var(--cream);
-  --focus-ring: var(--ink);
-  margin-block-start: var(--space-3xl);
+  --focus-ring: var(--c-dev-vif);
+  --doux: rgb(245 238 227 / 0.72);
+  --vague: 1.75rem;
+  position: relative;
+  margin-block-start: calc(var(--space-3xl) + var(--vague));
   padding-block: var(--space-2xl) var(--space-m);
-  background: var(--band);
-  color: var(--ink);
-  font-size: var(--step--1);
+  background: var(--prune);
+  color: var(--paper);
+}
+/* La vague : une bande encre découpée par un masque, posée au-dessus du pied de page */
+.site-footer::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% - 1px);
+  height: var(--vague);
+  background: var(--prune);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='28'%3E%3Cpath d='M0 28V14C20 2 60 2 80 14S140 26 160 14V28Z'/%3E%3C/svg%3E") 0 100% / 10rem 100% repeat-x;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='28'%3E%3Cpath d='M0 28V14C20 2 60 2 80 14S140 26 160 14V28Z'/%3E%3C/svg%3E") 0 100% / 10rem 100% repeat-x;
 }
 
-/* Pas d'espace si la page se termine déjà par un bandeau coloré */
-main:has(> .band:last-child) + .site-footer { margin-block-start: 0; }
+/* Pas d'espace si la page se termine déjà par un bandeau (la vague suffit) */
+main:has(> .band:last-child, > .contact-band:last-child) + .site-footer { margin-block-start: var(--vague); }
+
+.site-footer a { color: inherit; text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 
 .site-footer__inner {
   display: grid;
-  gap: var(--space-l);
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl) var(--space-m);
+  align-items: start;
 }
 
-.footer-nav ul,
-.site-footer__contact {
-  display: grid;
-  gap: var(--space-2xs);
+/* Mon lapin à gauche du nom ; il saute et change de couleur au clic */
+.site-footer__qui { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-m) var(--space-l); }
+.site-footer__lapin {
+  flex-shrink: 0;
   padding: 0;
-  list-style: none;
+  border: 0;
+  background: none;
+  color: var(--beurre);
+  cursor: pointer;
 }
+.site-footer__lapin .lapin { display: block; width: clamp(5rem, 4rem + 3vw, 7rem); rotate: -6deg; transition: translate 0.3s var(--ease); }
+.site-footer__lapin:hover .lapin { translate: 0 -0.35rem; }
 
-.footer-nav a,
-.site-footer__contact a {
-  text-decoration: none;
-}
+.site-footer__nom { font-family: var(--font-display); font-size: var(--step-2); font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; }
+.site-footer__metier { margin-block-start: var(--space-3xs); color: var(--doux); }
+.site-footer__mail { display: inline-block; margin-block-start: var(--space-s); font-weight: 600; }
+.site-footer .site-footer__mail { text-decoration: underline 2px rgb(255 255 255 / 0.35); text-underline-offset: 0.25em; }
+.site-footer .site-footer__mail:hover { text-decoration-color: var(--beurre); }
 
-.footer-nav a:hover,
-.site-footer__contact a:hover {
-  text-decoration: underline;
-}
+/* Réseaux : icône, nom et flèche ; l'icône passe au jaune au survol */
+.social-links { display: grid; gap: var(--space-3xs); }
+.social-links a { display: inline-flex; align-items: center; gap: var(--space-2xs); }
+.social-links .icon { width: 1.1rem; height: 1.1rem; transition: color 0.2s var(--ease); }
+.social-links a:hover .icon { color: var(--beurre); }
 
-.social-links {
-  display: flex;
-  gap: var(--space-xs);
-  padding: 0;
-  list-style: none;
-}
+.site-footer__titre { margin-block-end: var(--space-2xs); color: var(--doux); font-size: var(--step--1); }
+.site-footer__colonne ul { display: grid; gap: var(--space-3xs); }
 
-.social-links a {
-  display: inline-flex;
-  padding: var(--space-3xs);
-  transition: rotate 0.2s var(--ease);
-}
-
-.social-links a:hover { rotate: -10deg; }
-
+/* Dernière ligne : comme les petites mentions des bumper stickers */
 .site-footer__bottom {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-s) var(--space-l);
-  margin-block-start: var(--space-xl);
-  padding-block-start: var(--space-m);
-  border-top: 2px dashed var(--line-soft);
+  gap: var(--space-2xs) var(--space-l);
+  margin-block-start: var(--space-2xl);
+  padding-block-start: var(--space-s);
+  border-top: 1px solid rgb(255 255 255 / 0.15);
+  color: var(--doux);
+  font-size: var(--step--2);
 }
-
-.site-footer__bottom ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2xs) var(--space-m);
-  padding: 0;
-  list-style: none;
-}
-
-.site-footer .barcode {
-  width: 9rem;
-  height: 2rem;
-}
+.site-footer__bottom ul { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-m); }
 
 @media (min-width: 48rem) {
-  .site-footer__inner {
-    grid-template-columns: 1fr auto auto;
-    align-items: start;
-    column-gap: var(--space-2xl);
-  }
-
-  .footer-nav,
-  .site-footer__contact { text-align: right; }
-
-  .site-footer__contact { justify-items: end; }
+  .site-footer__inner { grid-template-columns: minmax(0, 1fr) auto auto; column-gap: var(--space-3xl); }
+  .site-footer__qui { grid-column: auto; }
 }
 
 /* ---- Animations : sécurité accessibilité ------------------------------- */
@@ -875,11 +854,11 @@ main:has(> .band:last-child) + .site-footer { margin-block-start: 0; }
   place-items: center;
   width: 3.25rem;
   aspect-ratio: 1;
-  border: 2px solid var(--ink);
+  border: 0;
   border-radius: 50%;
-  background: var(--yellow);
-  color: var(--ink);
-  box-shadow: 0 4px 0 rgb(var(--shadow-color) / 0.35);
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.25), 0 12px 24px -12px rgb(var(--shadow-color) / 0.6);
   cursor: pointer;
   opacity: 0;
   translate: 0 1rem;
@@ -887,8 +866,8 @@ main:has(> .band:last-child) + .site-footer { margin-block-start: 0; }
   transition: opacity 0.3s var(--ease), translate 0.3s var(--ease), background-color 0.2s var(--ease);
 }
 .back-to-top.is-visible { opacity: 1; translate: 0 0; pointer-events: auto; }
-.back-to-top:hover { background: var(--paper); }
-.back-to-top:active { translate: 0 2px; box-shadow: 0 2px 0 rgb(var(--shadow-color) / 0.35); }
+.back-to-top:hover { background: var(--c-dev); }
+.back-to-top:active { translate: 0 2px; }
 .back-to-top:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
 .back-to-top .icon { width: 1.4rem; height: 1.4rem; rotate: -90deg; transition: translate 0.2s var(--ease); }
 .back-to-top:hover .icon { translate: 0 -2px; }
@@ -899,7 +878,7 @@ main:has(> .band:last-child) + .site-footer { margin-block-start: 0; }
 /* Masque d'attente des animations (voir layout.jsx et main.js) : les éléments
    animés à l'arrivée restent cachés tant que GSAP n'a pas posé leur état de
    départ, pour éviter qu'ils s'affichent, disparaissent puis réapparaissent */
-.anim-attente :is(.reveal, [data-case-hero], .tool-sticker, .chips > li) { visibility: hidden; }
+.anim-attente :is(.reveal, [data-case-hero], .tool-sticker, .chips > li, [data-lettres], [data-bumper], .hv__metier, .hv__actions, [data-bumper-colle], [data-outil]) { visibility: hidden; }
 
 /* Bouton du son (menu) : haut-parleur barré quand le son est coupé */
 .site-son {

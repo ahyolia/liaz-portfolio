@@ -1,23 +1,21 @@
-// Formations (page À propos) : une feuille quadrillée, une ligne par diplôme.
-// Années en manuscrit, diplôme et établissement, matières en pastilles,
-// et un tampon (En cours, Obtenu). Données : src/data/formations.js.
-import { t } from '../i18n';
+// Formations (page À propos) : une ligne par diplôme, de la plus récente à la
+// plus ancienne. Années à gauche, diplôme, établissement, parcours, matières
+// et statut (Obtenu…). Données : src/data/formations.js ; styles : .diplomes
+// dans src/styles/apropos.css.
 
-export default function Formations({ formations, lang = 'fr' }) {
+export default function Formations({ formations }) {
   return (
-    <ol className="formations gridpaper list-reset reveal">
+    <ol className="diplomes list-reset">
       {formations.map((f) => (
-        <li key={f.diplome} className="formation">
-          <p className="formation__annees annotation">{f.annees}</p>
-          <div className="formation__corps">
-            <h3 className="formation__diplome">{f.diplome}</h3>
-            <p className="formation__etablissement">{f.etablissement}</p>
-            {f.parcours && <p className="formation__parcours"><span className="hl">{f.parcours}</span></p>}
-            <ul className="formation__matieres list-reset">
-              {f.matieres.map((m) => <li key={m}>{m}</li>)}
-            </ul>
+        <li key={f.diplome} className="diplome reveal">
+          <p className="diplome__annees">{f.annees}</p>
+          <div className="diplome__corps">
+            <h3 className="diplome__titre">{f.diplome}</h3>
+            <p className="diplome__lieu">{f.etablissement}</p>
+            {f.parcours && <p className="diplome__parcours">{f.parcours}</p>}
+            <p className="diplome__matieres">{f.matieres.join(' · ')}</p>
           </div>
-          <span className={f.statut === t(lang).enCours ? 'stamp formation__stamp' : 'stamp stamp--ink formation__stamp'}>{f.statut}</span>
+          <p className="diplome__statut">{f.statut}</p>
         </li>
       ))}
     </ol>

@@ -1,0 +1,65 @@
+/* ==========================================================================
+   Effets communs à tout le site (animés par src/main.js) :
+   curseur étoile, rideau des transitions de page, lettres découpées.
+   Rien de tout ça si l'utilisateur réduit les animations.
+   ========================================================================== */
+
+/* ---- Curseur : une petite étoile qui suit la souris, et un anneau qui
+   grossit sur les liens et les boutons ---- */
+.curseur,
+.curseur-anneau {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 200;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s var(--ease);
+}
+.curseur.est-visible,
+.curseur-anneau.est-visible { opacity: 1; }
+
+.curseur {
+  width: 0.9rem;
+  height: 0.9rem;
+  margin: -0.45rem 0 0 -0.45rem;
+  color: var(--c-motion-vif);
+}
+.curseur svg { width: 100%; height: 100%; display: block; }
+
+.curseur-anneau {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: -1.25rem 0 0 -1.25rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  transition: opacity 0.3s var(--ease), width 0.35s var(--ease), height 0.35s var(--ease), margin 0.35s var(--ease), border-color 0.35s var(--ease);
+}
+/* Sur un lien ou un bouton */
+.curseur-anneau.sur-lien { width: 3.5rem; height: 3.5rem; margin: -1.75rem 0 0 -1.75rem; border-color: var(--c-motion-vif); }
+
+/* ---- Transition de page (initRideau dans main.js) ------------------------
+   Un rond lilas grandit depuis le clic et couvre l'écran, mon lapin (prune)
+   saute dedans ; sur la page suivante, le rond se referme vers le centre. */
+.rideau { position: fixed; inset: 0; z-index: 300; pointer-events: none; }
+.rideau__fond {
+  position: absolute;
+  inset: 0;
+  background: var(--lilas);
+  clip-path: circle(0% at 50% 50%);
+}
+.rideau__lapin {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(7rem, 20vmin, 12rem);
+  margin: calc(clamp(7rem, 20vmin, 12rem) / -2) 0 0 calc(clamp(7rem, 20vmin, 12rem) / -2);
+  color: var(--prune);
+  visibility: hidden;
+}
+.rideau__lapin .lapin { display: block; width: 100%; }
+/* Arrivée par une transition : l'écran est déjà couvert au premier affichage */
+.rideau-ferme .rideau__fond { clip-path: circle(150% at 50% 50%); }
+.rideau-ferme .rideau__lapin { visibility: visible; }

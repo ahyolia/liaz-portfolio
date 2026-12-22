@@ -19,9 +19,9 @@ export default function YouTube({ titre, intro, id, embed, lien, plateforme = 'Y
   const page = lien ?? `https://www.youtube.com/watch?v=${id}`;
 
   return (
-    <section className="section" aria-labelledby="video">
+    <section className="pj-section" aria-labelledby="video">
       <div className="container stack" style={{ '--flow': 'var(--space-l)' }}>
-        <h2 id="video" className="reveal">{titre ?? ui.film}</h2>
+        <h2 id="video" className="pj-titre reveal">{titre ?? ui.film}</h2>
         {intro && <p className="section-intro reveal" dangerouslySetInnerHTML={{ __html: intro }} />}
         <figure className="case-video case-video--youtube reveal">
           {lance ? (

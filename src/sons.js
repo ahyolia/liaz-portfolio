@@ -3,7 +3,7 @@
 // (initSons, dans main.js) l'active, et le choix est mémorisé dans le navigateur.
 //
 // jouer(nom) : 'survol', 'clic', 'pop', 'pose', 'glisse', 'papier', 'page', 'activer'
-// Importé par main.js et par les composants interactifs (ex. HeroDesk).
+// Importé par main.js et par les composants interactifs (ex. HeroVivant).
 
 const CLE = 'liazfolio-son';
 let ctx = null;
