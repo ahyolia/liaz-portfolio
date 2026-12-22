@@ -1,4 +1,5 @@
 import ProjectGrid from '../../../../components/ProjectGrid';
+import Coureur from '../../../../components/accueil/Coureur';
 
 export const metadata = {
   title: 'Projects — Camélia Amin Handoyo',
@@ -19,6 +20,7 @@ export default function Page() {
           <ProjectGrid lang="en" />
         </div>
       </section>
+      <Coureur lang="en" />
     </main>
   );
 }

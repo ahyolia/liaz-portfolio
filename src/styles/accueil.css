@@ -57,12 +57,13 @@
   rotate: var(--r, 0deg);
   transition: rotate 0.45s var(--ease), translate 0.45s var(--ease), scale 0.45s var(--ease);
 }
-/* Trois couleurs de la palette : prune (texte jaune beurre), lilas et jaune beurre (texte prune) */
+/* Couleurs de la palette : prune (texte jaune beurre), pervenche, lilas et jaune beurre (texte prune) */
 .bumper--prune { --fond: var(--prune); --dos: #E9DDE6; --r: -2deg; color: var(--beurre); }
 .bumper--lilas { --fond: var(--lilas); --dos: #F1EAF5; --r: 1.5deg; }
+.bumper--pervenche { --fond: var(--pervenche); --dos: #E8ECF6; --r: 1.5deg; }
 .bumper--beurre { --fond: var(--beurre); --dos: #FBF1CC; --r: -1deg; }
 @media (min-width: 48rem) {
-  .bumper--lilas { translate: 1.5rem 0; }
+  .bumpers .bumper--lilas, .bumpers .bumper--pervenche { translate: 1.5rem 0; }
   .bumper--beurre { translate: -0.5rem 0; }
 }
 
@@ -140,8 +141,8 @@
   width: calc(100% + 2rem);
   margin-inline: -1rem;
   padding-block: var(--space-xs) var(--space-2xs);
-  background: var(--prune);
-  color: var(--beurre);
+  background: var(--pervenche);
+  color: var(--prune);
   rotate: -1deg;
   box-shadow: 0 1px 1px rgb(var(--shadow-color) / 0.15), 0 18px 28px -20px rgb(var(--shadow-color) / 0.55);
 }

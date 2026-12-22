@@ -1,5 +1,5 @@
 // Section « Mon apport » : une carte par casquette (2 ou 3 côte à côte),
-// sur les couleurs de la palette (papier, lilas, jaune beurre), avec ce que
+// sur les couleurs de la palette (pervenche, lilas, jaune beurre), avec ce que
 // j'y ai fait en liste simple.
 //
 // Props : titre, casquettes [{ titre, texte, competences }],

@@ -4,7 +4,10 @@
 
 :root {
   /* ---- Base neutre : la couleur vient des photos et des domaines -------
-     Encre gris foncé, fond ivoire, titres et pied de page prune, accent jaune beurre */
+     Encre gris foncé, fond ivoire, titres et pied de page prune, accent jaune beurre.
+     Rôles : prune = titres et éléments forts ; jaune beurre = actions (Contact,
+     CV, statut) ; pervenche = grandes zones et surfaces d'info (bandes, scènes,
+     cartes) ; lilas = touches douces (transition, petits stickers, étoiles) */
   --teal-ink: #1C2326;      /* encre (texte courant, boutons) : gris très foncé */
   --ink-soft: #555C60;      /* texte secondaire */
   --prune: #45233F;         /* titres et pied de page (11,6:1 sur l'ivoire) */
@@ -12,6 +15,7 @@
   --bg: #F5EEE3;            /* fond de page : ivoire */
   --beurre: #F2D46B;        /* accent : jaune beurre (texte prune dessus : 9,2:1) */
   --lilas: #CDB9DC;         /* prune très claire (texte prune dessus : 7:1) */
+  --pervenche: #B4BFDF;     /* bleu pervenche (texte prune dessus : 7,2:1) */
   --cream: #EDE3D3;         /* surfaces légèrement teintées (tickets, encarts) */
 
   /* ---- Couleurs des domaines (palette Solarized) -----------------------

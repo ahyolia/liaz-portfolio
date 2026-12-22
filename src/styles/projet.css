@@ -60,19 +60,19 @@
 .pj-hero__accroche { margin-block-start: var(--space-m); max-width: 46ch; }
 .pj-hero__liens { margin-block-start: var(--space-m); }
 
-/* Scène des visuels : même forme lilas pour tous les projets */
-.pj-hero__scene::before { background: color-mix(in srgb, var(--lilas) 55%, transparent); }
+/* Scène des visuels : même forme pervenche pour tous les projets */
+.pj-hero__scene::before { background: color-mix(in srgb, var(--pervenche) 60%, transparent); }
 .pj-hero__scene img:not(.floaty) { border-radius: 1rem !important; }
 /* Cartes flottantes : coins arrondis et ombre douce, sans le cadre noir */
 .pj-hero .floaty--card { border: 0 !important; border-radius: 0.75rem !important; }
 
-/* Mots flottants : des bumper stickers (prune, ou lilas pour --aqua) */
+/* Mots flottants : des bumper stickers (lilas, ou pervenche pour --aqua) */
 .pj-hero .floaty.sticker {
   padding: 0.5rem 0.85rem 0.4rem;
   border: 0;
   border-radius: 3px;
-  background: var(--prune);
-  color: var(--beurre);
+  background: var(--lilas);
+  color: var(--prune);
   font-family: var(--font-bumper);
   font-size: clamp(0.95rem, 0.8rem + 0.4vw, 1.2rem);
   font-weight: 700;
@@ -81,7 +81,7 @@
   box-shadow: 0 1px 1px rgb(var(--shadow-color) / 0.15), 0 14px 22px -16px rgb(var(--shadow-color) / 0.6);
   filter: none;
 }
-.pj-hero .floaty.sticker--aqua { background: var(--lilas); color: var(--prune); }
+.pj-hero .floaty.sticker--aqua { background: var(--pervenche); color: var(--prune); }
 
 /* ---- Contexte ---------------------------------------------------------- */
 .pj-contexte { display: grid; gap: var(--space-xl); align-items: start; }
@@ -109,7 +109,7 @@
   border-block-end: 1px solid var(--rule-line);
 }
 .pj-fiche__ligne:first-child { padding-block-start: 0; }
-.pj-fiche__ligne dt { font-size: var(--step--1); font-weight: 600; color: var(--prune); }
+.pj-fiche__ligne dt { font-size: var(--step--1); font-weight: 600; color: var(--ink-soft); }
 .pj-fiche__ligne dd { margin: 0; max-width: none; }
 .pj-fiche__statut {
   --r: -2deg;
@@ -167,13 +167,14 @@
   box-shadow: 0 1px 2px rgb(var(--shadow-color) / 0.08), 0 20px 36px -26px rgb(var(--shadow-color) / 0.5);
   transition: translate 0.35s var(--ease), rotate 0.35s var(--ease);
 }
+.pj-apport__carte:nth-child(3n + 1) { background: var(--pervenche); }
 .pj-apport__carte:nth-child(3n + 2) { background: var(--lilas); }
 .pj-apport__carte:nth-child(3n + 3) { background: var(--beurre); }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .pj-apport__carte:hover { translate: 0 -6px; rotate: -1deg; }
   .pj-apport__carte:nth-child(even):hover { rotate: 1deg; }
 }
-.pj-apport__titre { font-size: var(--step-3); line-height: 1.05; color: var(--prune); }
+.pj-apport__titre { font-size: var(--step-3); line-height: 1.05; color: var(--teal-ink); }
 .pj-apport__carte > p { margin-block-start: var(--space-2xs); }
 .pj-apport__liste {
   display: grid;
@@ -189,7 +190,7 @@
   left: 0;
   top: 0.05em;
   font-size: 0.8em;
-  color: var(--prune);
+  color: #6E7CB0;
 }
 .pj-apport__bumper { --r: -2deg; display: inline-grid; grid-template-columns: auto; margin-block-start: var(--space-l); }
 .pj-apport__bumper br { display: none; }
@@ -260,7 +261,7 @@
 }
 .pj-suite__texte { display: grid; gap: 0.1rem; }
 .pj-suite__label { font-size: var(--step--1); color: var(--ink-soft); }
-.pj-suite__titre { font-size: var(--step-2); font-weight: 700; line-height: 1.1; color: var(--prune); }
+.pj-suite__titre { font-size: var(--step-2); font-weight: 700; line-height: 1.1; color: var(--teal-ink); }
 .pj-suite__fleche { display: inline-block; transition: translate 0.3s var(--ease); }
 .pj-suite__suivant:hover .pj-suite__titre { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
 .pj-suite__suivant:hover .pj-suite__fleche { translate: 0.25em 0; }
@@ -273,3 +274,64 @@
   white-space: normal;
   text-wrap: balance;
 }
+
+/* ==========================================================================
+   Page Projets (ProjectGrid.jsx, ProjectCard.jsx)
+   ========================================================================== */
+/* Filtres : texte simple, une barre prune glisse sous le filtre actif et
+   le lapin saute dessus (positions calculées dans ProjectGrid.jsx) */
+.project-filters {
+  position: relative;
+  gap: 2.1rem var(--space-m); /* sur deux lignes, le lapin tient entre elles */
+  padding-block-start: 2rem; /* place du lapin au-dessus des filtres */
+}
+.project-filters button {
+  position: relative;
+  z-index: 1;
+  padding-block: 0.25em 0.45em;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s var(--ease), scale 0.15s var(--ease);
+}
+.project-filters button:hover { color: var(--prune); }
+.project-filters button:active { scale: 0.92; }
+.project-filters button[aria-pressed='true'] { color: var(--prune); }
+.project-filters__barre {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--prune);
+  transform-origin: 50% 50%;
+  pointer-events: none;
+}
+.project-filters__lapin {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1.9rem;
+  color: var(--prune);
+  pointer-events: none;
+}
+.project-filters__lapin .lapin { display: block; width: 100%; }
+/* Sans JS, le filtre actif reste souligné */
+.project-filters:not(:has(.project-filters__barre[style])) button[aria-pressed='true'] { text-decoration: underline 3px var(--prune); text-underline-offset: 0.4em; }
+
+.project-card[hidden] { display: none; }
+
+.project-card__titre { color: var(--teal-ink); }
+.project-card__media { transition: rotate 0.45s var(--ease), translate 0.45s var(--ease); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .project-card:has(.card__link:hover) .project-card__media { rotate: -1.2deg; translate: 0 -6px; }
+  .project-card:nth-child(even):has(.card__link:hover) .project-card__media { rotate: 1.2deg; }
+}
+
+
+/* Texte des cartes : le résumé en encre (lisible), le cadre en petit au-dessus,
+   les mots-clés en gras séparés par des étoiles lilas */
+.project-card__cadre { order: 0; font-size: var(--step--1); font-weight: 600; color: var(--ink-soft); }
+.project-card__resume { color: var(--teal-ink); }
+.project-card__tags { margin-block-start: var(--space-2xs); color: var(--teal-ink); font-weight: 600; }
+.project-card__tags li + li::before { content: '✦'; margin-inline: 0.6em; font-size: 0.75em; color: #9C7FB3; }

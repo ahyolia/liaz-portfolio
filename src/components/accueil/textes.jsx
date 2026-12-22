@@ -14,7 +14,7 @@ export const TEXTES = {
     bumpers: [
       { couleur: 'prune', image: 'timbre', alt: 'Un timbre avec ma photo et mon chat',
         texte: <>Disponible de mars à juillet 2027</>, sous: 'CDD · temps plein · Nouméa et Grand Nouméa' },
-      { couleur: 'lilas', image: 'mini-moi-couronne', alt: 'Moi petite, avec une couronne de fleurs',
+      { couleur: 'pervenche', image: 'mini-moi-couronne', alt: 'Moi petite, avec une couronne de fleurs',
         texte: <>Je code, conçois des interfaces et crée des visuels</> },
       { couleur: 'beurre', image: 'coq', alt: 'Un coq violet',
         texte: <>Klaxonnez si vous recrutez à Nouméa</> },
@@ -66,7 +66,7 @@ export const TEXTES = {
     bumpers: [
       { couleur: 'prune', image: 'timbre', alt: 'A stamp with my photo and my cat',
         texte: <>Available from March to July 2027</>, sous: 'Fixed-term · full time · Nouméa and Greater Nouméa' },
-      { couleur: 'lilas', image: 'mini-moi-couronne', alt: 'Little me, wearing a flower crown',
+      { couleur: 'pervenche', image: 'mini-moi-couronne', alt: 'Little me, wearing a flower crown',
         texte: <>I code, design interfaces and create visuals</> },
       { couleur: 'beurre', image: 'coq', alt: 'A purple rooster',
         texte: <>Honk if you're hiring in Nouméa</> },

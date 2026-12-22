@@ -78,7 +78,7 @@ export default function APropos({ lang = 'fr' }) {
         </div>
       </section>
 
-      {/* Outils & logiciels : un fond lilas aux bords en vagues, une tuile par outil */}
+      {/* Outils & logiciels : un fond pervenche aux bords en vagues, une tuile par outil */}
       <section id="outils" className="ap-outils" aria-labelledby="titre-outils">
         <div className="container">
           <h2 id="titre-outils" className="ap-section__titre">{t.outils}</h2>

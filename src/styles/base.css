@@ -495,38 +495,43 @@ a:hover { text-decoration-color: currentColor; }
 
 .skip-link:focus { transform: none; --focus-ring: var(--ink); }
 
-/* ---- Header : pilule flottante, collante, fond translucide flouté ----- */
+/* ---- Header : bande ivoire en haut de la page ------------------------
+   Collée en haut, toujours sur fond ivoire ; une ligne fine apparaît dès qu'on
+   a défilé (.site-header--fond), elle se cache quand on descend et revient
+   quand on remonte (.site-header--cache) : voir initHeader dans src/main.js. */
 .site-header {
   position: sticky;
-  top: var(--space-s);
+  top: 0;
   z-index: 50;
-  width: min(100% - 2 * var(--space-s), var(--container));
-  margin: var(--space-s) auto 0;
-  padding: var(--space-2xs) var(--space-2xs) var(--space-2xs) var(--space-m);
-  border: 1px solid rgb(var(--shadow-color) / 0.1);
-  border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--paper) 78%, transparent);
-  box-shadow: 0 12px 32px -18px rgb(var(--shadow-color) / 0.5);
-  -webkit-backdrop-filter: blur(14px) saturate(1.4);
-  backdrop-filter: blur(14px) saturate(1.4);
+  padding-block: var(--space-s);
+  /* Fond ivoire plein en permanence (invisible en haut de page, sur le même
+     fond) : la nav reste lisible au-dessus de n'importe quel contenu */
+  background: var(--bg);
+  transition: box-shadow 0.3s var(--ease), translate 0.45s var(--ease);
 }
+.site-header--fond {
+  box-shadow: 0 1px 0 var(--rule-line), 0 14px 24px -22px rgb(var(--shadow-color) / 0.5);
+}
+.site-header--cache { translate: 0 -110%; }
+.site-header:focus-within { translate: none; }
 
 .site-header__inner {
-  width: 100%; /* la pilule fixe déjà la largeur */
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-m);
 }
 
-/* Logo + astérisque rose qui tourne au survol */
+/* Logo : mon lapin + liazfolio en prune, astérisque lilas qui tourne au survol */
 .site-logo {
   display: inline-flex;
   align-items: center;
   gap: 0.1em;
+  color: var(--prune);
   font-family: var(--font-display);
   font-size: var(--step-1);
   font-weight: var(--weight-display);
+  letter-spacing: -0.01em;
   text-decoration: none;
 }
 
@@ -544,8 +549,6 @@ a:hover { text-decoration-color: currentColor; }
   -webkit-mask-image: url('/images/mascotte/lapin-lino.svg');
   mask-image: url('/images/mascotte/lapin-lino.svg');
 }
-/* Petit écran : le menu manque de place, le lapin du logo s'efface */
-@media (max-width: 30rem) { .site-logo .lapin { display: none; } }
 .site-logo .lapin { width: 1.55em; margin-inline-end: 0.3em; transition: rotate 0.4s var(--ease), scale 0.4s var(--ease); }
 @media (prefers-reduced-motion: no-preference) {
   /* Coup de tampon au survol */
@@ -557,44 +560,73 @@ a:hover { text-decoration-color: currentColor; }
   width: 0.6em;
   height: 0.6em;
   margin-top: 0.05em;
-  color: var(--pink);
+  color: #9C7FB3;
   transition: rotate 0.6s var(--ease);
 }
 
 .site-logo:hover .site-logo__mark { rotate: 120deg; }
 
-/* Liens : sobres, la page en cours est marquée par un fond léger */
+/* Liens : du texte, une barre prune sous la page en cours, qui pousse depuis
+   le centre au survol */
 .site-nav {
   display: flex;
   align-items: center;
-  gap: var(--space-2xs);
+  gap: var(--space-m);
   padding: 0;
   list-style: none;
 }
 
-.site-nav a {
+.site-nav a:not(.site-nav__cta) {
+  position: relative;
   display: inline-block;
-  padding: 0.65em 1.25em;
-  border-radius: var(--radius-pill);
-  font-size: var(--step--1);
+  padding-block: 0.4em;
+  color: var(--teal-ink);
   font-weight: 600;
   text-decoration: none;
-  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+  transition: color 0.2s var(--ease);
 }
+.site-nav a:not(.site-nav__cta)::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--prune);
+  scale: 0 1;
+  transition: scale 0.35s var(--ease);
+}
+.site-nav a:not(.site-nav__cta):hover { color: var(--prune); }
+.site-nav a:not(.site-nav__cta):hover::after { scale: 1 1; }
+.site-nav a[aria-current='page'] { color: var(--prune); }
+.site-nav a[aria-current='page']::after { scale: 1 1; }
 
-.site-nav a:hover { background: rgb(var(--shadow-color) / 0.06); }
-.site-nav a[aria-current='page'] { background: rgb(var(--shadow-color) / 0.1); color: var(--ink); }
+/* Contact : un petit bumper sticker jaune beurre, qui se redresse au survol */
+.site-nav .site-nav__cta {
+  position: relative;
+  display: inline-block;
+  padding: 0.5em 0.85em 0.4em;
+  border-radius: 3px;
+  background: var(--beurre);
+  color: var(--prune);
+  font-family: var(--font-bumper);
+  font-size: var(--step-0);
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+  rotate: -3deg;
+  box-shadow: 0 1px 1px rgb(var(--shadow-color) / 0.15), 0 10px 16px -12px rgb(var(--shadow-color) / 0.6);
+  transition: rotate 0.35s var(--ease), scale 0.35s var(--ease);
+}
+.site-nav .site-nav__cta:hover { rotate: 0deg; scale: 1.06; }
+.site-nav .site-nav__cta:active { scale: 0.95; }
 
-/* Bouton Contact */
-.site-nav .site-nav__cta { background: var(--beurre); color: var(--ink); }
-.site-nav .site-nav__cta:hover { background: #F6DE8C; color: var(--ink); }
-
-/* Petit mobile : pas la place pour 3 liens, Contact reste dans le pied de page */
+/* Petit mobile : pas la place pour tout, Contact reste dans le pied de page */
 @media (max-width: 30rem) {
-  .site-header { padding-inline-start: var(--space-s); }
   .site-header__inner { gap: var(--space-2xs); }
-  .site-nav { gap: 0; }
-  .site-nav a { padding-inline: 0.85em; }
+  .site-nav { gap: var(--space-s); }
   .site-nav li:has(.site-nav__cta) { display: none; }
 }
 
@@ -880,20 +912,19 @@ main:has(> .band:last-child, > .contact-band:last-child) + .site-footer { margin
    départ, pour éviter qu'ils s'affichent, disparaissent puis réapparaissent */
 .anim-attente :is(.reveal, [data-case-hero], .tool-sticker, .chips > li, [data-lettres], [data-bumper], .hv__metier, .hv__actions, [data-bumper-colle], [data-outil]) { visibility: hidden; }
 
-/* Bouton du son (menu) : haut-parleur barré quand le son est coupé */
+/* Bouton du son (menu) : juste l'icône, en prune quand le son est activé */
 .site-son {
   display: grid;
   place-items: center;
-  width: 2.4rem;
-  height: 2.4rem;
-  margin-inline-start: var(--space-3xs);
+  width: 2.2rem;
+  height: 2.2rem;
   padding: 0;
-  border: 1.5px solid var(--ink);
+  border: 0;
   border-radius: 50%;
   background: transparent;
-  color: var(--ink);
+  color: var(--ink-soft);
   cursor: pointer;
-  transition: background-color 0.2s var(--ease), rotate 0.2s var(--ease);
+  transition: color 0.2s var(--ease), rotate 0.2s var(--ease), scale 0.2s var(--ease);
 }
 .site-son svg { width: 1.15rem; height: 1.15rem; }
 
@@ -914,7 +945,7 @@ main:has(> .band:last-child, > .contact-band:last-child) + .site-footer { margin
 @media (max-width: 30rem) {
   .site-nav .site-langue { padding: 0; margin-inline-start: var(--space-3xs); }
 }
-.site-son:hover { background: var(--yellow); rotate: -6deg; }
-.site-son[aria-pressed="true"] { background: var(--aqua); }
+.site-son:hover { color: var(--prune); rotate: -8deg; scale: 1.1; }
+.site-son[aria-pressed="true"] { color: var(--prune); }
 .site-son[aria-pressed="true"] .site-son__off,
 .site-son:not([aria-pressed="true"]) .site-son__on { display: none; }

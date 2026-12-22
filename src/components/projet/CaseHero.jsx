@@ -3,7 +3,7 @@
 // visuels à droite, sur le fond de la page.
 // children = contenu de la scène à droite : captures (.phone-duo / .phone)
 // et éléments flottants (.floaty avec --x, --y, --r, --size, --delay ; data-depth = parallaxe).
-// Les .floaty.sticker deviennent des bumper stickers (prune, ou lilas avec
+// Les .floaty.sticker deviennent des bumper stickers (lilas, ou pervenche avec
 // .sticker--aqua) : voir src/styles/projet.css.
 // titre accepte du JSX, ex. <>Aïma, l'appli qui <span className="mark">fidélise</span></>
 //

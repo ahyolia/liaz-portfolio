@@ -924,7 +924,30 @@ function initOutils() {
   });
 }
 
+// En-tête : un fond ivoire dès qu'on a défilé ; il se cache quand on descend
+// et revient dès qu'on remonte (styles .site-header--fond / --cache dans base.css)
+function initHeader() {
+  const header = document.querySelector('.site-header');
+  if (!header) return;
+  let dernier = window.scrollY;
+  let enAttente = false;
+  const maj = () => {
+    const y = window.scrollY;
+    header.classList.toggle('site-header--fond', y > 8);
+    if (Math.abs(y - dernier) > 6) {
+      header.classList.toggle('site-header--cache', y > dernier && y > 240);
+      dernier = y;
+    }
+    enAttente = false;
+  };
+  window.addEventListener('scroll', () => {
+    if (!enAttente) { enAttente = true; requestAnimationFrame(maj); }
+  }, { passive: true });
+  maj();
+}
+
 initSons();
+initHeader();
 initExternalLinks();
 initPhotoHumeur();
 initCarousels();

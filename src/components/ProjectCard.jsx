@@ -1,13 +1,13 @@
 // Carte d'un projet sur la page Projets : grande image, puis titre et année,
 // cadre, résumé et mots-clés, en texte simple (les domaines sont dans les filtres). Style « éditorial épuré » : pas de décor, l'image
 // porte la carte (styles : .project-card dans src/styles/sections.css).
-// projet : un élément de src/data/projets.js
+// projet : un élément de src/data/projets.js ; cache : masquée par le filtre (ProjectGrid)
 import { lienProjet, projetLocal } from '../data/projets';
 
-export default function ProjectCard({ projet: brut, lang = 'fr' }) {
+export default function ProjectCard({ projet: brut, lang = 'fr', cache = false }) {
   const projet = projetLocal(brut, lang);
   return (
-    <li className="card project-card reveal">
+    <li className="card project-card reveal" hidden={cache}>
       <div className="card__media project-card__media">
         <img src={projet.image.src} alt="" width={projet.image.width} height={projet.image.height} loading="lazy" />
       </div>
