@@ -8,7 +8,7 @@
 export const formations = [
   {
     annees: '2024 → 2026',
-    statut: 'Obtenu',
+    statut: 'Diplômée',
     diplome: 'BUT Métiers du Multimédia et de l’Internet (MMI)',
     etablissement: 'Institut Universitaire de Technologie (IUT), Nouméa',
     parcours: 'Parcours Développement web et dispositifs interactifs',
@@ -27,7 +27,7 @@ export const formations = [
 export const formationsEn = [
   {
     annees: '2024 → 2026',
-    statut: 'Obtained',
+    statut: 'Graduated',
     diplome: 'BUT in Multimedia and Internet Professions (MMI)',
     etablissement: 'University Institute of Technology (IUT), Nouméa',
     parcours: 'Web development and interactive devices track',

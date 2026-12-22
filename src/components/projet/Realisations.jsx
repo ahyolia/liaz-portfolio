@@ -18,7 +18,7 @@ export default function Realisations({ titre, missions, lang = 'fr' }) {
               <div className="pj-real__texte">
                 <p className="pj-real__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</p>
                 <h3 className="pj-real__titre">{m.titre}</h3>
-                {m.role && <p className="pj-real__role">{m.role}</p>}
+                {m.role && <p className="pj-real__role"><span>{m.role}</span></p>}
                 <p dangerouslySetInnerHTML={{ __html: m.texte }} />
                 {m.liens?.length > 0 && (
                   <p className="pj-real__liens">

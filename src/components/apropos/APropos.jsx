@@ -39,7 +39,6 @@ export default function APropos({ lang = 'fr' }) {
         <div className="container ap-intro__grille">
           <div className="ap-intro__texte">
             <h1 id="titre-page" className="ap-titre">{t.titre}</h1>
-            <h2 id="presentation" className="ap-intro__sous">{t.sousTitre}</h2>
             {t.paragraphes}
           </div>
 
@@ -50,6 +49,8 @@ export default function APropos({ lang = 'fr' }) {
               <img className="ap-photo__img ap-photo__img--sourire" src="/images/perso/camelia-fleurs-sourire.jpg" alt={t.photoSourire} width="750" height="900" />
               <img className="ap-photo__img ap-photo__img--boude" src="/images/perso/camelia-fleurs-boude.jpg" alt={t.photoBoude} width="750" height="900" loading="lazy" />
             </button>
+            {/* Un seul sticker collé sur la photo : ma disponibilité */}
+            <p className="ap-sticker">{t.dispo}</p>
           </figure>
         </div>
 
@@ -62,6 +63,15 @@ export default function APropos({ lang = 'fr' }) {
         </div>
       </section>
 
+      {/* Expériences pros */}
+      <section className="ap-section" aria-labelledby="titre-experiences">
+        <div className="container">
+          <h2 id="titre-experiences" className="ap-section__titre reveal">{t.experiences}</h2>
+          <Frise etapes={lang === 'en' ? experiencesEn : experiences} />
+        </div>
+      </section>
+
+      {/* Outils & logiciels : un fond pervenche aux bords en vagues, une tuile par outil */}
       {/* Formation */}
       <section className="ap-section" aria-labelledby="titre-formations">
         <div className="container">
@@ -70,15 +80,6 @@ export default function APropos({ lang = 'fr' }) {
         </div>
       </section>
 
-      {/* Expériences pros */}
-      <section className="ap-section" aria-labelledby="titre-experiences">
-        <div className="container">
-          <h2 id="titre-experiences" className="ap-section__titre reveal">{t.experiences}</h2>
-          <Frise etapes={lang === 'en' ? experiencesEn : experiences} lang={lang} />
-        </div>
-      </section>
-
-      {/* Outils & logiciels : un fond pervenche aux bords en vagues, une tuile par outil */}
       <section id="outils" className="ap-outils" aria-labelledby="titre-outils">
         <div className="container">
           <h2 id="titre-outils" className="ap-section__titre">{t.outils}</h2>
@@ -151,7 +152,7 @@ export default function APropos({ lang = 'fr' }) {
 const TEXTES = {
   fr: {
     titre: 'À propos',
-    sousTitre: 'En quelques lignes',
+    dispo: 'Dispo mars → juillet 2027',
     paragraphes: (
       <>
         <p>
@@ -188,7 +189,7 @@ const TEXTES = {
   },
   en: {
     titre: 'About',
-    sousTitre: 'In a few lines',
+    dispo: 'Available Mar → Jul 2027',
     paragraphes: (
       <>
         <p>

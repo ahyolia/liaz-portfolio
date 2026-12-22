@@ -513,10 +513,10 @@
 .pj-real__num { color: #9C7FB3; font-family: var(--font-bumper); font-size: var(--step-1); font-weight: 700; line-height: 1; }
 .pj-real__titre { font-size: var(--step-3); line-height: 1.1; letter-spacing: -0.01em; color: var(--teal-ink); }
 /* Mon rôle : en petit, souligné au marqueur jaune beurre */
-.pj-real__role {
-  color: var(--prune);
-  font-size: var(--step--1);
-  font-weight: 700;
+.pj-real__role { color: var(--prune); font-size: var(--step--1); font-weight: 700; }
+.pj-real__role span {
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
   background: linear-gradient(color-mix(in srgb, var(--beurre) 80%, transparent), color-mix(in srgb, var(--beurre) 80%, transparent)) 0 85% / 100% 0.5em no-repeat;
 }
 .pj-real__liens { display: flex; flex-wrap: wrap; gap: 0.3rem var(--space-m); margin-block-start: var(--space-2xs); }

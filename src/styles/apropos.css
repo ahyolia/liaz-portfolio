@@ -25,15 +25,31 @@
   .ap-intro__grille { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--space-2xl); }
 }
 .ap-intro__texte > * + * { margin-block-start: var(--space-s); }
-.ap-intro__sous {
-  margin-block-start: var(--space-m);
-  font-size: var(--step-2);
-  color: var(--teal-ink);
-}
 .ap-intro__texte p { max-width: 62ch; }
 .ap-intro__texte strong { color: var(--teal-ink); }
 
-.ap-photo { justify-self: center; width: min(100%, 26rem); }
+.ap-photo { position: relative; justify-self: center; width: min(100%, 26rem); }
+
+/* Sticker collé sur la photo : ma disponibilité */
+.ap-sticker {
+  position: absolute;
+  bottom: -4%;
+  left: 4%;
+  max-width: none;
+  padding: 0.5rem 0.85rem 0.4rem;
+  border-radius: 3px;
+  background: var(--beurre);
+  color: var(--prune);
+  font-family: var(--font-bumper);
+  font-size: clamp(0.95rem, 0.8rem + 0.4vw, 1.2rem);
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  rotate: -3deg;
+  pointer-events: none;
+  box-shadow: 0 1px 1px rgb(var(--shadow-color) / 0.15), 0 14px 22px -16px rgb(var(--shadow-color) / 0.6);
+}
 .ap-photo__bouton {
   position: relative;
   display: block;
@@ -81,38 +97,25 @@
 /* ---- Sections formation / expériences ---------------------------------- */
 .ap-section { padding-block: var(--space-xl); }
 
-/* Formation : une ligne par diplôme */
-.diplomes { border-block-start: 1px solid var(--rule-line); }
-.diplome {
-  display: grid;
-  gap: var(--space-2xs) var(--space-m);
-  padding-block: var(--space-m);
-  border-block-end: 1px solid var(--rule-line);
+/* Formation : mêmes cartes que les expériences (.poste), statut en bumper */
+.diplome { position: relative; padding-block-end: var(--space-m); }
+.diplomes .diplome__annees { font-size: var(--step-2); letter-spacing: -0.01em; }
+.diplome__parcours { margin-block-start: var(--space-xs); font-weight: 700; color: var(--prune); }
+.diplome__parcours span {
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  background: linear-gradient(color-mix(in srgb, var(--beurre) 80%, transparent), color-mix(in srgb, var(--beurre) 80%, transparent)) 0 85% / 100% 0.5em no-repeat;
 }
-@media (min-width: 48rem) {
-  .diplome { grid-template-columns: 9rem minmax(0, 1fr) auto; align-items: baseline; }
-}
-.diplome__annees {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: var(--step-1);
-  color: var(--teal-ink);
-}
-.diplome__titre { font-size: var(--step-2); line-height: 1.15; }
-.diplome__lieu { margin-block-start: 0.25rem; color: var(--ink-soft); }
-.diplome__parcours { margin-block-start: 0.25rem; font-weight: 600; }
-.diplome__matieres {
-  margin-block-start: var(--space-2xs);
-  font-size: var(--step--1);
-  color: var(--ink-soft);
-  max-width: 70ch;
-}
+.diplome__matieres { margin-block-start: var(--space-2xs); font-size: var(--step--1); color: var(--ink-soft); max-width: 70ch; }
 .diplome__statut {
-  font-family: var(--font-body);
-  font-size: var(--step--1);
-  color: var(--ink-soft);
-  white-space: nowrap;
+  position: absolute;
+  top: -0.8rem;
+  right: 1.25rem;
+  display: inline-grid;
+  grid-template-columns: auto;
+  padding: 0.45rem 0.8rem 0.35rem;
 }
+.diplome__statut .bumper__texte { font-size: clamp(0.95rem, 0.8rem + 0.4vw, 1.2rem); }
 
 /* Expériences : l'année reste collée à gauche pendant qu'on lit le poste */
 .postes { display: grid; gap: var(--space-xl); }
@@ -153,16 +156,49 @@
 .poste__logo img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
 .poste__titre { font-size: var(--step-2); line-height: 1.15; }
 .poste__entreprise { margin-block-start: 0.2rem; color: var(--ink-soft); }
+.poste__outils { margin-block-start: 0.2rem; color: var(--ink-soft); font-size: var(--step--1); font-weight: 600; }
 .poste__resume { margin-block-start: var(--space-s); max-width: 68ch; }
-.poste__missions { display: grid; gap: var(--space-s); margin-block-start: var(--space-m); }
-.poste__mission {
-  padding-inline-start: var(--space-s);
-  border-inline-start: 3px solid var(--pervenche);
+
+/* Missions : une ligne chacune, vignette à gauche, séparées par un trait fin */
+.poste__missions { display: grid; margin-block-start: var(--space-s); }
+.poste__mission { padding-block: var(--space-s); max-width: none; }
+.poste__mission + .poste__mission { border-block-start: 1px solid var(--rule-line); }
+.poste__mission--image { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: var(--space-s); align-items: start; }
+@media (min-width: 40rem) {
+  .poste__mission--image { grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: var(--space-m); }
 }
-.poste__mission-titre { font-size: var(--step-0); font-weight: 700; color: var(--teal-ink); }
-.poste__mission p { margin-block-start: 0.25rem; max-width: 68ch; }
-.poste__liens { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
-.poste__carte .xp__vignettes { margin-block-start: var(--space-m); }
+.poste__mission--image > :first-child { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.poste__vignette {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 0.6rem;
+  box-shadow: 0 1px 2px rgb(var(--shadow-color) / 0.12), 0 12px 22px -16px rgb(var(--shadow-color) / 0.6);
+  transition: translate 0.3s var(--ease), rotate 0.3s var(--ease);
+}
+@media (hover: hover) {
+  .poste__mission--image > :first-child:hover .poste__vignette,
+  .poste__mission--image > .poste__vignette:hover { translate: 0 -3px; rotate: -1.5deg; }
+}
+.poste__mission-texte { display: grid; gap: 0.3rem; justify-items: start; }
+.poste__mission-texte > * { margin: 0; }
+.poste__mission-titre { font-size: var(--step-1); font-weight: 700; line-height: 1.2; color: var(--teal-ink); }
+/* Mon rôle : en petit, souligné au marqueur jaune beurre */
+.poste__role { color: var(--prune); font-size: var(--step--1); font-weight: 700; }
+.poste__role span {
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  background: linear-gradient(color-mix(in srgb, var(--beurre) 80%, transparent), color-mix(in srgb, var(--beurre) 80%, transparent)) 0 85% / 100% 0.5em no-repeat;
+}
+.poste__mission-texte p { max-width: 64ch; }
+.poste__suite { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem var(--space-m); margin-block-start: 0.2rem !important; }
+/* Ce que ça a donné : en gras prune, avec une coche */
+.poste__resultat { color: var(--prune); font-weight: 700; font-size: var(--step--1); }
+.poste__resultat::before { content: "✓"; margin-inline-end: 0.35em; color: #9C7FB3; }
+.poste__fiche { max-width: none; margin-block-start: var(--space-s); padding-block-start: var(--space-s); border-block-start: 1px solid var(--rule-line); }
 
 /* ---- Outils : fond pervenche aux bords en vagues --------------------------- */
 .ap-outils {
@@ -290,3 +326,4 @@
 }
 .ap-cv__bumper .bumper__texte { font-size: clamp(1.4rem, 1rem + 1.2vw, 2rem); text-align: left; }
 @media (max-width: 30rem) { .ap-cv__bumper { left: -0.25rem; } }
+.ap-titre + p { margin-block-start: var(--space-m) !important; }
