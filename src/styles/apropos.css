@@ -218,7 +218,7 @@
 .ap-outils {
   --vague: 1.75rem;
   position: relative;
-  margin-block: calc(var(--space-xl) + var(--vague));
+  margin-block: calc(var(--space-xl) + var(--vague)) calc(var(--space-m) + var(--vague));
   padding-block: var(--space-xl);
   background: var(--pervenche);
 }
@@ -276,10 +276,11 @@
    À gauche : titre, phrase et bouton de téléchargement. À droite : l'aperçu de
    la vraie page du CV, posée de biais. Le contact vient juste après, dans la
    bande « Contactez-moi » (ContactBand). */
-.ap-contact { padding-block: var(--space-xl) var(--space-m); }
+.ap-contact { padding-block: var(--space-l); }
 .ap-contact__grille { display: grid; gap: var(--space-xl); align-items: center; }
 @media (min-width: 56rem) {
-  .ap-contact__grille { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--space-2xl); }
+  /* Texte et CV rapprochés au centre, pour ne pas laisser un grand vide entre eux */
+  .ap-contact__grille { grid-template-columns: minmax(0, 30rem) minmax(0, 21rem); justify-content: center; gap: var(--space-2xl); }
 }
 .ap-contact__titre { margin-block-end: var(--space-s); }
 .ap-contact__intro { max-width: 46ch; font-size: var(--step-1); line-height: 1.45; }
@@ -287,7 +288,7 @@
 .ap-contact__actions .btn { display: inline-flex; align-items: center; gap: 0.55rem; }
 .ap-contact__actions .icon { width: 1.05rem; height: 1.05rem; }
 
-.ap-cv { position: relative; justify-self: center; width: min(100%, 24rem); padding-block-start: var(--space-s); }
+.ap-cv { position: relative; justify-self: center; width: min(100%, 21rem); padding-block: var(--space-xs); }
 .ap-cv__feuille {
   display: block;
   rotate: 3deg;
