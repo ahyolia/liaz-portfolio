@@ -29,6 +29,11 @@
 .ap-intro__texte strong { color: var(--teal-ink); }
 
 .ap-photo { position: relative; justify-self: center; width: min(100%, 26rem); }
+/* Au téléphone : la photo d'abord, plus petite, pour qu'on me voie tout de suite */
+@media (max-width: 63.99rem) {
+  .ap-intro__grille { gap: var(--space-l); }
+  .ap-photo { order: -1; width: min(72%, 20rem); margin-block-end: var(--space-2xs); }
+}
 
 /* Sticker collé sur la photo : ma disponibilité */
 .ap-sticker {
@@ -183,6 +188,8 @@
   .poste__mission--image > :first-child:hover .poste__vignette,
   .poste__mission--image > .poste__vignette:hover { translate: 0 -3px; rotate: -1.5deg; }
 }
+/* Visuel carré (post) : montré en entier, en carré au lieu de 16/10 */
+.poste__vignette--entiere { aspect-ratio: 1; }
 .poste__mission-texte { display: grid; gap: 0.3rem; justify-items: start; }
 .poste__mission-texte > * { margin: 0; }
 .poste__mission-titre { font-size: var(--step-1); font-weight: 700; line-height: 1.2; color: var(--teal-ink); }
@@ -198,9 +205,16 @@
 /* Ce que ça a donné : en gras prune, avec une coche */
 .poste__resultat { color: var(--prune); font-weight: 700; font-size: var(--step--1); }
 .poste__resultat::before { content: "✓"; margin-inline-end: 0.35em; color: #9C7FB3; }
+/* Autres visuels de la mission (déclinaisons), en petit sous le texte */
+.poste__declinaisons { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-block-start: 0.4rem !important; }
+.poste__declinaisons > :is(img, .zoom) { display: block; width: auto; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.poste__declinaisons img { display: block; height: 3.5rem; width: auto; border-radius: 0.4rem; box-shadow: 0 1px 2px rgb(var(--shadow-color) / 0.12), 0 8px 16px -12px rgb(var(--shadow-color) / 0.6); transition: translate 0.3s var(--ease); }
+@media (hover: hover) { .poste__declinaisons > :hover img { translate: 0 -3px; } }
+@media (max-width: 30rem) { .poste__declinaisons img { height: 2.6rem; } }
 .poste__fiche { max-width: none; margin-block-start: var(--space-s); padding-block-start: var(--space-s); border-block-start: 1px solid var(--rule-line); }
 
-/* ---- Outils : fond pervenche aux bords en vagues --------------------------- */
+/* ---- Outils : fond pervenche aux bords en vagues, une ligne par groupe
+   (nom à gauche) et une petite étiquette blanche par outil, à sa taille ------ */
 .ap-outils {
   --vague: 1.75rem;
   position: relative;
@@ -221,51 +235,48 @@
 }
 .ap-outils::before { bottom: calc(100% - 1px); }
 .ap-outils::after { top: calc(100% - 1px); rotate: 180deg; }
+.ap-outils .ap-section__titre { margin-block-end: var(--space-l); }
 
-.outils { display: grid; gap: var(--space-xl); }
-@media (min-width: 64rem) { .outils { grid-template-columns: 1fr 1fr; gap: var(--space-2xl); } }
-.outils__titre { font-size: var(--step-3); color: var(--teal-ink); }
-.outils__groupe { margin-block-start: var(--space-m); }
+.outils { display: grid; gap: var(--space-l); }
+.outils__groupe { display: grid; gap: var(--space-xs); }
+@media (min-width: 48rem) {
+  .outils__groupe { grid-template-columns: 8.5rem minmax(0, 1fr); gap: var(--space-m); align-items: start; }
+  .outils__sous-titre { padding-block-start: 0.55rem; }
+}
 .outils__sous-titre {
   font-family: var(--font-body);
-  font-size: var(--step--1);
-  font-weight: 600;
-  color: var(--teal-ink);
+  font-size: var(--step-0);
+  font-weight: 700;
+  color: var(--prune);
 }
-.outils__liste {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(8.25rem, 1fr));
-  gap: 0.6rem;
-  margin-block-start: var(--space-2xs);
-}
+.outils__liste { display: flex; flex-wrap: wrap; gap: 0.7rem; }
 .outil {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  padding: 0.55rem 0.7rem;
-  border-radius: 0.9rem;
+  padding: 0.55rem 0.85rem 0.55rem 0.6rem;
+  border-radius: 0.8rem;
   background: var(--paper);
   font-size: var(--step--1);
   font-weight: 600;
-  line-height: 1.15;
-  box-shadow: 0 1px 1px rgb(var(--shadow-color) / 0.1), 0 10px 18px -14px rgb(var(--shadow-color) / 0.5);
+  line-height: 1.2;
+  box-shadow: 0 1px 1px rgb(var(--shadow-color) / 0.1), 0 8px 14px -12px rgb(var(--shadow-color) / 0.5);
   transition: translate 0.3s var(--ease), rotate 0.3s var(--ease);
 }
-.outil img { flex: none; width: 1.75rem; height: 1.75rem; object-fit: contain; }
+.outil img { flex: none; width: 1.5rem; height: 1.5rem; object-fit: contain; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .outil:hover { translate: 0 -3px; rotate: -3deg; }
   .outil:nth-child(even):hover { rotate: 3deg; }
 }
 
-
 /* Les lignes de liste prennent toute la largeur (base.css limite li/p à --measure) */
-.diplome, .poste, .poste__mission, .outil, .ap-contact__reseaux li, .poste__repere, .poste__liens { max-width: none; }
+.diplome, .poste, .poste__mission, .outil, .poste__repere, .poste__liens { max-width: none; }
 
-/* ---- Contact + CV ------------------------------------------------------
-   À gauche : titre, phrase, les deux actions (le CV d'abord), puis mon adresse
-   et mes réseaux. À droite : l'aperçu de la vraie page du CV,
-   posée de biais, avec un bumper « Mon CV » collé dessus. */
-.ap-contact { padding-block: var(--space-xl) var(--space-2xl); }
+/* ---- CV ----------------------------------------------------------------
+   À gauche : titre, phrase et bouton de téléchargement. À droite : l'aperçu de
+   la vraie page du CV, posée de biais. Le contact vient juste après, dans la
+   bande « Contactez-moi » (ContactBand). */
+.ap-contact { padding-block: var(--space-xl) var(--space-m); }
 .ap-contact__grille { display: grid; gap: var(--space-xl); align-items: center; }
 @media (min-width: 56rem) {
   .ap-contact__grille { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--space-2xl); }
@@ -275,29 +286,6 @@
 .ap-contact__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-block-start: var(--space-m); }
 .ap-contact__actions .btn { display: inline-flex; align-items: center; gap: 0.55rem; }
 .ap-contact__actions .icon { width: 1.05rem; height: 1.05rem; }
-.ap-contact__mail {
-  display: inline-block;
-  margin-block-start: var(--space-l);
-  font-size: var(--step-2);
-  font-weight: 700;
-  color: var(--prune);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.2em;
-}
-.ap-contact__mail:hover { text-decoration-color: var(--beurre); }
-.ap-contact__reseaux { display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; margin-block-start: var(--space-s); }
-.ap-contact__reseaux a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  color: var(--teal-ink);
-  font-size: var(--step-1);
-  font-weight: 600;
-  text-decoration: none;
-}
-.ap-contact__reseaux a:hover { color: var(--prune); text-decoration: underline; }
-.ap-contact__reseaux .icon { width: 1.35rem; height: 1.35rem; }
 
 .ap-cv { position: relative; justify-self: center; width: min(100%, 24rem); padding-block-start: var(--space-s); }
 .ap-cv__feuille {

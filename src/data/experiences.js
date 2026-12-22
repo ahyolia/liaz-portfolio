@@ -5,10 +5,12 @@
 // outils   : (facultatif) outils du poste, en texte sous l'intitulé
 // resume   : (facultatif) une phrase sous l'intitulé du poste
 // fiche    : (facultatif) { titre, href } lien « Voir le détail » en bas de la carte
-// missions : une ligne par mission { titre, role?, texte, resultat?, image?, lien? }
+// missions : une ligne par mission { titre, role?, texte, resultat?, image?, declinaisons?, lien? }
 //   role     : mon rôle, souligné au marqueur jaune beurre
 //   resultat : ce que ça a donné (En ligne, 119 participants…)
 //   image    : vignette posée à côté de la mission (clic pour agrandir)
+//   image.entiere : true pour un visuel carré, montré en entier (sinon recadré en 16/10)
+//   declinaisons : autres visuels de la mission, en petites vignettes sous le texte
 //   lien     : fiche projet de la mission
 
 const logoLagoon = { src: '/images/pro/logo_entreprises/logo-lagoon.svg', width: 542, height: 199 };
@@ -93,7 +95,17 @@ export const experiences = [
     lieu: 'BUT MMI 1',
     logo: { src: '/images/pro/logo_entreprises/logo-assnc.webp', width: 280, height: 99 },
     missions: [
-      { titre: 'Campagne Nouvel An 2025', texte: "J'ai créé les visuels de la campagne." },
+      {
+        titre: 'Campagne Nouvel An 2025',
+        role: 'Création graphique',
+        texte: "J'ai créé les visuels de la campagne.",
+        image: { src: '/images/pro/assnc/nouvel-an-vert.webp', alt: "Visuel carré vert de l'ASSNC : « joyeuses fêtes et une belle année en santé ! », 2025 entouré d'une papaye, d'une goyave, d'une carotte et d'une feuille souriantes", width: 833, height: 834, entiere: true },
+        declinaisons: [
+          { src: '/images/pro/assnc/nouvel-an-bleu.webp', alt: 'Le même visuel carré en version bleu nuit', width: 826, height: 826 },
+          { src: '/images/pro/assnc/banniere-verte.webp', alt: 'La bannière verte de la campagne, avec le site et les réseaux de l\'ASSNC', width: 931, height: 236 },
+          { src: '/images/pro/assnc/banniere-bleue.webp', alt: 'La bannière en version bleu nuit', width: 931, height: 235 },
+        ],
+      },
       { titre: 'Réseaux sociaux', texte: "J'ai travaillé à optimiser les stratégies de communication sur les réseaux sociaux." },
       { titre: 'Travail en équipe', texte: "J'ai planifié et réalisé des projets de communication avec l'équipe." },
     ],
@@ -125,7 +137,7 @@ const textesEn = [
   {
     type: 'Internship', duree: '1 month', titre: 'Communication intern', entreprise: 'New Caledonia Health and Social Agency (ASSNC)',
     missions: [
-      { titre: 'New Year 2025 campaign', texte: 'I designed the campaign visuals.' },
+      { titre: 'New Year 2025 campaign', role: 'Graphic design', texte: 'I designed the campaign visuals.', alt: 'Green square visual for the ASSNC: “happy holidays and a healthy new year!”, 2025 surrounded by a smiling papaya, guava, carrot and leaf', declinaisons: ['The same square visual in navy blue', 'The green campaign banner, with the ASSNC website and social networks', 'The banner in navy blue'] },
       { titre: 'Social media', texte: 'I worked on optimising the social media communication strategy.' },
       { titre: 'Teamwork', texte: 'I planned and carried out communication projects with the team.' },
     ],
@@ -154,6 +166,7 @@ export const experiencesEn = experiences.map((xp, i) => {
         texte: me.texte,
         resultat: me.resultat,
         image: m.image && { ...m.image, alt: me.alt ?? m.image.alt },
+        declinaisons: m.declinaisons?.map((d, k) => ({ ...d, alt: me.declinaisons?.[k] ?? d.alt })),
         lien: m.lien && { titre: me.lien ?? m.lien.titre, href: versEn(m.lien.href) },
       };
     }),

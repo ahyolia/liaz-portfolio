@@ -30,12 +30,8 @@ export const outils = [
         items: [['PHP', 'php'], ['Laravel', 'laravel'], ['Symfony', 'symfony'], ['Spring Boot', 'springboot'], ['Node.js', 'nodejs'], ['MySQL', 'mysql'], ['PostgreSQL', 'postgresql'], ['Docker', 'docker']],
       },
       {
-        titre: { fr: 'Jeu vidéo', en: 'Video games' },
-        items: [['Unity', 'unity']],
-      },
-      {
         titre: { fr: 'Outils', en: 'Tools' },
-        items: [['Git', 'git'], ['VS Code', 'vscode'], ['WordPress', 'wordpress']],
+        items: [['Git', 'git'], ['VS Code', 'vscode'], ['WordPress', 'wordpress'], ['Unity', 'unity']],
       },
     ],
   },

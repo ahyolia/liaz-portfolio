@@ -33,11 +33,16 @@ export default function Frise({ etapes }) {
             <ul className="poste__missions list-reset" data-lightbox="">
               {xp.missions.map((m) => (
                 <li key={m.titre} className={m.image ? 'poste__mission poste__mission--image' : 'poste__mission'}>
-                  {m.image && <img className="poste__vignette" src={m.image.src} alt={m.image.alt} width={m.image.width} height={m.image.height} loading="lazy" />}
+                  {m.image && <img className={m.image.entiere ? 'poste__vignette poste__vignette--entiere' : 'poste__vignette'} src={m.image.src} alt={m.image.alt} width={m.image.width} height={m.image.height} loading="lazy" />}
                   <div className="poste__mission-texte">
                     <h4 className="poste__mission-titre">{m.titre}</h4>
                     {m.role && <p className="poste__role"><span>{m.role}</span></p>}
                     <p>{m.texte}</p>
+                    {m.declinaisons?.length > 0 && (
+                      <div className="poste__declinaisons">
+                        {m.declinaisons.map((d) => <img key={d.src} src={d.src} alt={d.alt} width={d.width} height={d.height} loading="lazy" />)}
+                      </div>
+                    )}
                     {(m.resultat || m.lien) && (
                       <p className="poste__suite">
                         {m.resultat && <span className="poste__resultat">{m.resultat}</span>}
