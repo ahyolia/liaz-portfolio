@@ -23,7 +23,7 @@ export const outils = [
     groupes: [
       {
         titre: { fr: 'Front', en: 'Front' },
-        items: [['HTML', 'html5'], ['CSS', 'css3'], ['Tailwind CSS', 'tailwind'], ['JavaScript', 'javascript'], ['React', 'react'], ['Vue.js', 'vuejs'], ['Angular', 'angular']],
+        items: [['HTML', 'html5'], ['CSS', 'css3'], ['Tailwind CSS', 'tailwind'], ['JavaScript', 'javascript'], ['React', 'react'], ['React Native', 'react'], ['Vue.js', 'vuejs'], ['Nuxt', 'nuxt'], ['Angular', 'angular'], ['Three.js', 'threejs']],
       },
       {
         titre: { fr: 'Back', en: 'Back' },
@@ -31,7 +31,7 @@ export const outils = [
       },
       {
         titre: { fr: 'Outils', en: 'Tools' },
-        items: [['Git', 'git'], ['VS Code', 'vscode'], ['WordPress', 'wordpress'], ['Unity', 'unity']],
+        items: [['Git', 'git'], ['VS Code', 'vscode'], ['WordPress', 'wordpress'], ['Unity', 'unity'], ['C#', 'csharp']],
       },
     ],
   },
